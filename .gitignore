@@ -1,0 +1,4 @@
+*.integrity.json
+_IP*
+.DS_Store
+Thumbs.db
