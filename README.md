@@ -6,7 +6,7 @@
 
 **Author:** [Teodor Cătălin Bîtica](mailto:bitica_catalin85@yahoo.com)  
 **License:** [CC BY-NC-ND 4.0](LICENSE)  
-**Version:** TI/TSD preprint v1.4.3 · package sync 2026-07-22
+**Version:** TI/TSD preprint v1.4.3 · package sync 2026-08-01
 
 ---
 

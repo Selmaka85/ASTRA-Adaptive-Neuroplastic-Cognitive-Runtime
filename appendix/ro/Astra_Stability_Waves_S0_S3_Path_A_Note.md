@@ -1,13 +1,13 @@
 # A.S.T.R.A. Stability Waves S0–S3 (Path A) — Implementation Note
 
-**Copyright (c) 2025–2026 Teodor Cătălin Bîtica — All Rights Reserved**  
+**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**
 **License:** [CC BY-NC-ND 4.0](LICENSE)
 
 
 **Type:** short methods / runtime evidence note (supplementary to the TI/TSD preprint)  
 **Date:** 2026-07-22  
 **Status:** implemented thin (Path A) · tested  
-**Preprint link:** TI/TSD **v1.4.2** §8.3  
+**Preprint link:** TI/TSD **v1.4.3** §8.3 *(Path A introduced in v1.4.2)*  
 **Runtime module:** `astra_core/affective/stability_modulators.py`  
 **Tests:** `tests/test_stability_modulators.py`
 
@@ -89,4 +89,4 @@ For Zenodo / archive packages:
 
 ---
 
-**© 2025–2026 Teodor Cătălin Bîtica - All Rights Reserved**
+**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**

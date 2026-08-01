@@ -28,7 +28,7 @@ All concepts, theories, algorithms, architectural designs, formulas, and impleme
 
 **Public distribution:** Licensed under [CC BY-NC-ND 4.0](LICENSE). Share and cite with attribution. Commercial use and distribution of modified versions require written permission. Contact: bitica_catalin85@yahoo.com
 
-Related license file: `LICENSE.md` (repository root).
+Related license file: [LICENSE](LICENSE).
 
 **Personal motivation (non-claim):** the project also continues a private aim of **relational continuity** — rebuilding a creation companion after a hosted conversational agent was withdrawn — so that identity and memory remain under the author’s control. That motive is biographical context; it does not assert phenomenal consciousness.
 
@@ -1131,7 +1131,13 @@ You do not need every metaphor. You need the spiral: **agency first (history tha
 
 > **Note for external reviewers:** The paragraphs below mix **scientific status** with **A.S.T.R.A. build shorthand**. See **Appendix E** for F1, P7a, B5, P2, P4/P5, D1–D3, and loops A/B/C. You can read the *meaning* here without the codes; the codes map to the operational build record.
 
-**Already in the apparatus (A.S.T.R.A., mid-2026):** functional intention pipeline, TSD signals, plastic graph (EGN), dual gating / consolidation hooks, constitution/being layers, SafeDEX/ethics, SSE as *proposal* path (not free nucleus surgery), curiosity→initiative wiring (**loop A** — architectural wiring is connected).
+**Already in the apparatus (A.S.T.R.A., synchronized 2026-08-01):**
+functional intention pipeline, TSD signals, plastic graph (EGN), Memory Atlas
+C1+C3+, dual gating / consolidation hooks, constitution/being layers,
+human-approved self-model revision with rollback, SafeDEX/ethics, Stage 3
+shadow/canary/live graph routing, and SSE v1–v3 thin (JSON proposal → in-memory
+stub → AST/compile gate; not free nucleus surgery). This is **loop A**
+architectural wiring, not proof that loop B has been won.
 
 **Still the climb (evidence, not direction debate):** lived biographical mass (**F1** — enough episodic density for measurable Twin divergence); denser hippocampal→cortical transfer; Pattern/Meta-Pattern Compiler shadow then promote (**B5** / **P7**), including inventic L1→L2 compression; proof that plasticity *dictates* behavior vs prompt theater (`baseline_comparator` / Twin — **loop B**); then gated SSE/DEX install on semi-plastic channels only — while L0 / identity core stay frozen; transfer, long-horizon bounded autonomy, hard external eval (toward **loop C** / AGI-level generality on this thesis).
 
@@ -1355,23 +1361,3 @@ This appendix translates **project-internal** milestone and gate codes used in �
 | **Loop C** | AGI-level generality: broad transfer + long-horizon bounded autonomy under constitution |
 
 ---
-
-## Document Integrity Fingerprint
-
-| Field | Value |
-|-------|-------|
-| Document ID | ASTRA-PREPRINT-TI-TSD-v1.4.3 |
-| Format | Markdown (canonical) + DOCX export (*_Preprint_IP.docx if main .docx locked) |
-| Owner | Teodor Cătălin Bîtica |
-| License | Proprietary / All Rights Reserved (LICENSE.md) |
-| SHA256 (canonical .md body, UTF-8, LF, excluding this Integrity section) | 7464be50413665d2c89da6a4d1358d075724db6dd37e2bddc0a62c63aefdf1f9 |
-| SHA256 (paired .docx binary — Triggered_Intention_and_Temporal_Self_Deviation_Preprint_IP.docx) | 2d2f26f5f54cdc0acbf1ca892c9da1bddafda98d7a7cc4224f278ab3d3c08ba6 |
-| Fingerprint generated (UTC) | 2026-07-22T17:17:59Z |
-
-Verification: hash the Markdown file from the start through the line before ## Document Integrity Fingerprint. If it matches the recorded body SHA256, the intellectual content is intact. The DOCX hash is over the binary export file as committed. Sidecar: Triggered_Intention_and_Temporal_Self_Deviation_Preprint.integrity.json.
-
----
-
-**© 2025–2026 Teodor Cătălin Bîtica - All Rights Reserved**
-
-*End of preprint draft v1.4.3*

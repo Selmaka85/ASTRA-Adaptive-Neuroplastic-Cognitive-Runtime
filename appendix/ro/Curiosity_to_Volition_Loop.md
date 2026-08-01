@@ -309,20 +309,25 @@ altfel → decay / prune
 | AnomalyDetector | `anomaly_detector.py` | **implementat** |
 | EGN + Hebbian | `egn_graph.py`, `DNEngine` | **implementat** |
 | Gap → spawn | `CognitiveUniversalMapper` + `concept_stability.py` | **parțial** |
-| BecomingConstitution | `core.py` telemetry | **parțial** (nu frozen BIOS separat) |
+| BecomingConstitution + FrozenBIOS | `becoming_constitution.py`, `frozen_bios.py`, `core.py` | **implementat**; calibrare lived deschisă |
 | Initiative T0–T4 | `initiative_engine.py` `evaluateInitiative()` | **implementat** (telemetrie; nu L1/L2 în chat by default) |
 | Constitutional gate pre-output | `constitutional_output_gate.py` | **implementat** |
 | `concept_stability` | `concept_stability.py` | **implementat** |
 | Shadow JSONL (C2) | `shadow_event_log.py` | **implementat** (iun 2026) |
-| Memory Atlas v1 (C1) | `memory_atlas.py` | **implementat** (C3 calibrare deschisă) |
+| Memory Atlas C1+C3+ | `memory_atlas.py`, `atlas_synonyms.py`, `sliding_window.py` | **implementat**; calibrare lived deschisă |
 | P2 exploration feedback | `exploration_feedback.py` | **implementat** (iul 2026; ephemeral la calibrare) |
-| GraphPromotionGate v1 | `graph_promotion_gate.py`, `stage3_readiness.py` | **implementat** (iul 2026; recomandă only) |
+| GraphPromotionGate v1 | `graph_promotion_gate.py`, `stage3_readiness.py` | **implementat**; raportul recomandă, resolverul runtime e separat |
 | C-AAGI Insight Bridge | `insight_bridge_detector.py`, `learn_commit_to_egn` | **implementat** (iul 2026) |
 | Protocol A calibrare | `calibration_harness_v0.py` | **17/17 PASS** (iun 2026; menținut iul 2026) |
 | Loop end-to-end live în chat | — | **parțial** (telemetrie + gate; inițiativă nu auto-răspuns) |
-| Etapa 3 live (canary/graph vote) | — | **neimplementat** (Gate v1 DONE; așteaptă GO uman) |
+| Etapa 3 graph vote | `graph_arbiter_mode.py`, `arbiter_kernel.py`, `core.py` | **implementat** shadow/canary/live; default live + fallback canary |
+| SSE v1–v3 thin | `skill_graph.py`, `skill_proposal_engine.py` | **implementat** proposal → stub în memorie → AST/compile; fără install |
+| Self-model revision Phase F | `self_model_revision_gate.py`, `identity_delta_engine.py` | **implementat** cu aprobare umană + rollback |
 
-**Ordine recomandată (actualizat iul 2026):** ✅ calibrare A harness → ✅ C2 JSONL → ✅ **GraphPromotionGate v1** → ✅ **P2 + C-AAGI** → Etapa 3 canary (GO uman) → inițiativă L1/L2 în UI.
+**Ordine curentă (2026-08-01):** ✅ calibrare A → ✅ C2 → ✅ Gate →
+✅ Stage 3 wiring → ✅ inițiativă L1/L2 → ✅ SSE v1–v3 thin. Urmează F1 +
+densitate → P7a/P7b → P2 evidence → SSE v4–v5 install; canary 0.05 + GO uman
+rămâne recomandare operațională.
 
 ---
 
@@ -364,7 +369,7 @@ altfel → decay / prune
 | Inițiativă T0–T4 | `InitiativeEngine` + cap emit **L1–L2** | **live bounded** |
 | Voință unificată | `VolitionFacade` + `WillEngine` + `FrozenBIOS` | **live** |
 | Etapa 3 — graf votează | `ArbiterKernel` + `GRAPH_ARBITER_MODE=live` | **live** (fallback canary) |
-| Skill transfer procedural | `SkillGraph`, `SkillProposalEngine` (SSE v1–v3) | **proposal/sandbox** |
+| Skill transfer procedural | `SkillGraph`, `SkillProposalEngine` (SSE v1–v3) | **thin live path:** proposal/stub/AST gate; fără registry/install |
 
 **Verificare:** `tests/test_horizon_ab_modules.py` · **Cronologie:** [`docs/CHRONOLOGY.md`](../docs/CHRONOLOGY.md)
 
@@ -372,6 +377,5 @@ altfel → decay / prune
 
 ---
 
-**© 2026 Teodor Cătălin Bîtica — All Rights Reserved**
-
+**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**
 *Mother note — „cei 7 ani de acasă” rămân pe prima pagină.*

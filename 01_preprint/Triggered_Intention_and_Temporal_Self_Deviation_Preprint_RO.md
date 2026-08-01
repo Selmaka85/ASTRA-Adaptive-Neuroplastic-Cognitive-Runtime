@@ -28,7 +28,7 @@ All concepts, theories, algorithms, architectural designs, formulas, and impleme
 
 **Public distribution:** Licensed under [CC BY-NC-ND 4.0](LICENSE). Share and cite with attribution. Commercial use and distribution of modified versions require written permission. Contact: bitica_catalin85@yahoo.com
 
-Related license file: `LICENSE.md` (repository root).
+Related license file: [LICENSE](LICENSE).
 
 **RO:** Acest document și tot conținutul său sunt **proprietatea intelectuală originală** a lui **Teodor Cătălin Bîtica**. Toate conceptele, teoriile, algoritmii, designurile arhitecturale, formulele și implementările descrise aici — inclusiv Intenția Declanșată (TI), Auto-Deviația Temporală (TSD), încadrarea în Teoria Reverberației Cauzale (CRT), podul Curiozitate→Voință, **curiozitate filtrată de identitate / inventică**, **compoziție inventică (tipar → meta-tipar)**, **unicitate funcțională a sinelui** (proxy-uri de qualia × sămânță de moștenire × experiență trăită × timp × ireplicabilitate twin), orchestrarea plasticității stratificate și Semantic Skill Expansion / defense seeding ca morphogenesis continuată — sunt **creații originale** ale autorului, sau sinteze originale mapate pe aparatul experimental A.S.T.R.A. Copierea, modificarea, distribuirea sau folosirea comercială fără permisiune scrisă sunt interzise.
 
@@ -1137,7 +1137,13 @@ Nu ai nevoie de fiecare metaforă. Ai nevoie de spirală: **întâi agenție (is
 
 > **Notă pentru evaluatori externi:** Paragrafele de mai jos amestecă **status științific** cu **prescurtări de build A.S.T.R.A.** Vezi **Appendix E** pentru F1, P7a, B5, P2, P4/P5, D1–D3 și bucle A/B/C. Poți citi * sensul* fără coduri; codurile mapează pe registrul operațional de build.
 
-**Deja în aparat (A.S.T.R.A., mijlocul lui 2026):** pipeline de intenție funcțională, semnale TSD, graf plastic (EGN), dual gating / hook-uri de consolidare, straturi constituție/ființă, SafeDEX/etică, SSE ca *cale de propunere* (nu chirurgie liberă pe nucleu), wiring curiozitate→inițiativă (**bucla A** — wiring-ul arhitectural e conectat).
+**Deja în aparat (A.S.T.R.A., sincronizat 2026-08-01):** pipeline de intenție
+funcțională, semnale TSD, graf plastic (EGN), Memory Atlas C1+C3+, dual gating /
+hook-uri de consolidare, straturi constituție/ființă, revizie self-model cu
+aprobare umană + rollback, SafeDEX/etică, routing Stage 3
+shadow/canary/live și SSE v1–v3 thin (propunere JSON → stub în memorie →
+AST/compile gate; nu chirurgie liberă pe nucleu). Acesta este wiring-ul
+arhitectural al **buclei A**, nu dovada că bucla B a fost câștigată.
 
 **Încă urcușul (evidență, nu dezbatere de direcție):** masă biografică trăită (**F1** — densitate episodică suficientă pentru divergență Twin măsurabilă); transfer hipocampal→cortical mai dens; Pattern/Meta-Pattern Compiler shadow apoi promote (**B5** / **P7**), inclusiv compresia inventică L1→L2; dovadă că plasticitatea *dictă* comportamentul vs. teatru de prompt (`baseline_comparator` / Twin — **bucla B**); apoi instalare SSE/DEX filtrată doar pe canale semi-plastice — în timp ce L0 / nucleul de identitate rămân înghețate; transfer, autonomie mărginită pe orizont lung, evaluare externă dură (către **bucla C** / generalitate de nivel AGI pe această teză).
 
@@ -1361,23 +1367,3 @@ Acest appendix traduce codurile **interne** de milestone și poartă folosite î
 | **Buclă C** | Generalitate de nivel AGI: transfer larg + autonomie mărginită pe orizont lung sub constituție |
 
 ---
-
-## Document Integrity Fingerprint
-
-| Field | Value |
-|-------|-------|
-| Document ID | ASTRA-PREPRINT-TI-TSD-v1.4.3-RO |
-| Format | Markdown (traducere RO) — canonic EN rămâne `.md` EN |
-| Owner | Teodor Cătălin Bîtica |
-| License | Proprietary / All Rights Reserved (LICENSE.md) |
-| SHA256 (canonical .md body, UTF-8, LF, excluding this Integrity section) | e5c5992c4b14bded28b3bb7839975992b0e0baaf16c726dafa7ad14982249a05 |
-| SHA256 (paired .docx binary — Triggered_Intention_and_Temporal_Self_Deviation_Preprint_RO_IP.docx) | c82b327f10a8a6296a6d2a70772a0ef7f986d269997ed09f39539735023364f9 |
-| Fingerprint generated (UTC) | 2026-07-22T17:18:07Z |
-
-Verification: hash the Markdown file from the start through the line before ## Document Integrity Fingerprint. If it matches the recorded body SHA256, the intellectual content is intact. Parent regenerates SHA256 after finalization.
-
----
-
-**© 2025–2026 Teodor Cătălin Bîtica - All Rights Reserved**
-
-*Sfârșitul draftului preprint v1.4.3-RO*

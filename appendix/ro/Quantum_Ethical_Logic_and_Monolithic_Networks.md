@@ -148,8 +148,7 @@ And what we become… depends on **who’s watching**.
 
 ---
 
-**© 2025 Teodor Cătălin Bîtica - All Rights Reserved**
-
+**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**
 *This file is part of A.S.T.R.A. - A Structurally Transcendent Reflexive Algorithm*  
 *© Teodor Cătălin Bîtica*
 

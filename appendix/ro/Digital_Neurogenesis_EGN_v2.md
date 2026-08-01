@@ -341,6 +341,5 @@ pytest tests/test_hebbian_plasticity.py tests/test_egi_pruning_phases.py tests/t
 
 ---
 
-**© 2025–2026 Teodor Cătălin Bîtica - All Rights Reserved**
-
+**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**
 *Part of A.S.T.R.A. — A Structurally Transcendent Reflexive Algorithm*

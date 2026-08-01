@@ -24,7 +24,13 @@ Acest document sintetizează corpusul local de teorii, notițe, blueprint-uri ș
 
 Surse integrate: CRT, Monolit, TI, Variație, TSD, Digital Qualia, EGN/DN, C→V, SafeDEX/Ethics, **plasticitate stratificată (CLS-thin)**, **SSE/FrozenBIOS** (morphogenesis filtrată), stabilitate Path A S0–S3.
 
-**Ultima sincronizare cu codul:** **2026-07-22** — preprint v1.4.3 · stability modulators S0–S3 (9/9 tests) · LayerPlasticityOrchestrator · curiosity two-stage · Path A wired. **Loop A** (wiring) = largely yes · **Loop B** (Twin causal) = open · **Loop C** (AGI-level) = not claimed.
+**Ultima sincronizare cu codul:** **2026-08-01** — preprint v1.4.3 ·
+388 teste colectate · ultimul run integral: 387 passed / 1 skipped ·
+Stage 3 shadow/canary/live (default live, resolver Gate-aware,
+Guardian→shadow) · Atlas C1+C3+ · SelfModelRevision Phase F human-approved +
+rollback · SSE v1–v3 thin · CDSEE/calibrare/B5 live bounded. **Loop A**
+(wiring) = largely yes · **Loop B**
+(Twin causal) = open · **Loop C** (AGI-level) = not claimed.
 
 ---
 
@@ -639,6 +645,11 @@ Detaliu: appendix `Astra_Stability_Waves_S0_S3_Path_A_Note.md` · cod: `affectiv
 ### 5.13 Gated Morphogenesis (SSE / FrozenBIOS)
 Creșterea de „organe” comportamentale (skills, apărări) **nu** rescrie nucleul L0/L1.
 
+**Limită implementare 2026-08-01:** SSE v1 = propunere JSON, v2 = stub cod în
+memorie, v3 = `ast.parse` + `compile`. L3 whitelist bridge există dar este OFF
+și nu e în bucla principală. Sandbox filesystem + pytest/lint, promotion gate,
+registry și instalare v4–v5 nu sunt implementate.
+
 ```text
 curiozitate / intenție
   -> propunere semantică (SSE)
@@ -648,7 +659,37 @@ curiozitate / intenție
   -> L0 / identity_core rămân înghețate
 ```
 
-Pattern/Meta-Pattern compiler (B5/P7): în mare parte **shadow/proposal** — vezi preprint Appendix E.
+Pattern/Meta-Pattern compiler (B5/P7a–b): **implementat bounded** în
+`learning/pattern_compiler.py`. Normalizează traseul pre-B5, exclude dovezile
+`source=pattern_compiler`, persistă motive append-only numai în `live` după
+PlasticityGate + Constituție și poate emite doar o propunere SSE v1–v3 cu
+`requires_human_approval=true` și `auto_install=false`. Override-ul aprobat
+elimină F1/densitate doar pentru observe/routing/propose; P7c/install rămâne
+neimplementat și gated.
+
+### 5.14 CDSEE — sinteză cross-domain constrânsă
+
+`reasoning/cdsee_engine.py` extinde pipeline-ul v1 cu goal/friction,
+`MechanismRecruiter`, propagare de constrângeri, `constraint_coupling`,
+simulare deterministă și `SynthesisValidator`. Payload-ul
+`decision_trace["cross_domain_synthesis"]` rămâne neschimbat; noul payload este
+`decision_trace["cdsee"]`. „Entanglement” înseamnă strict cuplare de
+constrângeri, fără interpretare cuantică.
+
+Default-ul verificat este `live`, cu rollback prin `ASTRA_CDSEE_MODE` și
+Guardian veto → shadow. Benchmark-ul determinist curent: hard-constraint pass
+rate 1.0, invalid-rejection 1.0, medie 4 mecanisme catalog-grounded. Este
+evidență funcțională pe fixture-uri, nu dovadă AGI sau prioritate mondială.
+
+### 5.15 Calibrare individuală și ipoteza qualia
+
+`PerceptualCalibrationState` menține un `K_t` versionat și separat de
+`being_state.qualia_state`; `IntegratedQualiaState` emite vectorul funcțional
+integrat către planurile opționale Workspace `calibration` și
+`integrated_affect`. Persistența `delta_k` este permisă numai în `live` cu
+PlasticityGate `allow` și Constituție. Orice payload păstrează
+`claim_status="strong_unproven"` și `phenomenal_claim=false`: implementarea nu
+dovedește qualia sau conștiință fenomenală.
 
 ---
 

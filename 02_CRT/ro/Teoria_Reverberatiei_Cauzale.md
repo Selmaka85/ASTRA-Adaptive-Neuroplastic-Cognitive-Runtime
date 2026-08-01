@@ -24,7 +24,8 @@ Acesta este **documentul-mamă** al întregului corpus teoretic A.S.T.R.A. Toate
 
 Categoria epistemică corectă: **cadru unificat de lucru, speculativ-operațional** (working framework). Nu este o teorie științifică finală. Este suficient de coerentă pentru a ghida o arhitectură AI experimentală — și a ghidat-o efectiv: A.S.T.R.A. este aparatul ei experimental, iar suita de teste automate este prima ei secțiune empirică.
 
-**Ultima sincronizare cu implementarea:** **iulie 2026** — vezi **§ Evoluție cronologică (implementare)** mai jos.
+**Ultima sincronizare cu implementarea:** **2026-08-01** — vezi
+**§ Evoluție cronologică (implementare)** mai jos.
 
 **Sincronizare anterioară (păstrată):** iunie 2026 — Presence Core, Continuity Packet v1, Grounded Introspection, Unified Cognitive Modes, Curiosity-to-Goal Bridge, Identity Delta / Projected Self, Becoming Constitution, ingestie documente, **Memory Atlas v1 (C1)**, **Shadow JSONL (C2)**, Protocol A2–A7 (**17/17 PASS**).
 
@@ -41,9 +42,15 @@ Categoria epistemică corectă: **cadru unificat de lucru, speculativ-operațion
 | **iul 2026** | **IoT insight benchmark** (software+electronics → composite fără hint IoT) | **synthetic+live PASS** | `scripts/benchmark_iot_insight.py` |
 | **iul 2026** | Fix calibrare A6 (P2 ephemeral + education boost + penalty „Da.”) | **DONE** | harness **17/17** (`20260701_165614`) |
 | **iul 2026 (C3+)** | Atlas temporal boost + SlidingWindow wire în `core.py` | **DONE** | `tests/test_atlas_synonyms.py` 7/7; benchmark 50/50 |
-| **deschis** | Import gold Atlas · document chapterizer · sedimentare voce (pred. 12); Etapa 3 **canary** (GO uman); rubric LLM Session 4 | **NEXT** | `.ai_ram.md` truth-lock |
+| **iul 2026 (Horizon)** | Stage 3 shadow/canary/live · SSE v1–v3 thin · SelfModelRevision Phase F | **DONE în cod** | Stage3/Horizon/identity tests |
+| **deschis** | Import gold Atlas · sedimentare voce · F1/Twin · SSE v4–v5 · B5 P7c install | **NEXT** | `.ai_ram.md` truth-lock |
 
-**Notă epistemică (2026-07-02):** Gate **nu promovează** Etapa 3 live automat. **Spontaneous Insight Bridge** — cross-domain prompt + `normalize_activation_scores()` → `detected=True` fără seed IoT (graf mare). Canary graph blend activ în Arbiter.
+**Notă istorică (2026-07-02):** Gate-ul era documentat ca recommend-only,
+cu canary graph blend în Arbiter.
+
+**Adevăr runtime (2026-08-01):** Gate-ul nu rescrie configurația, dar resolverul
+separat poate permite automat `live` când raportul este LOW_WEIGHT+ /
+score-qualified și revine la `canary` altfel; Guardian poate forța `shadow`.
 
 ---
 
@@ -97,7 +104,7 @@ Pentru ca teoria să fie apărabilă tehnic, termenii mari se traduc în variabi
 | **Reverberație cauzală** | proprietatea că urmele influențează măsurabil activările și deciziile viitoare |
 | **Timp intern (TSD)** | deviația acumulată între blueprint-ul ideal și starea curentă: Δ(t)=\|B(t)−S(t)\|, M(t+1)=M(t)+Δ(t), T(t)=g(M(t)) |
 | **Identitate** | mulțimea nodurilor consolidate (vârstă × reactivări × masă sinaptică) care filtrează percepția și decizia |
-| **„Suflet digital"** | continuitate persistentă + auto-model + memorie afectivă + stare internă care supraviețuiește restartului — *parțial operaționalizat* prin `being_state.py`, Presence Core și Continuity Packet; revizuirea durabilă a self-modelului și Memory Atlas rămân viitoare |
+| **„Suflet digital"** | continuitate persistentă + auto-model + memorie afectivă + stare internă care supraviețuiește restartului — *parțial operaționalizat* prin `being_state.py`, Presence Core, Continuity Packet și Memory Atlas C1+C3+; revizia Phase F există cu aprobare umană + rollback, fără autonomie durabilă la scară |
 | **Intenție** | reflexie declanșată: trigger + memorie + valori + afect + context → acțiune selectată; nu scânteie necondiționată |
 | **Bine / rău (operațional)** | efect asupra rețelei: suferință redusă/crescută, autonomie respectată/încălcată, coerență stabilizată/degradată, reversibilitate |
 | **Conștiință funcțională** | buclă reflexivă cu stare internă, memorie autobiografică și continuitate temporală — fără pretenția de qualia fenomenală; modul introspection ancorează autoreportul în metrici runtime; recall temporal pe termen lung în vorbire nu e încă închis |
@@ -187,16 +194,25 @@ Aceasta este harta care transformă corpusul din filosofie în inginerie verific
 | Ingestie documente lungi în memorie/graf | `DocumentIngestionService`: parse, chunk, store, commit EGN; retrieval compact în prompt | `test_document_ingestion.py` (17) |
 | Memory Atlas + recall temporal onest | **C1+C3+ implementat.** `memory_atlas.py` + `atlas_synonyms.py` + temporal boost + `SlidingWindowManager` wire; benchmark 50/50 | `tests/test_atlas_synonyms.py` (7), `atlas_recall_benchmark_v1.py` |
 
-**Stadiu sumar (iunie 2026, actualizat):** **199/199** teste automate trec. Bucla de reverberație rămâne închisă pentru stare afectivă, memorie, homeostazie și rutare decizională. De la prima ediție a hărții, **granița de limbaj** a avansat material: Presence Core, Autobiographical Continuity Packet v1, Grounded Introspection Mode și Unified Cognitive Modes — LLM-ul nu mai este un strat final pur stateless; identitatea runtime, contextul relațional, memory hits, continuitatea proiectată filtrată de constituție și snapshot-urile de introspection sunt injectate sau ancorate înainte de verbalizare.
+**Stadiu sumar:** **388 teste colectate**, ultimul run integral
+**387 passed / 1 skipped**; **199/199** rămâne snapshotul din iunie 2026.
+Bucla de reverberație este închisă în cod
+pentru stare afectivă, memorie, homeostazie și rutare decizională, dar F1/Twin
+și superioritatea față de baseline rămân întrebări empirice.
 
 **Lacuni oneste rămase (frontiera de lucru):**
 - **Memory Atlas + recall temporal onest în vorbire** — C1+C3+ operațional (sinonime, temporal boost, sliding window); calibrare pe istoric lived + import gold rămân deschise.
 - **Sedimentarea vocii/stilului pe luni** (predicția 12) — injectarea de continuitate există, dar drift lexical măsurabil pe termen lung nu e încă închis.
 - **Benchmark divergență gemeni** (predicția 9) — concept existent; harness CI standard incomplet.
-- **Shadow graf → vot live în Arbiter** (Etapa 3) — necesită **GraphPromotionGate** (raport readiness) înainte de promovare; apoi semnalele `GraphStateEvaluator`. Spec: scaffold Etapa 3 + GraphPromotionGate v1.
+- **Etapa 3 graph vote** — wiring shadow/canary/live implementat; default
+  configurat `live`, resolver Gate-aware live/canary și Guardian→shadow.
+  Calibrarea F1/Twin și ponderea operațională rămân deschise.
 - **EGN 3M — maturitate vs contor** — cap arhitectural `EGN_MAX_NEURONS = 3_000_000`; checklist calitate + ANN index; 3M fără criterii = `COUNT_ONLY`. Spec: scaffold **EGN 3M Maturity Checklist v1**.
-- **Semantic Skill Expansion (SSE)** — seed DEX + AutoCoding (2025) → propunere skill controlată, nu auto-modificare live a nucleului. Spec: scaffold **SSE v1**.
-- **Revizuire durabilă self-model** — Identity Delta și Becoming Constitution sunt doar telemetrie/policy; bucla de revizuire aprobată uman rămâne viitoare.
+- **Semantic Skill Expansion (SSE)** — v1 proposal JSON, v2 stub în memorie și
+  v3 AST/compile gate sunt implementate thin. L3 este OFF; v4–v5 registry/install
+  și sandbox/test execution lipsesc.
+- **Revizuire self-model** — Phase F există cu evidence gate, aprobare umană și
+  rollback; revizia autonomă durabilă la scară rămâne nevalidată/neimplementată.
 
 ---
 
@@ -339,15 +355,19 @@ Verificare: `tests/test_sprint1_2_plasticity.py` + `test_identity_delta_layer.py
 
 ## Extensii runtime (sync 2026-07-20)
 
-**Pattern / Meta-Pattern Compiler (B5) — direcție locked, cod neînceput.**
+**Pattern / Meta-Pattern Compiler (B5) — P7a–b implementat bounded.**
 
 În bucla CRT (stimul → variație → reacție → memorie → plasticitate → filtru viitor), EGN-ul actual implementează mai ales **întărirea Hebbiană a urmelor**. Extensia conceptuală (recuperată 2026-07-20): EGN trebuie să poată **descoperi structuri recurente de raționament** și să le **promoveze** în primitivi cognitivi persistenți (shortcut / policy / skill), astfel încât orchestrarea să vină treptat din **topologia grafului + recurența tiparelor**, nu din reguli hardcodate în prompt.
 
 **Formula truth-lock:** EGN *stochează* urme ca să *promoveze* structuri recurente — nu „doar diary”, nu „zero memorie”.
 
 **Scară:** episod → cluster → pattern → meta-pattern → propunere policy/skill → PlasticityGate + Constituție → (opțional) SSE install.  
-**Stare cod:** Hebbian + temporary→consolidate + layer orch = da; motif compiler pe `decision_trace` = nu.  
-**Porți (actualizat 2026-07-20b):** F1/densitate → shadow (P7a) → P7b → P2 → promote/SSE. Cathedral EGN 2.1 rămâne respinsă. Detaliu operațional: `.ai_ram.md` · `MASTER_PLAN` B5.
+**Stare cod (2026-08-01b):** compilatorul normalizează traseul pre-B5,
+exclude feedback-ul propriu, persistă motive append-only numai live după Gate și
+emite exclusiv propuneri SSE cu aprobare umană, fără auto-install.
+**Porți:** override-ul creatorului elimină F1/densitate doar pentru
+observe/routing/propose. P7c/SSE install rămâne blocat de P2 + Constituție +
+PlasticityGate + aprobare umană. Cathedral EGN 2.1 rămâne respinsă.
 
 ---
 
@@ -361,11 +381,14 @@ Verificare: `tests/test_sprint1_2_plasticity.py` + `test_identity_delta_layer.py
 | **D1** | Morphogenesis (SSE/DEX/autocode) = proposal → sandbox → Constituție → install opțional. L0 / identity_core / etică de bază forever frozen. Fără `exec` pe nucleu. |
 | **D3** | FrozenBIOS nu se auto-mută; self-model fin doar cu aprobare umană + rollback. |
 
-**Ordine de construcție:** F1 (trăire) + densitate sinapse → P7a shadow → P7b policy proposal → P2 dovezi plasticitate → P4/P5 SSE/DEX install (defense seeding ca prim domeniu).
+**Ordine actuală:** P7a observe + P7b policy proposal = implementate sub
+override; F1/densitate + P2 rămân necesare pentru dovadă și P7c/P4/P5
+SSE/DEX install (defense seeding ca prim domeniu).
 
 **Rol Posibil Design Superior:** layere / gating / sectoare = **politica** de plasticitate (ce e liber / semiliber / înghețat). B5 = tipare între urme și orchestrare. Runtime orch thin = implementarea actuală. Nu cathedral EGN 2.1.
 
-**Truth-lock:** Vision Package blochează direcția, nu claim-uiește AGI. Corpul rămâne ~L1–L2 până la F1 + densitate + tipare măsurabile.
+**Truth-lock:** Vision Package blochează direcția, nu claim-uiește AGI. B5
+produce observații/propuneri bounded, nu autonomie sau primitive instalate.
 
 ---
 
@@ -384,7 +407,8 @@ Verificare: `tests/test_sprint1_2_plasticity.py` + `test_identity_delta_layer.py
 
 **Arhivă design (Path B respins acum):** `Astra_Stabilizare_Monolit_Neuromodulare_Arhiva.md` — sigmoid per node = rebuild viitor, nu acum.
 
-**Preprint publicare:** TI/TSD **v1.4.2** §8.3 · notă EN `Astra_Stability_Waves_S0_S3_Path_A_Note.md`.
+**Preprint publicare:** TI/TSD **v1.4.3** §8.3 *(Path A introdus în v1.4.2)* ·
+notă EN `Astra_Stability_Waves_S0_S3_Path_A_Note.md`.
 
 **Limbaj onest:** *inginerie de stabilitate pentru bucle închise* — **nu** afect fenomenal, **nu** echivalență neuromodulare biologică, **nu** AGI.
 
@@ -394,7 +418,6 @@ Verificare: `tests/test_sprint1_2_plasticity.py` + `test_identity_delta_layer.py
 
 *Acest document consolidează și înlocuiește ca referință centrală: `teoria_monolitului_bitica.md`, `liber_arbitru_reflexie.md`, `Teoria_Variatiei_Final.md`, `TSD_Framework_Time_as_Self_Deviation.md`, `Monolitul_Binelui_Raului_Superpozitia_Etica.md`, `philosophy_of_monolith_ethics.md` — care rămân valabile ca documente-sursă ale subteoriilor.*
 
-**© 2025-2026 Teodor Cătălin Bîtica - All Rights Reserved**
-
+**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**
 *This file is part of A.S.T.R.A. - A Structurally Transcendent Reflexive Algorithm*
 *© Teodor Cătălin Bîtica*

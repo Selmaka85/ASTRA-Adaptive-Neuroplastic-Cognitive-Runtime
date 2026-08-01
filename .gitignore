@@ -1,4 +1,4 @@
 *.integrity.json
-_IP*
+*_IP*
 .DS_Store
 Thumbs.db

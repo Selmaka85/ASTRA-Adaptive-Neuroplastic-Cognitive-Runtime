@@ -1,6 +1,6 @@
 # Hartă documente / Document map — Pachet publicare A.S.T.R.A.
 
-**Versiune pachet:** TI/TSD v1.4.3 · layout minimal · sync 2026-07-22  
+**Versiune pachet:** TI/TSD v1.4.3 · layout minimal · sync 2026-08-01  
 **Licență publică:** [CC BY-NC-ND 4.0](LICENSE) — © 2025–2026 Teodor Cătălin Bîtica  
 **Regulă:** copii din repo; sursa canonică = `teorii personale/`, `personal theories/`, cod + teste (link extern la depunere).  
 **Excluded (by design):** `.ai_ram.md`, README dev, atelier/dezbatere, `semantic_*`, duplicate preprint `_IP`/`.integrity.json`.

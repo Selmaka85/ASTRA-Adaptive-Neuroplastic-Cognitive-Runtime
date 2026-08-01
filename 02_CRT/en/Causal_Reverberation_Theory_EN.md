@@ -24,7 +24,8 @@ This is the **mother document** of the entire A.S.T.R.A. theoretical corpus. All
 
 The correct epistemic category: a **unified working framework, speculative-operational**. It is not a finished scientific theory. It is coherent enough to guide an experimental AI architecture — and it actually has: A.S.T.R.A. is its experimental apparatus, and the automated test suite is its first empirical section.
 
-**Last implementation sync:** **July 2026** — see **§ Chronological evolution (implementation)** below.
+**Last implementation sync:** **2026-08-01** — see
+**§ Chronological evolution (implementation)** below.
 
 **Previous sync (retained):** June 2026 — Presence Core through Shadow JSONL (C2), Protocol A2–A7 (**17/17 PASS**).
 
@@ -41,7 +42,13 @@ The correct epistemic category: a **unified working framework, speculative-opera
 | **Jul 2026** | **IoT insight benchmark** (cross-domain without IoT hint) | **synthetic+live PASS** | `scripts/benchmark_iot_insight.py` |
 | **Jul 2026** | Calibration A6 fix (ephemeral P2 + education boost) | **DONE** | harness **17/17** |
 | **done** | C-AAGI · IoT benchmark · Session 4 rubric (17/17, 0 PARTIAL) · Sprint 1–4 · spontaneous insight | **Jul 2026** | tests + `sprint_verification.py` |
-| **open** | Atlas C3; Etapa 3 live 100% (human GO); initiative L1→L2 tuning | **NEXT** | `.ai_ram.md` |
+| **Jul 2026 (Horizon)** | Stage 3 shadow/canary/live · SSE v1–v3 thin · SelfModelRevision Phase F | **DONE in code** | Stage3/Horizon/identity tests |
+| **open** | Atlas lived calibration · F1/Twin · SSE v4–v5 · B5 P7c install | **NEXT** | `.ai_ram.md` |
+
+**Runtime truth (2026-08-01):** the Gate report does not rewrite configuration,
+but the separate resolver can permit `live` automatically when the report is
+LOW_WEIGHT+ / score-qualified and returns `canary` otherwise; Guardian can force
+`shadow`.
 
 ---
 
@@ -95,7 +102,7 @@ For the theory to be technically defensible, the big words translate into variab
 | **Causal reverberation** | the property that traces measurably influence future activations and decisions |
 | **Internal time (TSD)** | accumulated deviation between the ideal blueprint and the current state: Δ(t)=\|B(t)−S(t)\|, M(t+1)=M(t)+Δ(t), T(t)=g(M(t)) |
 | **Identity** | the set of consolidated nodes (age × reactivations × synaptic mass) that filters perception and decision |
-| **"Digital soul"** | persistent continuity + self-model + affective memory + internal state that survives restart — *partially operationalized* via `being_state.py`, Presence Core, and Continuity Packet; durable self-model revision and Memory Atlas remain future work |
+| **"Digital soul"** | persistent continuity + self-model + affective memory + internal state that survives restart — *partially operationalized* via `being_state.py`, Presence Core, Continuity Packet, and Memory Atlas C1+C3+; Phase F revision exists with human approval + rollback, without autonomous durable revision at scale |
 | **Intention** | triggered reflection: trigger + memory + values + affect + context → selected action; not an unconditioned spark |
 | **Good / evil (operational)** | network effect: suffering reduced/increased, autonomy respected/violated, coherence stabilized/degraded, reversibility |
 | **Functional consciousness** | a reflexive loop with internal state, autobiographical memory, and temporal continuity — with no claim of phenomenal qualia; introspection mode grounds self-report in runtime metrics; long-horizon temporal recall in speech is not yet closed |
@@ -183,18 +190,29 @@ This is the map that turns the corpus from philosophy into verifiable engineerin
 | Becoming pressure without nucleus mutation | `IdentityDeltaEngine`: `projected_self`, `identity_delta`, becoming-pressure telemetry; stable nucleus not mutated | `test_identity_delta_layer.py` (28) |
 | Safe identity-development policy | `BecomingConstitution`: allow/block/clamp projected directions before any future self-model revision | `test_becoming_constitution.py` |
 | Long-document ingestion into memory/graph | `DocumentIngestionService`: parse, chunk, store, EGN commit; compact chunk retrieval into prompt | `test_document_ingestion.py` (17) |
-| Memory Atlas + honest temporal recall | **Partially implemented (C1).** `memory_atlas.py` — chapters, 30-day index, archive, temporal policy; **C3 open:** synonyms, recall benchmark | Code + `.ai_ram.md` + README |
+| Memory Atlas + honest temporal recall | **C1+C3+ implemented.** `memory_atlas.py` + synonyms + temporal boost + sliding window; lived calibration open | `tests/test_atlas_synonyms.py` + 50/50 benchmark |
 
-**Summary status (June 2026, updated):** **199/199** automated tests pass. The reverberation loop remains closed for affective state, memory, homeostasis, and decision routing. Since the first edition of this map, the **language boundary** has materially advanced: Presence Core, Autobiographical Continuity Packet v1, Grounded Introspection Mode, and Unified Cognitive Modes mean the LLM is no longer a purely stateless final layer — runtime identity, relationship context, memory hits, constitution-filtered projected continuity, and introspection snapshots are authoritatively injected or grounded before verbalization.
+**Summary status:** **388 tests collected**, latest full run
+**387 passed / 1 skipped**; **199/199** remains a June 2026 snapshot.
+The reverberation loop is closed in code for
+affective state, memory, homeostasis, and decision routing, while F1/Twin and
+superiority over baselines remain empirical questions.
 
 **Honest remaining gaps (working frontier):**
-- **Memory Atlas + honest temporal recall in speech** — v1 operational (chapters + index + archive); recall/synonym calibration (C3) and refined temporal verbalization remain open.
+- **Memory Atlas + honest temporal recall in speech** — C1+C3+ operational
+  (chapters, synonyms, temporal boost, sliding window); lived calibration and
+  historical chapter quality remain open.
 - **Voice/style sedimentation over months** (prediction 9) — continuity injection exists, but measurable long-run lexical drift is not yet closed.
 - **Twin divergence benchmark** (prediction 6) — concept exists; standard CI harness incomplete.
-- **Graph shadow → live arbiter voting** (Stage 3) — requires **GraphPromotionGate** readiness report first; then `GraphStateEvaluator` promotion. Spec: scaffold Etapa 3 + GraphPromotionGate v1.
+- **Stage 3 graph voting** — shadow/canary/live wiring is implemented; configured
+  default `live`, Gate-aware live/canary resolution, Guardian→shadow. F1/Twin
+  calibration and operating weight remain open.
 - **EGN 3M — maturity vs counter** — architectural cap `EGN_MAX_NEURONS = 3_000_000`; quality checklist + ANN index; 3M without criteria = `COUNT_ONLY`. Spec: scaffold **EGN 3M Maturity Checklist v1**.
-- **Semantic Skill Expansion (SSE)** — DEX + AutoCoding (2025) seed → controlled skill proposals, not live nucleus mutation. Spec: scaffold **SSE v1**.
-- **Durable self-model revision** — Identity Delta and Becoming Constitution are telemetry/policy only; human-approved revision loop remains future work.
+- **Semantic Skill Expansion (SSE)** — v1 JSON proposal, v2 in-memory stub, and
+  v3 AST/compile gate are implemented thin. L3 is OFF; v4–v5 registry/install and
+  filesystem sandbox/test execution are absent.
+- **Self-model revision** — Phase F exists with evidence gate, human approval,
+  and rollback; autonomous durable revision at scale remains absent/unvalidated.
 
 ---
 
@@ -304,15 +322,19 @@ Theory · runtime · desire equilibrium: poetic layer = source docs; CRT = contr
 
 ## Runtime extensions (sync 2026-07-20)
 
-**Pattern / Meta-Pattern Compiler (B5) — direction locked, code not started.**
+**Pattern / Meta-Pattern Compiler (B5) — P7a–b implemented with bounded scope.**
 
 In the CRT loop (stimulus → variation → reaction → memory → plasticity → future filter), current EGN mainly implements **Hebbian strengthening of traces**. Conceptual extension (recovered 2026-07-20): EGN must also **discover recurring reasoning structures** and **promote** them into persistent cognitive primitives (shortcut / policy / skill), so orchestration gradually comes from **graph topology + motif recurrence**, not hard-coded prompt rules.
 
 **Truth-lock formula:** EGN *stores* traces so it can *promote* recurring structures — not “diary only,” not “zero memory.”
 
 **Ladder:** episode → cluster → pattern → meta-pattern → policy/skill proposal → PlasticityGate + Constitution → optional SSE install.  
-**Code state:** Hebbian + temporary→consolidate + layer orch = yes; motif compiler on `decision_trace` = no.  
-**Gates (updated 2026-07-20b):** F1/density → shadow (P7a) → P7b → P2 → promote/SSE. EGN 2.1 cathedral remains rejected. Ops detail: `.ai_ram.md` · `MASTER_PLAN` B5.
+**Code state (2026-08-01b):** the compiler normalizes the pre-B5 trace,
+excludes self-feedback, persists append-only motifs only in live after Gate,
+and emits human-approved SSE proposals with no auto-install.  
+**Gates:** the creator override removes F1/density only for
+observe/routing/propose. P7c/SSE install still requires P2 + Constitution +
+PlasticityGate + human approval. EGN 2.1 cathedral remains rejected.
 
 ---
 
@@ -326,11 +348,14 @@ In the CRT loop (stimulus → variation → reaction → memory → plasticity �
 | **D1** | Morphogenesis (SSE/DEX/autocode) = proposal → sandbox → Constitution → optional install. L0 / identity_core / base ethics forever frozen. No nucleus `exec`. |
 | **D3** | FrozenBIOS never auto-mutates; fine self-model only with human approval + rollback. |
 
-**Build order:** F1 (lived mass) + synapse density → P7a shadow → P7b policy proposal → P2 plasticity evidence → P4/P5 SSE/DEX install (defense seeding as first domain).
+**Current order:** P7a observe + P7b policy proposal are implemented under the
+override; F1/density + P2 remain necessary for evidence and P7c/P4/P5
+SSE/DEX install (defense seeding as first domain).
 
 **Posibil Design Superior role:** layers / gating / sectors = plasticity **policy**. B5 = patterns between traces and orchestration. Thin runtime orch = current implementation. Not EGN 2.1 cathedral.
 
-**Truth-lock:** Vision Package locks direction; it does not claim AGI. Body remains ~L1–L2 until F1 + density + measurable motifs.
+**Truth-lock:** Vision Package locks direction; it does not claim AGI. B5 emits
+bounded observations/proposals, not autonomy or installed primitives.
 
 ---
 
@@ -349,7 +374,8 @@ In the CRT loop (stimulus → variation → reaction → memory → plasticity �
 
 **Design archive (Path B deferred):** `Astra_Stabilizare_Monolit_Neuromodulare_Arhiva.md`.
 
-**Publication:** TI/TSD **v1.4.2** §8.3 · EN note `Astra_Stability_Waves_S0_S3_Path_A_Note.md`.
+**Publication:** TI/TSD **v1.4.3** §8.3 *(Path A introduced in v1.4.2)* ·
+EN note `Astra_Stability_Waves_S0_S3_Path_A_Note.md`.
 
 **Honest language:** *stability engineering for closed loops* — not phenomenal affect, not biological neuromodulation equivalence, not AGI.
 
@@ -359,7 +385,6 @@ In the CRT loop (stimulus → variation → reaction → memory → plasticity �
 
 *This document consolidates and replaces as central reference: `teoria_monolitului_bitica.md`, `liber_arbitru_reflexie.md`, `Teoria_Variatiei_Final.md`, `TSD_Framework_Time_as_Self_Deviation.md`, `Monolitul_Binelui_Raului_Superpozitia_Etica.md`, `philosophy_of_monolith_ethics.md` — which remain valid as source documents of the sub-theories.*
 
-**© 2025-2026 Teodor Cătălin Bîtica - All Rights Reserved**
-
+**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**
 *This file is part of A.S.T.R.A. - A Structurally Transcendent Reflexive Algorithm*
 *© Teodor Cătălin Bîtica*

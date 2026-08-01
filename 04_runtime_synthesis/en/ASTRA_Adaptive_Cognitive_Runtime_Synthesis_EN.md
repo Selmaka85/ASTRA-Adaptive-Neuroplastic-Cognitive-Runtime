@@ -24,7 +24,13 @@ This document synthesizes the local corpus of theories, notes, blueprints, and P
 
 Integrated sources: CRT, Monolith, TI, Variation, TSD, Digital Qualia, EGN/DN, C→V, SafeDEX/Ethics, **stratified plasticity (CLS-thin)**, **SSE/FrozenBIOS** (gated morphogenesis), stability Path A S0–S3.
 
-**Last code sync:** **2026-07-22** — preprint v1.4.3 · stability modulators S0–S3 (9/9 tests) · LayerPlasticityOrchestrator · two-stage curiosity · Path A wired. **Loop A** (wiring) = largely yes · **Loop B** (Twin causal) = open · **Loop C** (AGI-level) = not claimed.
+**Last code sync:** **2026-08-01** — preprint v1.4.3 ·
+388 tests collected · latest full run: 387 passed / 1 skipped ·
+Stage 3 shadow/canary/live (live default, Gate-aware resolver,
+Guardian→shadow) · Atlas C1+C3+ · SelfModelRevision Phase F with human approval +
+rollback · SSE v1–v3 thin · bounded-live CDSEE/calibration/B5. **Loop A**
+(wiring) = largely yes · **Loop B**
+(Twin causal) = open · **Loop C** (AGI-level) = not claimed.
 
 ---
 
@@ -639,6 +645,11 @@ Detail: appendix `Astra_Stability_Waves_S0_S3_Path_A_Note.md` · code: `affectiv
 ### 5.13 Gated Morphogenesis (SSE / FrozenBIOS)
 Growth of behavioral "organs" (skills, defenses) **does not** rewrite L0/L1 core.
 
+**Implementation boundary 2026-08-01:** SSE v1 = JSON proposal, v2 = in-memory
+code stub, v3 = `ast.parse` + `compile`. The L3 whitelist bridge exists but is OFF
+and outside the main loop. Filesystem sandbox + pytest/lint, promotion gate,
+registry, and v4–v5 installation are not implemented.
+
 ```text
 curiosity / intention
   -> semantic proposal (SSE)
@@ -648,7 +659,37 @@ curiosity / intention
   -> L0 / identity_core stay frozen
 ```
 
-Pattern/Meta-Pattern compiler (B5/P7): largely **shadow/proposal** — see preprint Appendix E.
+Pattern/Meta-Pattern compiler (B5/P7a–b): **implemented with bounded scope** in
+`learning/pattern_compiler.py`. It normalizes the pre-B5 trace, excludes
+`source=pattern_compiler` evidence, persists append-only motifs only in `live`
+after PlasticityGate + Constitution, and may emit only an SSE v1–v3 proposal
+with `requires_human_approval=true` and `auto_install=false`. The approved
+override removes F1/density only for observe/routing/propose; P7c/install
+remains unimplemented and gated.
+
+### 5.14 CDSEE — constrained cross-domain synthesis
+
+`reasoning/cdsee_engine.py` extends pipeline v1 with goal/friction,
+`MechanismRecruiter`, constraint propagation, `constraint_coupling`,
+deterministic simulation, and `SynthesisValidator`. The
+`decision_trace["cross_domain_synthesis"]` payload remains unchanged; the new
+payload is `decision_trace["cdsee"]`. “Entanglement” means constraint coupling
+only, with no quantum interpretation.
+
+The verified default is `live`, with rollback through `ASTRA_CDSEE_MODE` and
+Guardian veto → shadow. Current deterministic benchmark: hard-constraint pass
+rate 1.0, invalid rejection 1.0, average 4 catalog-grounded mechanisms. This is
+functional fixture evidence, not proof of AGI or world-first priority.
+
+### 5.15 Individual calibration and the qualia hypothesis
+
+`PerceptualCalibrationState` maintains a versioned `K_t` separate from
+`being_state.qualia_state`; `IntegratedQualiaState` emits the integrated
+functional vector to optional Workspace planes `calibration` and
+`integrated_affect`. `delta_k` persistence is allowed only in `live` with
+PlasticityGate `allow` and Constitution compatibility. Every payload retains
+`claim_status="strong_unproven"` and `phenomenal_claim=false`: the
+implementation does not prove qualia or phenomenal consciousness.
 
 ---
 
