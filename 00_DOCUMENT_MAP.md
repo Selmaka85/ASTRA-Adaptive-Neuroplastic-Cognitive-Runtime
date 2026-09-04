@@ -1,71 +1,99 @@
-# Hartă documente / Document map — Pachet publicare A.S.T.R.A.
+# Hartă documente / Document map — Pachet publicare A.S.T.R.A. vNext
 
-**Versiune pachet:** TI/TSD v1.4.3 · layout minimal · sync 2026-08-01  
+**Versiune pachet:** TI/TSD v1.4.3 · architecture sync 2026-09-04  
+**Branch vNext:** `publication/reorg-adaptive-architecture-2026-09-04`  
+**Historical provenance:** `main` rămâne neschimbat ca snapshot al organizării/publicației anterioare.  
 **Licență publică:** [CC BY-NC-ND 4.0](LICENSE) — © 2025–2026 Teodor Cătălin Bîtica  
-**Regulă:** copii din repo; sursa canonică = `teorii personale/`, `personal theories/`, cod + teste (link extern la depunere).  
-**Excluded (by design):** `.ai_ram.md`, README dev, atelier/dezbatere, `semantic_*`, duplicate preprint `_IP`/`.integrity.json`.
+**Regulă:** documentele publice separă explicit teoria, arhitectura, runtime wiring și subteoriile focalizate.
 
 ---
 
 ## Structură / Layout
 
 ```text
-PUBLICATION_PACKAGE_TI_TSD_v1.3/
-├── 01_preprint/              TI/TSD v1.4.3 — față publică (EN cite + RO)
-├── 02_CRT/                   Teoria Reverberației Cauzale (RO + EN)
-├── 04_runtime_synthesis/     ASTRA Adaptive Cognitive Runtime Synthesis (RO + EN)
-├── appendix/                 Subteorii citate de mamă (RO + EN unde există)
+ASTRA-Adaptive-Neuroplastic-Cognitive-Runtime/
+├── 01_preprint/                  TI/TSD v1.4.3 — lucrare citable (EN + RO)
+├── 02_CRT/                       Causal Reverberation Theory (RO + EN)
+├── 03_adaptive_architecture/     guvernanța schimbării: plasticitate, routing, sectoare, EGN, consolidare
+├── 04_runtime_synthesis/         wiring/runtime: bucle, module, scaffold, implementation boundaries
+├── appendix/                     subteorii și lucrări focalizate (RO + EN unde există)
 ├── LICENSE · NOTICE.md · README.md · CITATION.cff
-└── 00_DOCUMENT_MAP.md        (acest fișier)
+└── 00_DOCUMENT_MAP.md            (acest fișier)
 ```
 
 ---
 
-## Documente mamă (3)
+## Documente canonice (4)
 
 | Folder | Rol | Fișier |
 |--------|-----|--------|
-| **01_preprint** | Lucrare citable TI+TSD în CRT | `Triggered_Intention...Preprint.md` (EN) · `*_RO.md` |
-| **02_CRT** | Constituție teoretică | `Teoria_Reverberatiei_Cauzale.md` · `Causal_Reverberation_Theory_EN.md` |
-| **04_runtime_synthesis** | **Cum se construiește runtime-ul** (bucle, scheme, scaffold) | `ASTRA_Adaptive_Cognitive_Runtime_Synthesis.md` (RO) · `*_EN.md` (EN) |
+| **01_preprint** | Lucrare citable TI+TSD | `Triggered_Intention_and_Temporal_Self_Deviation_Preprint.md` (EN) · `*_RO.md` |
+| **02_CRT** | Constituția teoretică / de ce | `Causal_Reverberation_Theory_EN.md` · `Teoria_Reverberatiei_Cauzale.md` |
+| **03_adaptive_architecture** | Guvernanța schimbării: plasticitate, routing, sectoare, EGN, consolidare, homeostazie | `ASTRA_Adaptive_Neuroplastic_Cognitive_Architecture_EN.md` |
+| **04_runtime_synthesis** | Cum se cablează mecanismele în runtime | `ASTRA_Adaptive_Cognitive_Runtime_Synthesis_EN.md` · varianta RO |
 
-**One-liner:** CRT = de ce · Preprint = ce publici · Synthesis = cum se construiește.
-
-**Cod + teste live:** link repo la depunere — nu README dev integral în ZIP.
+**One-liner:** CRT = de ce · Preprint = agenție/timp · Architecture = cum este guvernată schimbarea · Runtime Synthesis = cum se cablează mecanismele.
 
 ---
 
-## Appendix (subteorii sursă)
+## Claim taxonomy
 
-Citite/consolidate din CRT (footer) + preprint (§7, §8.3) + EGN:
+Documentele tehnice vNext folosesc aceeași taxonomie:
+
+```text
+IMPLEMENTED / VERIFIED
+THIN / PARTIAL
+BLUEPRINT
+HYPOTHESIS
+STRONG_UNPROVEN
+```
+
+Pentru EGN 2.1, statusul public corect este:
+
+```text
+sector orchestration core + Meta-EGN = IMPLEMENTED / VERIFIED (SHADOW-FIRST)
+authoritative production routing      = NOT PROMOTED
+physical multimodal sensor stacks     = BLUEPRINT / NOT VERIFIED LIVE
+```
+
+---
+
+## Appendix — lucrări focalizate și subteorii sursă
+
+Pe lângă fișierele existente, vNext adaugă:
 
 | Fișier | Temă |
 |--------|------|
-| `TSD_Framework_Time_as_Self_Deviation.md` | TSD |
-| `liber_arbitru_reflexie.md` / `Free_Will_Reflection.md` | TI / liber arbitru |
-| `declansarea_asimetriei_trigger.md` / `Triggered_Asymmetry_Activation.md` | Trigger |
-| `Teoria_Variatiei_Final.md` / `Variation_Theory_Final.md` | Variație |
-| `teoria_monolitului.md` / `Monolith_Theory.md` | Monolit (tehnic) |
-| `Monolitul_Binelui_Raului_Superpozitia_Etica.md` | Etică superpoziție |
-| `philosophy_of_monolith_ethics.md` | Filozofie etică |
-| `Curiosity_to_Volition_Loop.md` | Curiozitate → voință |
-| `Astra_Stability_Waves_S0_S3_Path_A_Note.md` | Stabilitate §8.3 |
-| `filosofie_bine_rau.md` / `Philosophy_of_Good_and_Evil.md` | Filozofie bine/rău |
-| `TSD_engine_scaffold.md` | Scaffold TSD (EN) |
-| `Quantum_Ethical_Logic_and_Monolithic_Networks.md` | Logică etică cuantică |
-| `Digital_Neurogenesis.md` | DN v1 istoric |
-| `Digital_Neurogenesis_EGN_v2.md` | DN/EGN runtime v2 |
+| `CDSEE_Cross_Domain_Synthesis_Entanglement_Engine.md` | goal-driven cross-domain synthesis; “entanglement” = constraint coupling |
+| `Qualia_as_Individually_Calibrated_Perception.md` | ipoteza calibrării individuale + functional proxy; phenomenal claim = unproven |
+
+Documentul scurt `Qualia_Emergent_Integrated_Process_Hypothesis` nu este publicat ca a doua teorie canonică; ideile distincte sunt absorbite în lucrarea Qualia mai completă.
+
+Documentele brute EGN 2.0 / plasticitate stratificată sunt consolidate în `03_adaptive_architecture` pentru a evita scheme paralele și contradicții de nomenclatură.
+
+---
+
+## Ordine de lectură recomandată
+
+```text
+CRT
+→ TI/TSD Preprint
+→ Adaptive Neuroplastic Cognitive Architecture
+→ Runtime Synthesis
+→ focused appendices as needed
+```
 
 ---
 
 ## Depunere Zenodo / OSF
 
-1. ZIP acest folder.  
-2. **Primary:** preprint EN (`01_preprint/*.md` sau DOCX).  
-3. **Supplementary:** `02_CRT/` + `04_runtime_synthesis/` + `appendix/`.  
-4. **Implementation evidence:** link repo (cod + teste) — câmp separat.
+1. Pentru snapshot istoric al pachetului anterior, folosește `main` / tag-ul asociat acelei depuneri.  
+2. Pentru vNext, arhivează branch-ul sau un tag dedicat după review final.  
+3. **Primary citation target:** preprint EN din `01_preprint/`.  
+4. **Supplementary canonical architecture:** `02_CRT/` + `03_adaptive_architecture/` + `04_runtime_synthesis/` + `appendix/`.  
+5. **Implementation evidence:** link separat către cod/teste când este publicabil.
 
-**Sync:** `python scripts/sync_publication_package.py` · EN build: `python scripts/build_synthesis_en.py`
+`CITATION.cff` rămâne neschimbat în această reorganizare; preprintul rămâne lucrarea principală de citat.
 
 ---
 
