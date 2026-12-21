@@ -1,75 +1,61 @@
 # ASTRA — Adaptive Neuroplastic Cognitive Runtime
 
-[![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+### A research framework for experience-dependent artificial agency
 
-**Research publication package** — theory and architecture for adaptive AI agents with plastic memory, internal time, and emergent agency. Includes **Triggered Intention & Temporal Self-Deviation** (TI/TSD), **Causal Reverberation Theory** (CRT), and the **A.S.T.R.A. Runtime Synthesis**.
+**Author:** Teodor Cătălin Bîtica  
+**Publication status:** Editorial candidate v1.5.0-draft; not peer-reviewed  
+**Implementation evidence snapshots:** 1 August 2026 (original corpus); 4 September 2026 (architecture companion)  
+**License:** [CC BY-NC-ND 4.0](LICENSE)
 
-**Author:** [Teodor Cătălin Bîtica](mailto:bitica_catalin85@yahoo.com)  
-**License:** [CC BY-NC-ND 4.0](LICENSE)  
-**Version:** TI/TSD preprint v1.4.3 · package sync 2026-08-01
+## The research question
 
----
+What would it take for an artificial agent's previous experience to become a cause of its future decisions, rather than simply another piece of text available to its language model?
 
-## What this repository is
+ASTRA investigates that question through a model-independent cognitive runtime: a foundation model embedded in a system with persistent memory, internal regulatory state, a reference self-model, and mechanisms for evaluating and selectively consolidating experience. The motivating proposition is that **experience modifies the structure that filters the future**. If a change survives the immediate interaction and demonstrably changes later behaviour, it can become part of an agent's functional history.
 
-Public, citable **theory and specification** documents — not the full implementation codebase.
+This collection develops four complementary accounts of that proposition. Causal Reverberation Theory describes the underlying relationship between experience, plasticity and continuity. Triggered Intention and Temporal Self-Deviation propose functional mechanisms for action selection and an internal measure of accumulated discrepancy. The Adaptive Neuroplastic Cognitive Architecture describes the governance of persistent change: plasticity, sectors, routing and consolidation. The runtime synthesis then connects the theory and architecture to the reported implementation and its experimental boundaries.
 
-| Folder | Role |
-|--------|------|
-| [`01_preprint/`](01_preprint/) | Citable preprint (EN + RO; MD + DOCX) |
-| [`02_CRT/`](02_CRT/) | Causal Reverberation Theory — mother theory (RO + EN) |
-| [`04_runtime_synthesis/`](04_runtime_synthesis/) | How the cognitive runtime is built (RO + EN) |
-| [`appendix/`](appendix/) | Supporting sub-theories cited by the mother documents |
+## The manuscripts
 
-**Reading order:** CRT (why) → Preprint (what) → Runtime Synthesis (how) → Appendix as needed.
+| Work | Contribution | English | Romanian |
+|---|---|---|---|
+| **Causal Reverberation Theory (CRT)** | The theoretical foundation: how antecedent experience may acquire lasting causal influence through a plastic system. | [Read](02_CRT/en/Causal_Reverberation_Theory_EN.md) | [Citește](02_CRT/ro/Teoria_Reverberatiei_Cauzale.md) |
+| **Triggered Intention and Temporal Self-Deviation (TI/TSD)** | The primary preprint: a functional account of intention, an internal discrepancy accumulator, and the testable prediction of history-dependent divergence. | [Read](01_preprint/Triggered_Intention_and_Temporal_Self_Deviation_Preprint.md) | [Citește](01_preprint/Triggered_Intention_and_Temporal_Self_Deviation_Preprint_RO.md) |
+| **Adaptive Neuroplastic Cognitive Architecture** | The policy and architecture of selective plasticity, sectorized memory, consolidation and stability. | [Read](03_adaptive_architecture/en/ASTRA_Adaptive_Neuroplastic_Cognitive_Architecture_EN.md) | English edition only |
+| **Adaptive Cognitive Runtime Synthesis** | The architectural companion: memory, plasticity, regulatory feedback, continuity, evaluation, and the boundaries of the proposed runtime. | [Read](04_runtime_synthesis/en/ASTRA_Adaptive_Cognitive_Runtime_Synthesis_EN.md) | [Citește](04_runtime_synthesis/ro/ASTRA_Adaptive_Cognitive_Runtime_Synthesis.md) |
 
-### English canonical files (cite these)
+For a first reading, begin with the preprint. For the development of the theoretical argument, begin with CRT and then read the preprint. The architecture companion is the bridge from theory to policy; the runtime synthesis is intended for readers who want to understand how those mechanisms relate to the reported software implementation.
 
-| Document | Path |
-|----------|------|
-| **Preprint EN** | [`01_preprint/Triggered_Intention_and_Temporal_Self_Deviation_Preprint.md`](01_preprint/Triggered_Intention_and_Temporal_Self_Deviation_Preprint.md) |
-| Preprint EN (DOCX) | [`01_preprint/Triggered_Intention_and_Temporal_Self_Deviation_Preprint.docx`](01_preprint/Triggered_Intention_and_Temporal_Self_Deviation_Preprint.docx) |
-| Preprint RO | [`01_preprint/Triggered_Intention_and_Temporal_Self_Deviation_Preprint_RO.md`](01_preprint/Triggered_Intention_and_Temporal_Self_Deviation_Preprint_RO.md) |
-| **CRT EN** | [`02_CRT/en/Causal_Reverberation_Theory_EN.md`](02_CRT/en/Causal_Reverberation_Theory_EN.md) |
-| CRT RO | [`02_CRT/ro/Teoria_Reverberatiei_Cauzale.md`](02_CRT/ro/Teoria_Reverberatiei_Cauzale.md) |
-| **Runtime synthesis EN** | [`04_runtime_synthesis/en/ASTRA_Adaptive_Cognitive_Runtime_Synthesis_EN.md`](04_runtime_synthesis/en/ASTRA_Adaptive_Cognitive_Runtime_Synthesis_EN.md) |
-| Runtime synthesis RO | [`04_runtime_synthesis/ro/ASTRA_Adaptive_Cognitive_Runtime_Synthesis.md`](04_runtime_synthesis/ro/ASTRA_Adaptive_Cognitive_Runtime_Synthesis.md) |
-| Appendix EN | [`appendix/en/`](appendix/en/) |
-| Appendix RO | [`appendix/ro/`](appendix/ro/) |
+The preprint is also available as a Word document in [English](01_preprint/Triggered_Intention_and_Temporal_Self_Deviation_Preprint.docx) and [Romanian](01_preprint/Triggered_Intention_and_Temporal_Self_Deviation_Preprint_RO.docx). The [document map](00_DOCUMENT_MAP.md) identifies the supporting essays, conceptual models and historical specifications.
 
-See [`00_DOCUMENT_MAP.md`](00_DOCUMENT_MAP.md) for the full file map.
+## What is established, and what is not
 
----
+The project is an experimental research programme, not a declaration that artificial general intelligence or artificial consciousness has been achieved. The publication distinguishes three progressively stronger questions:
+
+1. **Architectural integration:** are the specified components connected and do they behave according to their contracts?
+2. **Causal contribution:** does a controlled change to experience or memory produce a measurable and attributable change in subsequent behaviour?
+3. **Generality:** does the architecture improve performance across unfamiliar tasks and over long horizons, beyond appropriate baselines at comparable resources?
+
+The previously reported implementation snapshot records internal software tests and partial integration. Those records are not independently reproduced here; passing a unit or integration test does not by itself answer the second or third question. The proposed twin-divergence study is meant to test history dependence, not to certify consciousness or general intelligence.
+
+Terms such as *digital qualia*, *self*, and *volition* are used in operationally defined senses when discussing the runtime. Earlier philosophical essays also use metaphysical and quantum-inspired imagery; those passages preserve the conceptual origins of the research and should not be read as experimental conclusions about physics, consciousness or moral universals.
+
+## Scope and reproducibility
+
+This repository contains the public research manuscripts and supporting notes. It does not contain the full private implementation, its datasets, or its executable validation suite. The technical and mathematical examples are explanatory illustrations or historical specifications, not an independently reproducible implementation. The underlying evidence dates remain unchanged: the original collection reflects the 1 August 2026 implementation snapshot; the architecture companion and two focused essays incorporate the separately documented 4 September 2026 publication branch. Neither is a new verification of the current runtime.
+
+See the [revision notes](REVISION_NOTES.md) for changes to this candidate and the remaining publication checks.
 
 ## Citation
 
-If you use this work, please cite the preprint (English canonical):
+The prior publication snapshot identifies the English preprint as version 1.4.3 (2026). Until the candidate is approved and released, cite the version actually consulted; do not cite the draft as a completed or peer-reviewed publication.
 
-> Bîtica, T. C. (2026). *Triggered Intention and Temporal Self-Deviation: A Functional Framework for Emergent Agency in Adaptive AI Systems* (v1.4.3). CC BY-NC-ND 4.0.
+> Bîtica, T. C. (2026). *Triggered Intention and Temporal Self-Deviation: A Functional Framework for Emergent Agency in Adaptive AI Systems*. Version 1.5.0-draft (editorial candidate).
 
-A [`CITATION.cff`](CITATION.cff) file is included for GitHub / reference managers.
+Machine-readable metadata: [CITATION.cff](CITATION.cff).
 
----
+## Rights and contact
 
-## License summary
+Copyright © 2025–2026 Teodor Cătălin Bîtica. The publication is distributed under [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/). Commercial use and redistribution of adaptations require separate permission from the copyright holder. The licence and ownership notices remain unchanged.
 
-Licensed under **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International**.
-
-- **Allowed:** share, link, read, academic citation with attribution  
-- **Not allowed without permission:** commercial use, redistribution of modified versions  
-
-Full terms: [LICENSE](LICENSE) · [Creative Commons deed](https://creativecommons.org/licenses/by-nc-nd/4.0/)
-
-**Commercial licensing:** bitica_catalin85@yahoo.com
-
----
-
-## Implementation
-
-Implementation source code and automated tests exist in a separate private repository.
-Selected reproducibility artifacts may be released in later versions. This publication
-package describes the theoretical and architectural framework only.
-
----
-
-**© 2025–2026 Teodor Cătălin Bîtica**
+Correspondence and licensing: [bitica_catalin85@yahoo.com](mailto:bitica_catalin85@yahoo.com).

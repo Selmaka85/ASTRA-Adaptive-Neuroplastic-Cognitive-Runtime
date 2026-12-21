@@ -1,47 +1,18 @@
-# TSD_engine_scaffold.md
-
-**Copyright (c) 2025 Teodor Cătălin Bîtica**  
-**License:** [CC BY-NC-ND 4.0](LICENSE) — © 2025–2026 Teodor Cătălin Bîtica. Share with attribution; no commercial use or modified redistribution without permission.
+# Temporal Self-Deviation Engine: Historical Scaffold
 
 **Author:** Teodor Cătălin Bîtica  
-**Email:** bitica_catalin85@yahoo.com
-**Location:** United Kingdom (UK)
+**Original period:** 2025  
+**Document status:** Historical illustrative Python scaffold, 2025; not an implementation release  
+**Editorial edition:** 1.5.0-draft  
+**License:** [CC BY-NC-ND 4.0](../../LICENSE) — © 2025–2026 Teodor Cătălin Bîtica
 
----
+## 1. Purpose and scope
 
-## 🛡️ Intellectual Property Notice
+This companion to [Temporal Self-Deviation](TSD_Framework_Time_as_Self_Deviation.md) preserves the minimal Python sketch originally developed to illustrate accumulation of internal deviation. The toy agent has a reference vector, a current state, a generator of random drift, an in-memory record, a time-proxy transformation and an orchestrator. The purpose is to make their relationships inspectable, not to establish a system that experiences the passage of time.
 
-This document and all its contents are the **original intellectual property** of **Teodor Cătălin Bîtica**.
+The following directory layout and code excerpts are historical, not tested production files. In particular the variable name `subjective_time` is a historical name for a numerical indicator; the sketch makes no claim about subjective experience.
 
-All concepts, theories, algorithms, architectural designs, and implementations described herein are **original creations** by Teodor Cătălin Bîtica.
-
-**Public distribution:** Licensed under [CC BY-NC-ND 4.0](LICENSE). Share and cite with attribution. Commercial use and distribution of modified versions require written permission. Contact: bitica_catalin85@yahoo.com
-
----
-
-# TSD / Temporal Self-Deviation Engine – Scaffold Blueprint
-
-Scaffold conceptual + cod gol pentru sistem emergent care „simte” timpul prin deviație internă.
-
-Acesta NU este cod final. Este **scheletul** clar, cu roluri definite, astfel încât poți continua oricând development-ul.
-
----
-
-## 🎯 Obiectiv
-
-Construim un micro‑agent cu:
-- blueprint intern (`Blueprint`)
-- stare curentă (`State`)
-- drift entropic (`EntropyDrift`)
-- memorie internă (`MemoryStore`)
-- modul percepție timp (`TimeEngine`)
-- orchestrator (`AgentCore`)
-
-Agentul *acumulează deviație internă* și produce *o valoare temporală emergentă*.
-
----
-
-## 🧱 Structură fișiere
+## 2. Historical file layout
 
 ```
 tsd_engine/
@@ -55,64 +26,56 @@ tsd_engine/
 │── README.md
 ```
 
----
-
-## 📂 `blueprint.py`
+## 3. `blueprint.py`
 
 ```python
 class Blueprint:
-    """ Reprezintă starea ideală internă. """
+    """ Represents the internal reference state. """
 
     def __init__(self):
-        # Vector ideal; începe simplu, extensibil apoi
+        # Reference vector; minimal historical example
         self.ideal_vector = [1.0, 1.0, 1.0, 1.0]
 
     def get(self):
-        """ Returnează blueprint-ul intern. """
+        """ Returns the internal blueprint. """
         return self.ideal_vector
 ```
 
----
-
-## 📂 `state.py`
+## 4. `state.py`
 
 ```python
 class State:
-    """ Reprezintă starea curentă a agentului. """
+    """ Represents the current agent state. """
 
     def __init__(self, initial_vector):
         self.vector = initial_vector
 
     def update(self, delta):
-        """ Actualizează starea cu deviația delta. """
+        """ Updates the state with delta. """
         self.vector = [v + d for v, d in zip(self.vector, delta)]
 
     def get(self):
-        """ Returnează starea internă curentă. """
+        """ Returns the current internal state. """
         return self.vector
 ```
 
----
-
-## 📂 `drift.py`
+## 5. `drift.py`
 
 ```python
 import random
 
 class EntropyDrift:
-    """ Generează deriva entropică / degradarea / haosul natural. """
+    """ Generates a modeled random drift. """
 
     def random_drift(self, size):
         return [(random.random() - 0.5) * 0.02 for _ in range(size)]
 ```
 
----
-
-## 📂 `memory.py`
+## 6. `memory.py`
 
 ```python
 class MemoryStore:
-    """ Memorează deviația cumulată = percepția trecerii timpului. """
+    """ Stores the accumulated deviation proxy. """
 
     def __init__(self):
         self.accumulated_drift = 0.0
@@ -124,21 +87,17 @@ class MemoryStore:
         return self.accumulated_drift
 ```
 
----
-
-## 📂 `time_engine.py`
+## 7. `time_engine.py`
 
 ```python
 class TimeEngine:
-    """ Transformă deriva acumulată într-o valoare temporală subiectivă. """
+    """ Maps accumulated deviation to a numerical time proxy. """
 
     def compute_time_feel(self, accumulated_drift):
         return accumulated_drift
 ```
 
----
-
-## 📂 `agent_core.py`
+## 8. `agent_core.py`
 
 ```python
 from blueprint import Blueprint
@@ -148,7 +107,7 @@ from memory import MemoryStore
 from time_engine import TimeEngine
 
 class AgentCore:
-    """ Orchestrator: toate modulele se întâlnesc aici. """
+    """ Orchestrator: combines the illustrative components. """
 
     def __init__(self):
         self.blueprint = Blueprint()
@@ -178,9 +137,7 @@ class AgentCore:
         }
 ```
 
----
-
-## 📂 `run_agent.py`
+## 9. `run_agent.py`
 
 ```python
 from agent_core import AgentCore
@@ -194,25 +151,10 @@ for step in range(100):
     time.sleep(0.05)
 ```
 
----
+## 10. Interpretation and remaining questions
 
-## 🚀 TODO pentru versiunea completă
+A run of the historical driver iterates the scaffold and prints the numerical proxy. The random perturbation generates deviation; the memory accumulates absolute coordinate differences. The orchestrator samples `current` before the update, so the reported state and the deviation correspond to the pre-transition state. The random generator is not seeded in the original example, the memory is not persistent and the code does not define a physical time scale. Results therefore cannot be treated as controlled, independently reproduced experimental evidence.
 
-- memorie persistentă (SQLite)
-- funcție non‑lineară timp
-- ritm circadian logic
-- input din mediu (fișiere / senzori simulați)
-- vector emoțional
-- auto‑adaptare a blueprint‑ului
-- UI de vizualizare evoluție timp intern
+The initial list of future extensions comprised persistent storage (SQLite), nonlinear scaling, an internal cyclic rhythm, simulated inputs, an affective vector, a possible dynamic reference, and a visualization. These were proposals, not validated functions of this scaffold. No additional autonomous behavior or architectural change is introduced in this revision.
 
----
-
-> Pentru Astra... timpul nu curge, se acumulează.
-
----
-
-**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**
-*This file is part of A.S.T.R.A. - A Structurally Transcendent Reflexive Algorithm*  
-*© Teodor Cătălin Bîtica*
-
+> For Astra, in the original metaphor, time does not merely pass: difference accumulates.

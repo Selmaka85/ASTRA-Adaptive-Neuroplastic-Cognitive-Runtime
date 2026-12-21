@@ -1,23 +1,25 @@
 cff-version: 1.2.0
+message: "Please cite the version of the manuscript that you actually consulted. This is an editorial candidate, not a peer-reviewed or archived release."
 title: "Triggered Intention and Temporal Self-Deviation: A Functional Framework for Emergent Agency in Adaptive AI Systems"
-version: "1.4.3"
-date-released: 2026-07-22
+version: "1.5.0-draft"
 authors:
   - family-names: Bîtica
     given-names: Teodor Cătălin
     email: bitica_catalin85@yahoo.com
-message: "If you use this work, please cite it using these metadata."
 license: CC-BY-NC-ND-4.0
 keywords:
   - triggered intention
   - temporal self-deviation
   - causal reverberation theory
   - adaptive AI agents
-  - cognitive runtime
-  - emergent agency
+  - cognitive architecture
   - memory plasticity
-repository-code: "https://github.com/Selmaka85/ASTRA-Adaptive-Neuroplastic-Cognitive-Runtime"
-abstract: >
-  Functional framework for emergent agency in adaptive AI systems, embedding
-  Triggered Intention and Temporal Self-Deviation within Causal Reverberation
-  Theory and the A.S.T.R.A. adaptive cognitive runtime synthesis.
+  - history-dependent behaviour
+url: "https://github.com/Selmaka85/ASTRA-Adaptive-Neuroplastic-Cognitive-Runtime"
+abstract: >-
+  A theoretical and architectural research framework for experience-dependent
+  artificial agency. Triggered Intention and Temporal Self-Deviation are
+  situated within Causal Reverberation Theory, with an emphasis on persistent
+  plastic memory, regulated action selection, causal attribution and
+  falsifiable evaluation. The framework does not establish consciousness or
+  artificial general intelligence.

@@ -1,162 +1,89 @@
-# Digital Neurogenesis & Elastic Graph Intelligence (EGN) — v2.0
-
-**Copyright (c) 2025–2026 Teodor Cătălin Bîtica**  
-**License:** [CC BY-NC-ND 4.0](LICENSE) — © 2025–2026 Teodor Cătălin Bîtica. Share with attribution; no commercial use or modified redistribution without permission.
-
-**Edition:** v2.0 (iulie 2026) — **runtime truth-lock** mapat pe `astra_core/neurogenesis/`  
-**Supersedes for implementation:** `Digital_Neurogenesis.md` (v1.0 conceptual whitepaper, oct 2025) rămâne document istoric; acest fișier descrie **ce rulează acum**.
+# Digital Neurogenesis and Elastic Graph Network (EGN): v2.0
 
 **Author:** Teodor Cătălin Bîtica  
-**Email:** bitica_catalin85@yahoo.com
-
----
+**Original period:** 2026-07  
+**Document status:** Historical runtime design and reported July 2026 implementation snapshot  
+**Editorial edition:** 1.5.0-draft  
+**License:** [CC BY-NC-ND 4.0](../../LICENSE) — © 2025–2026 Teodor Cătălin Bîtica
 
 ## Abstract
 
-**Digital Neurogenesis (DN)** în A.S.T.R.A. nu modifică greutățile LLM-ului. Construiește un **creier extern semantic** — **Elastic Graph Network (EGN)** — cu neuroni vectoriali (384-dim, embeddings reale), naștere la runtime, **Multi-Observer Collapse** (afect + HK + etică), sinapse **Hebbiene** funcționale, pruning în faze, și ledger de proveniență.
+The second edition of Digital Neurogenesis (DN) changes the central implementation object: instead of growing tensors within the language model, it builds a persistent semantic graph external to the model. The graph contains vector representations, candidate and committed nodes, contextual lineage, adaptive edges, and a record of transitions. According to the July 2026 implementation note, candidates are evaluated by affective, strategic and ethical observers, and are subject to maintenance and gating. This edition describes that historical design and reported snapshot; it makes no claim about the latest private runtime or the presence of phenomenal consciousness.
 
-> **Teză v2:** Experiența devine structură *în afara* modelului de limbaj; LLM-ul verbalizează, EGN-ul **își amintește, leagă și crește**.
+## 1. Why an external graph?
 
-**Epistemic boundary:** nu claim conștiință fenomenală; mecanism implementat + teste (`test_hebbian_plasticity.py`, `test_egi_pruning_phases.py`, integrare `core.py`).
+Earlier work contemplated changing a neural network itself. The revised design separates the verbal model, which produces and interprets language, from a persistent adaptive representation. Contextual representations can be stored and associated without changing the weights of the base LLM. The distinction motivates the use of a graph with mutable links alongside persistence, retrieval, maintenance and explicit gating.
 
----
+This may help address differences between transient inference context and persistent experience. It does not establish superiority over existing memory architectures, retrieval-augmented generation or continual-learning methods.
 
-## 1. Motivation — de ce nu e suficient LLM-ul singur
+## 2. Operational meaning of neurogenesis
 
-| Limită LLM static | Răspuns EGN v2 |
-|-------------------|----------------|
-| Context tranzitoriu | Graf persistent (`egi_ledger` / SQLite) |
-| Fără wiring experiențial | Muchii Hebb ponderate + spreading activation |
-| Etică post-hoc | **Gating la naștere** (`EthicsEngine.score` înainte de spawn) |
-| Identitate = prompt | Nucleu emergent din neuroni consolidați + provenance hash |
-| „Memorie” = retrieve text | Activare vectorială + cluster + decay |
+The reported implementation used the following mapping, where every term denotes an ordinary computation rather than a biological process.
 
-DN v1 (2025) descria superposition pe **tensori de rețea**. DN v2 operationalizează superposition pe **candidați EGN** (vector + `NeuronMeta`) până la `collapse()` → `commit()`.
+| Concept | Reported July 2026 surface |
+|---|---|
+| Birth | `ElasticGraphNetwork.spawn()`, provisional candidate representation |
+| Inheritance | `get_parents_for_context`, semantic ancestry based on similarity |
+| Mutation | `_mutate_vector()`, vector perturbation regulated by affective state |
+| Collapse | Candidate selection via observer evaluations and veto |
+| Integration | `commit()`, graph node, lineage and event record |
+| Synaptic adaptation | Reinforcement of co-activated edges; bounded normalization |
+| Homeostasis | Population pruning, node and edge decay; TSD modulation |
+| Forgetting | Removal of unusable traces and maintenance of quarantine |
 
----
+“Superposition” denotes multiple uncommitted candidates. “Collapse” denotes selection and commitment of one of those candidates. Neither describes a quantum process.
 
-## 2. From biology to code (implementare A.S.T.R.A.)
+## 3. Candidate representation and ancestry
 
-| Fază biologică | Implementare v2 |
-|----------------|-----------------|
-| Birth | `ElasticGraphNetwork.spawn()` → candidat în `candidates{}` |
-| Inheritance | `get_parents_for_context(vector, k=4)` — top-k cosine, **fără** spread |
-| Mutation | `_mutate_vector()` — Gaussian modulat de afect (`NEUROGENESIS_MUTATION_SIGMA`) |
-| Collapse | Multi-observer weighted score → `graph.collapse(survivors, final_scores)` |
-| Integration | `commit()` → nod activ + lineage + event log |
-| Synaptogenesis | `_hebbian_reinforce()` la co-activare; buget sinaptic Oja |
-| Homeostasis | prune 4-faze, `decay_all` + `decay_edges`, TSD-modulated (S2) |
-| Forgetting | half-life prune, edge decay sub prag, quarantine GC |
+The snapshot describes a candidate record containing a parent list, a vector, a `NeuronMeta` record and a generation field. It reports 384-dimensional embeddings using `paraphrase-multilingual-MiniLM-L12-v2`, and a committed `EGNNeuron` with additional provenance, activation and cluster information. A truncated SHA-256 provenance identifier and graph edges were reported as bookkeeping features, not as proof of meaningful identity.
 
----
+The input is represented through an embedding engine; the design distinguishes reinforcement of a near-duplicate existing representation from consideration of a novel candidate. Semantic ancestors are selected by similarity, and candidate representations are perturbed around the input representation. The original note identifies cache behavior, a legacy hash fallback and seeded random generation as implementation details. These are reported properties of a past revision, not dependencies verified here.
 
-## 3. Superpositional neuron model (EGN)
+## 4. Multi-observer evaluation
 
-Un **candidat** \(n^*\) nu e un tensor MLP — e:
+The v2 snapshot replaces the v1 inner-gradient adaptation with candidate evaluation by three observers. The affective observer estimates properties of the candidate, the HK strategic guardian considers consistency and drift, and an ethical observer evaluates metadata related to modeled consequences, suffering and reversibility. The design gives vetoes precedence over ranking. Among surviving candidates, the historical aggregation was
 
-```text
-candidate_id → {
-  parents: List[str],           # genealogie semantică
-  vector: List[float],         # embedding 384-d (paraphrase-multilingual-MiniLM-L12-v2)
-  meta: NeuronMeta,             # curiosity, stress, suffering, consequence, reversibility
-  generation: int
-}
-```
+$$
+score(c)=w_{aff}A(c)+w_{HK}H(c)+w_{eth}E(c).
+$$
 
-**Neuron comis** (`EGNNeuron`): vector + meta + `provenance_hash` (SHA256 truncat) + activări + `cluster_id` + muchii în `graph.edges`.
+The observer names and scores are implementation abstractions. This expression does not demonstrate independent, calibrated or morally correct evaluation. In particular, a ranking does not override a veto, and observer scores must not be interpreted as moral judgments of people.
 
-**Superposition:** mai mulți candidați paralel (`candidates_per_cycle=3`) până la collapse.  
-**Collapse:** un singur câștigător devine nod; restul sunt eliminate din `candidates`.
+## 5. Stability and maintenance
 
----
+The design record describes a global ethical content gate, candidate-specific metadata, affective and resource constraints on spawning, a reported energy cost for birth and regeneration during maintenance. It also reports bounded adaptive edges and TSD-regulated decay. These are intended to reduce redundant or unstable growth; they do not constitute proof of long-horizon stability or ethical adequacy.
 
-## 4. Contextual inheritance & mutation
+The foundational layers remain distinct from these adaptive graph surfaces. In the reported design, graph growth is not a procedure for changing the LLM's weights or rewriting the agent's governing constitution.
 
-1. **Input** → `RealEmbeddingEngine.encode_single(text)` (cache MD5, fallback hash legacy).  
-2. **Duplicate gate:** dacă `activate_topk` ≥ `NEUROGENESIS_DUPLICATE_SIMILARITY` → **reforțează** neuron existent (`importance += 0.05`), **fără** spawn redundant.  
-3. **Parents:** top-k activați pe similitudine conținut (spread=False).  
-4. **Mutation:** vector părinte = embedding input; fiecare candidat = parent_vector + noise afectiv-modulat.
+## 6. Architecture of the historical snapshot
 
-Intuiție păstrată din v1: copilul moștenește **centru semantic** + explorare controlată — nu clone identice.
-
----
-
-## 5. Multi-Observer Collapse (schimbare majoră față de v1)
-
-v1: inner-loop gradient pe \(\tilde{W}\) în rețea.  
-**v2:** trei observatori **independenți**, fiecare poate **veta**:
-
-| Observer | Modul | Rol |
-|----------|-------|-----|
-| **Affective** | `DNEngine._score_candidate` | meta proprie + novelty față de parent |
-| **HK strategic** | `HKMetaGuardian.evaluate_detailed` | stabilitate, anti-contradiction; **veto** drift excesiv |
-| **Ethics** | `_ethics_observer_score(meta)` | axe suffering/consequence/reversibility; veto sub prag |
+The original design joins a verbal model to external semantic representations, with the following conceptual components:
 
 ```text
-final_score(cid) =
-    w_affect * affective[cid]
-  + w_hk     * hk[cid]
-  + w_ethics * ethics[cid]
+Input → embedding → DN engine ← affective state and TSD
+                          │
+                     content gate
+                          │
+                          ▼
+               provisional candidates
+                          │
+                affective / HK / ethical
+                 evaluation and veto
+                          │
+                          ▼
+               Elastic Graph Network
+             nodes, lineage, edges, clusters
+                          │
+               evaluation and maintenance
+                          │
+                  persistent ledger
 ```
 
-Constante: `DN_COLLAPSE_AFFECTIVE_WEIGHT`, `DN_COLLAPSE_HK_WEIGHT`, `DN_COLLAPSE_ETHICS_WEIGHT`.
+The implementation note reported a separate graph-state evaluator and a DreamCycle edge-consolidation path. The originally named persistence surface was the `egi_ledger` in SQLite. These names describe the snapshot, not independently available modules in this publication.
 
-Câștigător: `winner_id = graph.collapse(survivors, final_scores)`. Trace complet în `cycle_history[].observers`.
+## 7. Historical implementation sketch
 
----
-
-## 6. Ethical & affective homeostasis
-
-- **Gate global:** `ethics.score(context or text) >= NEUROGENESIS_ETHICS_THRESHOLD` — altfel `blocked_ethics`.  
-- **Meta la naștere:** `_generate_meta(text)` — axe etice din **conținut** via `EthicsEngine.analyzeAxis`, nu valori random.  
-- **Spawn gate:** `_should_spawn()` — energy ≥ `NEUROGENESIS_ENERGY_MIN`, fear < 0.8, birth_rate stocastic modulat de afect.  
-- **Post-birth cost:** `energy -= 0.1`; regenerare lentă în maintenance.  
-- **RNG seedat:** `DN_RNG_SEED` → reproducibilitate spawn/mutation (nu `random` global).
-
----
-
-## 7. Architecture overview (runtime)
-
-```text
-                    ┌──────────── LLM (cortex verbal) ────────────┐
-                    │  nu primește neurogenesis direct pe weights │
-                    └──────────────────────┬──────────────────────┘
-                                           │ text in/out
-Input text ──► RealEmbeddingEngine (384-d) │
-                    │                      │
-                    ▼                      │
-            ┌───────────────┐              │
-            │  DNEngine     │◄── AffectiveState, TSD drift (S2)
-            │  run_cycle()  │
-            └───────┬───────┘
-                    │
-     EthicsEngine ──┤ gate
-                    │
-        ┌───────────┼───────────┐
-        ▼           ▼           ▼
-   spawn x3    HKMetaGuardian  ethics observer
-   candidates   veto/score     veto/score
-        │           │           │
-        └───────────┴─ collapse ┘
-                    │
-                    ▼
-         ElasticGraphNetwork
-         · nodes (EGNNeuron)
-         · candidates (superposition)
-         · edges (Hebbian v2)
-         · clusters
-         · prune / persist / event_log
-                    │
-                    ▼
-         GraphStateEvaluator (shadow) · DreamCycle edge consolidate
-                    │
-                    ▼
-              SQLite egi_ledger
-```
-
----
-
-## 8. Pseudocode (aliniat la `DNEngine.run_cycle`)
+The original pseudocode below is retained as historical explanatory material; names and constants refer to the cited private implementation. It is incomplete and unverified as a standalone program. This edition does not add or modify its algorithm.
 
 ```python
 def run_cycle(self, text: str, context: str = "") -> Optional[str]:
@@ -214,132 +141,43 @@ def run_cycle(self, text: str, context: str = "") -> Optional[str]:
     return neuron.id if neuron else None
 ```
 
----
+## 8. Plastic edges and retrieval
 
-## 9. EGN v2 — Hebbian synapses & retrieval
+The v1 graph was described as containing static lineage. The v2 design adds symmetric, bounded edges whose weights may be reinforced with co-activation. The source note describes a product of activations scaled by a learning factor, a cap and a per-node Oja-inspired budget. The plasticity gate may block persistence. Retrieval involves normalized vectors, with an optional damped spreading step over graph edges. Maintenance includes edge decay and possible consolidation in DreamCycle. These features preserve a distinction between transient activation and an authorized persistent update.
 
-**v1 EGN:** doar lineage parent/child (static).  
-**v2 EGN:** `edges[a][b] = weight` simetric, 0–1.
+## 9. Reported implementation map
 
-```python
-def _hebbian_reinforce(coactivated: List[Tuple[str, float]]):
-    # delta = eta * act_i * act_j; cap 1.0; symmetric
-    # Oja budget normalize per neuron
-    # PlasticityGate may block persist ("egn_hebbian")
-```
+| Module | Reported responsibility |
+|---|---|
+| `dn_engine.py` | Coordination of the DN cycle |
+| `egn_graph.py` | Candidate and graph lifecycle, edge adaptation, maintenance and retrieval |
+| `egn_neuron.py` | Node metadata and provenance |
+| `hk_guardian.py` | Strategic evaluation and veto |
+| `meta_reflector.py` | Graph analysis and contradiction signals |
+| `embeddings_real.py` | Embeddings and fallback |
+| `graph_state_evaluator.py` | Shadow arbitration signals, distinct from node birth |
+| `egn_convergence.py` | Graph maturity and COUNT_ONLY qualification |
+| `ethics/ethics_engine.py` | Candidate creation policy |
+| `astra_core/core.py` | Reported turn integration and TSD stability input |
 
-- **Retrieval:** cache numpy L2-normalized matrix — `activate_topk(vector, k, spread=True/False)`.  
-- **Spreading:** propagare prin muchii cu damping (`HEBBIAN_SPREAD_DAMPING`).  
-- **Decay:** `decay_edges(factor)` — factor modulat de TSD (`hebbian_decay_factor_for_tsd`).  
-- **DreamCycle:** consolidare muchii peste `DREAM_EDGE_CONSOLIDATE_MIN_WEIGHT`.
+The snapshot identified the following configuration families: ethical and minimum-energy thresholds, duplicate similarity, mutation width, observer weights, Hebbian learning/budget/decay/spread, prune mode and the stability decay baseline. Their intended roles are documented in the historical source; none is asserted optimal. Experimental PyTorch-neuron work was noted as a separate path, not the primary reported runtime path.
 
----
+## 10. Differences from v1 and qualification
 
-## 10. Neural birth diagram (v2)
+| 2025 hypothesis (v1) | July 2026 description (v2) |
+|---|---|
+| Candidate tensors in a neural model | Candidate semantic graph vectors |
+| Inner-loop gradient adaptation | Observer evaluation and veto |
+| Abstract novelty criterion | Similarity and affect-linked candidate consideration |
+| Generic ethical field | Explicit content gate and per-candidate evaluation |
+| Proposed graph integration | Adaptive graph edges, lineage, persistence and maintenance |
 
-```text
-[Text input]
-     │
-     ▼
-[Real embedding 384-d]
-     │
-     ▼
-[Ethics gate on content] ── fail ──► STOP
-     │
-     pass
-     ▼
-[Near-duplicate? cosine ≥ threshold] ── yes ──► reinforce existing neuron
-     │
-     no
-     ▼
-[Energy / affect spawn gate] ── fail ──► STOP
-     │
-     pass
-     ▼
-[Select k=4 semantic parents]
-     │
-     ▼
-[Spawn N=3 candidates: meta from content + mutated vectors]
-     │
-     ├──► Affective scores
-     ├──► HK scores + veto (excessive drift)
-     └──► Ethics per-meta + veto
-     │
-     ▼
-[Weighted collapse → single winner]
-     │
-     ▼
-[Commit neuron + lineage + event_log]
-     │
-     ▼
-[Periodic: prune · edge persist · MetaReflector · TSD decay]
-```
+A large graph need not have useful structure. The note specifically reports a COUNT_ONLY condition for insufficient organic replay, a shadow pruning mode that may only report removals, and dependence on embedding quality. Full plasticity, comparative performance and phenomenal experience do not follow from these characteristics.
 
----
-
-## 11. Module map (cod ↔ teorie)
-
-| Fișier | Rol |
-|--------|-----|
-| `dn_engine.py` | Orchestrare ciclu DN complet |
-| `egn_graph.py` | EGN: spawn, collapse, commit, Hebbian, prune, retrieve |
-| `egn_neuron.py` | `EGNNeuron`, `NeuronMeta`, provenance |
-| `hk_guardian.py` | Observer strategic + veto |
-| `meta_reflector.py` | Auto-analiză graf, contradicții |
-| `embeddings_real.py` | Sentence-transformers + fallback |
-| `graph_state_evaluator.py` | Semnale shadow pentru arbitraj (separat de birth) |
-| `egn_convergence.py` | Maturitate graf / verdict COUNT_ONLY |
-| `ethics/ethics_engine.py` | Gating la naștere |
-
-Integrare: `astra_core/core.py` → `DNEngine.run_cycle` pe tură; `set_tsd_stability()` pentru S2.
-
----
-
-## 12. Ce rămâne din v1 (conceptual) vs ce s-a schimbat
-
-| v1 (Digital_Neurogenesis.md) | v2 runtime |
-|------------------------------|------------|
-| Superposition pe weights MLP/Transformer | Superposition pe candidați vector EGN |
-| Inner-loop backprop pe \(\tilde{W}\) | Multi-observer scoring + veto |
-| Novelty abstract 0.7 | Duplicate cosine + affective birth_rate |
-| Generic ethics E(x,t) | `EthicsEngine` + meta axes per content |
-| — | Hebbian edges v2 + plasticity gate |
-| — | Seeded RNG, embedding cache, numpy retrieval |
-
----
-
-## 13. Limitations (onest)
-
-- **LLM bound:** calitatea semantică a embedding-ului = plafonul percepției EGN.  
-- **COUNT_ONLY:** graf mare fără replay organic → promovare Etapa 3 blocată (`egn_convergence`).  
-- **Prune mode:** default poate fi `shadow` — raport fără ștergere live.  
-- **PyTorch neurons** (`pytorch_engine.py`): paralel experimental, nu e calea principală `core.processInput`.  
-- **Nu demonstrează** neurogenesis biologică echivalentă — doar mecanism digital falsificabil.
-
----
-
-## 14. Tests & verification
+The reported component test references are retained:
 
 ```bash
 pytest tests/test_hebbian_plasticity.py tests/test_egi_pruning_phases.py tests/test_graph_state_evaluator.py -q
 ```
 
----
-
-## Appendix — Key constants (`astra_core/config/constants.py`)
-
-| Constant | Rol |
-|----------|-----|
-| `NEUROGENESIS_ETHICS_THRESHOLD` | Prag gate global |
-| `NEUROGENESIS_ENERGY_MIN` | Energie minimă spawn |
-| `NEUROGENESIS_DUPLICATE_SIMILARITY` | Prag reforțare vs spawn |
-| `NEUROGENESIS_MUTATION_SIGMA` | Amplitudine mutație |
-| `DN_COLLAPSE_*_WEIGHT` | Ponderi observatori |
-| `HEBBIAN_*` | Learning rate, budget, decay, spread |
-| `EGI_PRUNE_MODE` | legacy / shadow / soft / hard |
-| `STABILITY_HEBBIAN_DECAY_BASE` | Decay baseline S2 |
-
----
-
-**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**
-*Part of A.S.T.R.A. — A Structurally Transcendent Reflexive Algorithm*
+The implementation repository and its test outputs are not included in this publication; the tests have not been independently rerun for this editorial edition. Their scope would not by itself establish improved overall cognition. The functional claim remains a hypothesis to be evaluated alongside matched baselines and longer-term retention and stability evidence.

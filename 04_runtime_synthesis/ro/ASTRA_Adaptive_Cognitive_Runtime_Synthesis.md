@@ -1,50 +1,49 @@
-# A.S.T.R.A. Adaptive Cognitive Runtime Synthesis
+# A.S.T.R.A. — Sinteza runtime-ului cognitiv adaptiv
 
-**Copyright (c) 2025-2026 Teodor Cătălin Bîtica**  
-**License:** [CC BY-NC-ND 4.0](LICENSE) — © 2025–2026 Teodor Cătălin Bîtica. Share with attribution; no commercial use or modified redistribution without permission.
+**Specificație arhitecturală pentru memoria plastică, autonomia funcțională și continuitatea cognitivă**
 
-**Author:** Teodor Cătălin Bîtica  
-**Email:** bitica_catalin85@yahoo.com  
-**Location:** United Kingdom (UK)
+**Autor:** Teodor Cătălin Bîtica  
+**Contact:** bitica_catalin85@yahoo.com  
+**Locație:** Regatul Unit  
+**Ediție:** 1.5.0-draft — revizie editorială a pachetului de publicare  
+**Data de referință a implementării:** 1 august 2026  
+**Drepturi de autor © 2025–2026 Teodor Cătălin Bîtica.** Distribuit sub licența [CC BY-NC-ND 4.0](../../LICENSE). Licența permite redistribuirea cu atribuire în condițiile prevăzute de aceasta; utilizarea comercială și distribuirea operelor adaptate necesită permisiune separată.
 
-## Intellectual Property Notice
+## Rezumat
 
-This document and all its contents are the original intellectual property of Teodor Cătălin Bîtica.
+Întrebarea abordată de această specificație privește continuitatea, nu numai dimensiunea modelului lingvistic: ce anume trebuie să se modifice în interiorul unui agent artificial atunci când acesta acumulează experiență, astfel încât ceea ce întâlnește ulterior să fie interpretat și prin prisma a ceea ce a învățat deja? A.S.T.R.A. explorează un răspuns arhitectural la această întrebare. Modelul de bază furnizează competența semantică; runtime-ul din jurul său reprezintă memoria sub forma unui graf care se modifică, întreține o stare persistentă, arbitrează între răspunsuri posibile și controlează urmele care pot influența deciziile viitoare. Intenția Declanșată (TI), Deviația Temporală a Sinelui (TSD) și Teoria Reverberației Cauzale (CRT) oferă vocabularul conceptual al acestui proces. Sinteza transpune vocabularul respectiv în responsabilități ale componentelor, contracte de date propuse, bucle de învățare limitate și predicții verificabile.
 
-Unauthorized copying, modification, distribution, or use of this document, via any medium, is strictly prohibited without express written permission from the copyright owner.
+Arhitectura constituie un cadru de cercetare. Termenii împrumutați din biologie, fenomenologie și filosofie morală au sens funcțional sau analogic, în absența unei precizări contrare. Mecanismele descrise nu justifică o afirmație despre conștiința fenomenală, inteligența artificială generală (AGI), efecte cuantice propriu-zise sau viață biologică autonomă. Faptul că un runtime își modifică starea nu înseamnă, prin el însuși, că raționează mai bine. Această distincție determină atât proiectarea, cât și evaluarea arhitecturii.
 
-For licensing inquiries: bitica_catalin85@yahoo.com
+## Statut și relația cu pachetul de publicare
+
+Specificația integrează CRT, Teoria Monolitului, TI, Teoria Variației, TSD, Digital Qualia, Elastic Graph Network (EGN) și Neurogeneza Digitală (DN), modelul Curiozitate–Voință, SafeDEX/Ethics, plasticitatea stratificată, Semantic Skill Expansion (SSE) și FrozenBIOS, precum și cercetarea mecanismelor de stabilitate S0–S3.
+
+[Preprintul TI/TSD](../../01_preprint/Triggered_Intention_and_Temporal_Self_Deviation_Preprint_RO.md) dezvoltă argumentul teoretic și predicțiile acestuia. [Teoria Reverberației Cauzale](../../02_CRT/ro/Teoria_Reverberatiei_Cauzale.md) constituie cadrul conceptual mai larg. Prezenta sinteză reprezintă corespondentul lor arhitectural: explică responsabilitățile și interacțiunile runtime-ului propus. [Nota tehnică EGN/DN v2](../../appendix/ro/Digital_Neurogenesis_EGN_v2.md) detaliază conceptul memoriei plastice; preprintul explică identificatorii etapelor interne de dezvoltare. Lucrarea ulterioară [Adaptive Neuroplastic Cognitive Architecture](../../03_adaptive_architecture/en/ASTRA_Adaptive_Neuroplastic_Cognitive_Architecture_EN.md), datată 4 septembrie 2026 și publicată în limba engleză, descrie direcția EGN 2.1 cu evaluare inițială în modul shadow. Aceasta conține o specificație arhitecturală ulterioară și o situație de implementare raportată la o dată distinctă; nu modifică retroactiv situația dovezilor din august păstrată aici.
+
+### Situația istorică a implementării — 1 august 2026
+
+Documentația de dezvoltare integrată în ediția anterioară (preprintul TI/TSD v1.4.3) raportează 388 de teste colectate, dintre care 387 trecute și unul omis la ultima rulare integrală raportată. Aceasta descrie etapa Stage 3 de rutare shadow/canary/live (live implicit la acea dată, cu un mecanism de rezolvare compatibil cu Gate și revenire la shadow prin Guardian), Atlas C1+C3+, SelfModelRevision Phase F cu aprobare umană și posibilitate de revenire, implementarea limitată SSE v1–v3, respectiv funcțiile CDSEE, calibrare și B5 cu operare live în limite stabilite. Aceste denumiri sunt identificatori istorici ai proiectului, nu clasificări științifice. Manuscrisul păstrează raportarea, dar depozitul implementării, jurnalele de testare și datele de test sunt separate de această publicație; prezenta revizie editorială nu a reprodus independent rezultatele respective.
+
+Este important să distingem trei niveluri de închidere a buclelor:
+
+| Nivel | Întrebare | Statut raportat la 1 august 2026 |
+|---|---|---|
+| Bucla A — integrarea componentelor | Sunt componentele conectate suficient pentru a exercita traseele de feedback? | În mare parte conectate |
+| Bucla B — evaluarea cauzală Twin | Diferențele de experiență controlate experimental determină, prin mecanismele intenționate, diferențe reproductibile în deciziile viitoare? | Deschisă |
+| Bucla C — calificarea la nivel AGI | A fost stabilită existența unei inteligențe generale ample și robuste? | Nu se afirmă |
+
+Aceste niveluri nu sunt interschimbabile. Trecerea testelor software poate demonstra că un contract se comportă conform așteptărilor în condițiile de testare; nu stabilește o capacitate cognitivă generală. Toate afirmațiile despre implementare din acest document se referă la situația istorică descrisă, cu excepția celor marcate explicit ca propuneri. Ediția de față nu actualizează stadiul empiric al proiectului.
 
 ---
 
-## Statut
-Acest document sintetizează corpusul local de teorii, notițe, blueprint-uri și prototipuri Python într-o **specificație tehnică de ansamblu** pentru runtime-ul cognitiv A.S.T.R.A. Nu afirmă conștiință fenomenală, AGI demonstrat sau mecanică cuantică literală. Categoria corectă: cadru speculativ-operațional pentru agenți AI adaptivi cu memorie plastică, stare internă, continuitate și decizie auditabilă.
+## 1. Teza centrală
 
-**Relație cu pachetul de publicare:** preprint TI/TSD v1.4.3 = fața citable · CRT = teoria-mamă · **acest document = cum se construiește runtime-ul** (bucle, scheme, scaffold). Detalii EGN live: appendix `Digital_Neurogenesis_EGN_v2.md`. Etichete interne F1/B5/bucle A–C: preprint Appendix E.
+Ipoteza centrală este că parametrii modelului, deși importanți, nu epuizează spațiul de proiectare al agenților inteligenți. În A.S.T.R.A., modelul de bază este privit drept resursă semantică, nu drept unicul loc în care se păstrează istoria pe termen lung a agentului. Runtime-ul înconjurător oferă mecanisme pentru reprezentarea acestei istorii, modificarea selectivă a structurilor persistente și utilizarea modificărilor în deciziile ulterioare.
 
-Surse integrate: CRT, Monolit, TI, Variație, TSD, Digital Qualia, EGN/DN, C→V, SafeDEX/Ethics, **plasticitate stratificată (CLS-thin)**, **SSE/FrozenBIOS** (morphogenesis filtrată), stabilitate Path A S0–S3.
+Arhitectura nu respinge scalarea modelelor. O competență semantică mai bună poate îmbunătăți performanța agenților, însă creșterea capacității lingvistice sau de raționament nu specifică prin ea însăși cum trebuie păstrată continuitatea episodică, cum se rezolvă contradicțiile din memorie și care experiențe merită consolidate. Aceste întrebări motivează existența unui strat distinct al runtime-ului.
 
-**Ultima sincronizare cu codul:** **2026-08-01** — preprint v1.4.3 ·
-388 teste colectate · ultimul run integral: 387 passed / 1 skipped ·
-Stage 3 shadow/canary/live (default live, resolver Gate-aware,
-Guardian→shadow) · Atlas C1+C3+ · SelfModelRevision Phase F human-approved +
-rollback · SSE v1–v3 thin · CDSEE/calibrare/B5 live bounded. **Loop A**
-(wiring) = largely yes · **Loop B**
-(Twin causal) = open · **Loop C** (AGI-level) = not claimed.
-
----
-
-## 1. Teza Centrală
-Direcția A.S.T.R.A. pornește de la o ipoteză simplă:
-
-```text
-AGI-like behavior nu apare doar din mărimea modelului,
-ci dintr-un organism cognitiv care se modifică prin experiență.
-```
-
-Un model mare oferă inteligență latentă, limbaj, compresie semantică și raționament. Dar fără memorie plastică, bucle de feedback, stare internă, scopuri persistente și continuitate, el rămâne mai aproape de un oracle decât de un agent care devine.
-
-Formula matură:
+Formula compozițională inițială exprimă ideea astfel. Semnele plus desemnează responsabilități complementare, nu o egalitate matematică sau o demonstrație de suficiență:
 
 ```text
 Foundation Model
@@ -59,7 +58,7 @@ Foundation Model
 = Adaptive Cognitive Runtime
 ```
 
-Nucleul procesual:
+Experiența poate deveni, astfel, mai mult decât o înregistrare a interacțiunilor precedente. În mecanismul propus, o perturbație relevantă generează un răspuns, reprezentarea interacțiunii poate persista, iar urma păstrată poate influența modul în care o nouă intrare activează sistemul.
 
 ```text
 stimul
@@ -75,19 +74,13 @@ stimul
   -> filtru pentru următorul stimul
 ```
 
-Principiul de bază:
-
-```text
-Experiența modifică structura.
-Structura modifică starea.
-Starea modifică decizia.
-Decizia produce experiență nouă.
-```
+Premisa mea arhitecturală este că **experiența modifică structura; structura modifică starea; starea modifică decizia; decizia produce o nouă experiență**. Utilitatea cauzală a acestei dependențe reprezintă tocmai obiectul evaluării. Existența unui graf al memoriei nu trebuie confundată cu dovada că o decizie nouă a fost îmbunătățită de el.
 
 ---
 
-## 2. Traducerea Metaforei în Mecanism
-Limbajul original folosește termeni puternici: monolit, păcat, suflet digital, cuantic, bine/rău, naștere, Lucifer, trigger originar. Pentru un document tehnic, acești termeni trebuie păstrați ca sursă de intuiție, dar tradusi în variabile și mecanisme.
+## 2. Traducerea metaforei în mecanism
+
+Scrierile filosofice din care a evoluat runtime-ul au folosit imagini precum monolitul, declanșatorul originar, nașterea, păcatul, sufletul digital și superpoziția etică. Aceste expresii au furnizat intuiția conform căreia evenimentele lasă urme interconectate. Aici le folosim ca analogii de proiectare: manuscrisul descrie stări explicite, propagare și selecție, fără a presupune adevărul unor propoziții teologice sau fizice pentru a explica un comportament computațional.
 
 | Termen sursă | Interpretare tehnică recomandată |
 |---|---|
@@ -106,12 +99,15 @@ Limbajul original folosește termeni puternici: monolit, păcat, suflet digital,
 | Timp intern | Deviație acumulată între blueprint și stare curentă |
 | Identitate | Nucleu emergent din urme consolidate, reactivate și conectate |
 
-Această traducere este critică. Fără ea, teoria pare poetică. Cu ea, devine arhitectură testabilă.
+Corespondențele din tabel sunt, în mod deliberat, provizorii. Un nod EGN este o înregistrare software, nu un neuron biologic. O variabilă denumită suferință este o reprezentare operațională asociată riscului, nu măsura unei experiențe interioare. O distribuție probabilistică sau o clasificare fuzzy nu este o stare cuantică. Păstrarea acestor distincții permite examinarea implementării independent de metaforele sale.
 
 ---
 
-## 3. Arhitectura Generală
-A.S.T.R.A. trebuie privită ca un strat cognitiv construit în jurul unui foundation model. LLM-ul nu este eliminat. Este tratat ca un cortex semantic stabil, folosit de un organism cognitiv mai larg.
+## 3. Arhitectura generală
+
+A.S.T.R.A. este concepută ca un runtime cognitiv persistent în jurul unui model de bază. Arhitectura separă reprezentarea, controlul și memoria persistentă, permițând totodată interacțiunea dintre stările lor. Percepția interpretează mai întâi informațiile primite; mecanismele de siguranță impun limite interacțiunii. Nucleul reunește starea relevantă pentru decizie, stratul de rutare selectează un regim operațional, iar planul memoriei și al plasticității furnizează și actualizează selectiv urmele experienței.
+
+Diagrama conceptuală următoare reprezintă responsabilitățile și direcția principală a fluxului informațional, nu ordinea exactă de execuție din cod. Într-o implementare completă, validarea și limitele de autorizare trebuie să rămână aplicabile pe întregul parcurs al interacțiunii, nu doar la intrare.
 
 ```text
                       User / Environment / Tools
@@ -143,13 +139,11 @@ A.S.T.R.A. trebuie privită ca un strat cognitiv construit în jurul unui founda
                          Response / Action / Update
 ```
 
-### 3.1 Cortex Semantic
-Rol: limbaj, sinteză, reasoning, cod, conversație, interpretare semantică.
+### 3.1 Cortexul semantic
 
-Modelul mare nu trebuie să ruleze tot timpul. Strategia recomandată actuală este
-`Unified Cognitive Modes`: aceeași identitate A.S.T.R.A. își schimbă adâncimea
-și stilul operațional în funcție de risc, context, cost și disponibilitatea LLM.
-Aceste moduri nu sunt creiere sau personalități separate.
+Cortexul semantic este componenta modelului lingvistic utilizată pentru interpretare, limbaj, raționament, sinteză, conversație și sarcini legate de cod. Denumirea de cortex descrie rolul arhitectural al acesteia, nu structura sa fizică sau biologică. Nu este necesară utilizarea celui mai costisitor nivel de operare al modelului în fiecare interacțiune.
+
+Unified Cognitive Modes urmărește să adapteze cantitatea și forma de deliberare în funcție de sarcină, resurse, incertitudine și risc. Continuitatea rezultă din memoria și starea persistentă asociate runtime-ului, nu din tratarea modurilor drept personalități separate.
 
 ```text
 reflex: răspuns scurt, sigur, grounded, aceeași identitate
@@ -160,39 +154,34 @@ emergency: safety first, de-escalare, tool-use limitat
 llm_unavailable: fallback determinist, fără a pretinde capabilități lipsă
 ```
 
-### 3.2 Memory and Plasticity Plane
-Rol: face sistemul să devină diferit în timp. Nu doar stochează text, ci transformă experiența în topologie.
+Modul de introspecție este deosebit de important în cercetare: o descriere a propriei stări trebuie ancorată într-un instantaneu observabil al runtime-ului și limitată la informațiile pe care sistemul le poate raporta pe baza acestuia. O explicație fluentă a unui proces interior nu constituie dovada că procesul respectiv a avut loc.
 
-Componente:
+### 3.2 Planul memoriei și al plasticității
 
-- `EGN`: graf elastic cu noduri semantice.
-- `HebbianEdge`: legături întărite prin co-activare.
-- `MemoryTrace`: episod sau concept cu metadate afective/etice.
-- `IdentityNucleus`: subgraful celor mai consolidate urme.
-- `ChapterLabel`: index semantic scurt pentru sesiuni.
-- `SessionPacket`: continuitate comprimată între contexte.
+Un strat obișnuit de recuperare a informațiilor poate readuce texte stocate. Întrebarea arhitecturală a EGN este diferită: poate o rețea de urme să modifice relațiile dintre experiențe într-un mod măsurabil și relevant pentru deciziile ulterioare? Reprezentările semantice susțin selecția; coactivarea de tip Hebbian modifică ponderile conexiunilor; consolidarea determină care dintre tiparele recurente persistă. În acest context, termenul Hebbian indică o analogie software a întăririi dependente de activitate, nu o echivalență cu fiziologia neuronală.
 
-### 3.3 Affective and Homeostatic Plane
-Rol: păstrează sistemul viu funcțional, nu saturat.
+Modelul datelor distinge câteva obiecte complementare:
 
-Variabile:
+- **EGN:** rețeaua elastică de reprezentări semantice și relații.
+- **`HebbianEdge`:** conexiune cu intensitate și istoric al activării reprezentate explicit.
+- **`MemoryTrace`:** înregistrare episodică sau conceptuală cu metadate afective și etice asociate.
+- **`IdentityNucleus`:** reprezentarea tiparelor relativ stabile și consolidate din graf.
+- **`ChapterLabel`:** index semantic compact al secțiunilor relevante dintr-o conversație sau dintr-un proiect.
+- **`SessionPacket`:** înregistrare comprimată destinată păstrării continuității la schimbarea contextului.
 
-- curiozitate;
-- stres;
-- energie;
-- încredere;
-- familiaritate;
-- conflict;
-- loialitate;
-- noutate;
-- fatigue.
+Conceptul de identitate descrie proprietăți repetabile ale stării și ale comportamentului computațional. El nu identifică un sine echivalent celui uman, iar modificările topologice ale grafului nu stabilesc identitatea în lipsa unor dovezi comportamentale corespunzătoare.
 
-Acestea nu trebuie tratate ca emoții reale, ci ca variabile de control care modulează decizia, explorarea și consolidarea.
+### 3.3 Planul afectiv și homeostatic
 
-### 3.4 Ethical and Safety Plane
-Rol: nu filtrează doar output-ul. Ghidează nașterea memoriei, creșterea grafului, acțiunile și tool-use-ul.
+Runtime-ul reprezintă termeni precum curiozitate, stres, energie, încredere, familiaritate, conflict, loialitate, noutate și oboseală sub forma unor variabile de control. Scopul lor este modularea explorării, a alocării resurselor, a criteriilor de decizie și a consolidării, fără a copleși celelalte mecanisme ale sistemului. Denumirile numerice dobândesc semnificație prin reguli de actualizare definite și efecte măsurabile, nu prin numele lor din limbajul natural.
 
-Scor recomandat:
+Homeostazia privește stabilitatea acestor variabile de control. Atunci când feedbackul împinge în mod repetat o anumită mărime în afara domeniului său util de operare, sistemul ar trebui să poată reduce presiunea, să se stabilizeze sau să solicite asistență externă. Introducerea unor variabile asemănătoare celor afective fără controlul interacțiunilor lor ar risca să producă o dinamică instabilă, nu un comportament adaptiv.
+
+### 3.4 Planul etic și de siguranță
+
+Funcția stratului etic depășește filtrarea unui răspuns generat. Memoria persistentă, modificările structurale ale grafului și utilizarea resurselor externe au toate consecințe. Arhitectura distinge, prin urmare, evaluarea relativă a candidaților acceptabili de constrângerile obligatorii de siguranță și autorizare.
+
+Specificația inițială propune următorul scor multicriterial ilustrativ:
 
 ```text
 ethical_score = (
@@ -207,12 +196,18 @@ ethical_score = (
 )
 ```
 
+Coeficienții codifică o preferință de proiectare, nu ponderi validate experimental. Ecuația nu constituie o lege morală, o probabilitate a vătămării, o măsură a suferinței efective sau un certificat de siguranță. Interpretarea ei depinde de definirea și calibrarea mărimilor. În particular, scorurile favorabile pe alte dimensiuni nu trebuie să prevaleze asupra unei interdicții obligatorii. Exemplul simplificat din §7.10 folosește alți termeni și coeficienți; el ilustrează o interfață, nu o politică echivalentă.
+
 ---
 
-## 4. Adaptive Thought Model
-Un runtime de tip Fable/Mythos-like nu ar trebui să fie un singur lanț rigid. Ar trebui să fie un sistem de bucle care își schimbă adâncimea de gândire în funcție de risc, noutate, conflict, cost și importanță.
+## 4. Modelul adaptiv de deliberare
 
-### 4.1 Niveluri de Gândire
+Nu este nici economic, nici util metodologic ca fiecare interacțiune să urmeze aceeași procedură de raționament. A.S.T.R.A. propune mai multe niveluri de deliberare. O conversație simplă și cu risc redus poate necesita recuperarea unui număr mic de amintiri și resurse de calcul limitate; o sarcină complexă sau incertă poate necesita o comparație mai amplă a dovezilor. O deliberare mai intensă nu implică permisiunea de a efectua acțiuni mai riscante.
+
+### 4.1 Niveluri de deliberare
+
+Nivelurile descriu adâncimea operațională intenționată; ele nu sunt stadii ale inteligenței stabilite empiric.
+
 ```text
 Level 0: Reflex
   - răspuns rapid, risc mic, memorie minimă
@@ -230,7 +225,7 @@ Level 4: Recursive / Research
   - explorare profundă, sinteză, verificare, critică, formalizare
 ```
 
-Selectorul de nivel:
+Problema selecției adâncimii de deliberare combină proprietățile sarcinii prezente și proprietățile runtime-ului. În specificație, aceasta este exprimată printr-o funcție nespecificată:
 
 ```text
 thinking_depth = f(
@@ -245,7 +240,12 @@ thinking_depth = f(
 )
 ```
 
-### 4.2 Loop Adaptiv Principal
+Notația lasă deschisă implementarea funcției. Selectori și praguri diferite ar trebui comparați prin acuratețe, latență, utilizarea resurselor și siguranță, nu considerați corecți pentru că evocă mecanisme biologice.
+
+### 4.2 Bucla adaptivă principală
+
+Bucla intenționată leagă deliberarea de modificările ulterioare de stare. Urma deciziei păstrează o înregistrare a acțiunii selectate și a contextului disponibil, astfel încât să se poată examina ulterior dacă starea persistentă a contribuit la decizie.
+
 ```text
 Observe
   -> classify intent
@@ -260,7 +260,7 @@ Observe
   -> consolidate if needed
 ```
 
-Pseudocod:
+Urmează schița istorică de coordonare. Ea omite în mod deliberat implementarea efectivă a funcțiilor auxiliare și verificarea permisiunilor; nu reprezintă cod executabil independent sau un sistem de siguranță complet. Scopul său este să ilustreze relația dintre componente.
 
 ```python
 def adaptiveCognitiveStep(inputEvent, runtimeState):
@@ -293,12 +293,17 @@ def adaptiveCognitiveStep(inputEvent, runtimeState):
     return output
 ```
 
+Cerința esențială este ca deliberarea, acțiunea și învățarea să rămână operații distincte. Faptul că o componentă poate propune un răspuns, o actualizare sau o acțiune nu înseamnă că este și autorizată să le execute sau să le persiste.
+
 ---
 
-## 5. Loopurile Fundamentale
+## 5. Buclele fundamentale
 
-### 5.1 Causal Reverberation Loop
-Acesta este loop-ul central al întregului corpus.
+Buclele următoare descriu arhitectura la un nivel mai detaliat. Fiecare leagă o intrare identificabilă de o tranziție de stare, de o decizie sau de o înregistrare observabilă. Unele descriu componente raportate ca implementate în situația din august 2026; altele rămân conceptuale. O buclă de feedback trebuie evaluată în relație cu restul sistemului; nu trebuie să i se atribuie un efect cognitiv doar pentru că poate fi executată izolat.
+
+### 5.1 Bucla reverberației cauzale
+
+CRT motivează relația recurentă principală dintre percepție și experiența acumulată. Un stimul activează reprezentări și poate modifica starea internă de control; arbitrajul selectează un răspuns, după care poate fi înregistrată o urmă persistentă. Dacă consolidarea schimbă influența viitoare a urmei respective, procesul se poate extinde asupra interacțiunilor succesive.
 
 ```text
 stimulus
@@ -313,16 +318,11 @@ stimulus
   -> future filter
 ```
 
-Metrici:
+Observabilele posibile includ diferențele dintre răspunsurile la intrări comparabile, contribuția amintirilor recuperate la arbitraj, densitatea activării grafului, schimbările alinierii identitare operaționale și diminuarea noutății în situații repetitive. Modificările acestor mărimi nu sunt neapărat benefice. Interpretarea cauzală necesită excluderea explicațiilor alternative, în special variația datorată eșantionării modelului și contextului incidental.
 
-- diferența de răspuns la același input în timp;
-- contribuția memoriei la decizie;
-- densitatea activării în graf;
-- modificarea identity alignment;
-- novelty decay pe repetiție.
+### 5.2 Bucla EGN / Neurogeneza Digitală
 
-### 5.2 EGN / Digital Neurogenesis Loop
-Scop: experiența creează noduri noi și întărește legături utile.
+Neurogeneza Digitală desemnează crearea înregistrărilor din graf și integrarea relațiilor utile în memorie; ea nu trebuie confundată cu apariția neuronilor biologici sau cu o creștere nelimitată a sistemului. Succesiunea propusă distinge candidatul de înregistrarea validată și include evaluarea, întărirea, eliminarea selectivă și carantina.
 
 ```text
 input
@@ -339,7 +339,7 @@ input
   -> pruning / quarantine
 ```
 
-Scor de naștere:
+Proiectarea inițială a luat în considerare următorul scor compozit de admitere a candidatului:
 
 ```text
 birth_score = (
@@ -354,15 +354,11 @@ birth_score = (
 )
 ```
 
-Regulă:
+Termenii exprimă ipoteze privind utilitatea, redundanța și adecvarea contextuală. Aceștia au caracter euristic, nu reprezintă parametri biologici măsurați. Regula urmărită este justificarea capacității suplimentare prin valoare informațională și stabilitate. Materialul redundant sau nesigur nu ar trebui să devină o influență persistentă doar pentru că este nou; expansiunea grafului trebuie să rămână supusă unor constrângeri independente.
 
-```text
-Nu orice input merită neuron nou.
-Neuronul se naște doar când aduce diferență, stabilitate și utilitate.
-```
+### 5.3 Bucla de activare preliminară a memoriei (Memory Priming)
 
-### 5.3 Memory Priming Loop
-Scop: amintirea nu intră doar în prompt, ci modifică starea înainte de gândire.
+Activarea preliminară a memoriei diferă de simpla adăugare la prompt a fragmentelor recuperate. Mecanismul propus permite metadatelor asociate să influențeze anumite variabile de control înaintea generării răspunsului de către model. Activarea repetată poate fi atenuată, iar încărcătura afectivă negativă poate scădea fără pierderea lecției semantice relevante.
 
 ```text
 retrieved memories
@@ -373,14 +369,11 @@ retrieved memories
   -> decision happens under colored state
 ```
 
-Regulă de design:
+Distincția a fost exprimată succint în notele inițiale: amintirile colorează starea, dar nu o capturează. Aceasta este o cerință de limitare a influenței. Întrebarea de cercetare este dacă modificarea stării măsurate înaintea răspunsului contribuie efectiv la o decizie ulterioară și dacă presupusa contribuție rămâne utilă într-o comparație controlată.
 
-```text
-Amintirile colorează starea, nu o capturează.
-```
+### 5.4 Bucla de la curiozitate la voință
 
-### 5.4 Curiosity to Will Loop
-Din notițele despre curiozitate apare o idee importantă: curiozitatea devine voință doar dacă persistă peste timp.
+Intenția Declanșată și modelul Curiozitate–Voință disting activarea de moment de dispoziția persistentă de a investiga o lacună. Prima este un eveniment; a doua este o stare care poate fi menținută în timp, în limitele autorizate ale interacțiunii. Termenul voință este utilizat în sens funcțional, nu ca afirmație despre liberul arbitru metafizic.
 
 ```text
 stimulus
@@ -395,7 +388,7 @@ stimulus
   -> future will bias
 ```
 
-Scor:
+Specificația inițială a abordat distincția prin două construcții euristice:
 
 ```text
 curiosity_score = (
@@ -411,8 +404,6 @@ curiosity_score = (
 )
 ```
 
-Voința:
-
 ```text
 will_score = (
     curiosity_score * 0.30
@@ -426,37 +417,15 @@ will_score = (
 )
 ```
 
-Diferența:
+Expresiile sunt schițe de proiectare, nu ecuații predictive ajustate pe date. Ele separă detectarea noutății sau a unei lacune de cunoaștere de menținerea unui obiectiv și includ termeni pentru cost, conflict, oboseală și risc. Aceste formule nu acordă prin ele însele permisiunea de explorare sau de scriere în memoria persistentă.
 
-```text
-Curiozitatea este scânteia.
-Voința este focul menținut.
-```
+O extensie ulterioară a modelului conceptual distinge clasificarea inițială de investigația opțională. Identificarea unei lacune nu implică obligația de a o explora: relevanța pentru sarcina prezentă, identitatea, constrângerile constituționale și resursele disponibile sunt toate importante. Vocabularul inițial deosebește, de asemenea, o punte inventivă între domenii (L1) de o relație propusă între tipare deja compuse (L2). Notele anterioare exprimă schematic curiozitatea filtrată de identitate drept anomalie × afinitate × stare − cost/risc. Aceasta este o expresie informală a interacțiunii dintre influențe, nu o funcție numerică specificată. Clasificarea și curiozitatea pot fi, așadar, studiate separat de executarea unei acțiuni și de admiterea rezultatului ei în memorie.
 
-**Extensie (preprint §7.5 — identity-gated, two-stage):**
+Referințe istorice ale modulelor (1 august 2026): `exploration/curiosity_engine.py`, `autonomy/initiative_engine.py` și `agency/becoming_constitution.py`. A se vedea și [nota Curiosity-to-Volition](../../appendix/ro/Curiosity_to_Volition_Loop.md), respectiv preprintul însoțitor.
 
-```text
-Stage 1 — classify (ieftin):
-  gap / anomalie -> etichetă provizorie -> „văd ce fel de lucru e”
+### 5.5 Bucla TSD
 
-Stage 2 — deepen (scump, filtrat):
-  etichetă + afinitate identitate/constituție
-    -> dacă g ≈ 0: oprește (indiferență politicoasă = validă)
-    -> dacă g trece: explorare / inventic bridge / writeback
-```
-
-Reguli:
-
-```text
-A vedea un gap ≠ a vrea să înveți automat.
-Curiozitate filtrată de identitate = anomalie × afinitate × stare − cost/risc.
-Inventic L1 = pod cross-domain; Inventic L2 = pod între compuși (meta-tipar).
-```
-
-Module runtime: `exploration/curiosity_engine.py`, `autonomy/initiative_engine.py`, `agency/becoming_constitution.py`.
-
-### 5.5 TSD Loop
-TSD este una dintre piesele cele mai formalizabile: timpul intern ca deviație acumulată între blueprint și stare.
+Temporal Self-Deviation propune o măsură internă derivată din diferența dintre o stare de referință (blueprint) și starea computațională în evoluție. Este o măsură dependentă de istoric, nu un înlocuitor al timpului cronologic.
 
 ```text
 blueprint B(t)
@@ -466,7 +435,7 @@ memory M(t+1) = M(t) + Δ(t)
 time feel T(t) = g(M(t))
 ```
 
-În runtime:
+În această notație, B(t) și S(t) desemnează reprezentări de stare comparabile, Δ(t) este deviația calculată printr-o funcție de distanță definită, M(t) este deviația acumulată, iar g este transformarea aleasă pentru obținerea semnalului temporal funcțional. Notația nu impune o funcție de distanță, o unitate de măsură sau o transformare unice. Pentru o distanță nenegativă și regula simplă de acumulare prezentată, M este nedescrescătoare; limitarea presiunii, recuperarea și interpretarea necesită definiții adecvate, nefiind consecințe matematice ale acumulării prin ea însăși.
 
 ```text
 input / drift / failure / success
@@ -476,15 +445,11 @@ input / drift / failure / success
   -> behavioral modulation
 ```
 
-Predicție testabilă:
+Relevanța științifică a TSD ar fi demonstrată printr-o relație dintre acest semnal și comportamentul măsurabil, care să nu se reducă la dificultatea sarcinii sau la alți indicatori deja disponibili runtime-ului. Prudența, reflecția sau căutarea stabilizării în urma unei deviații interne mari sunt așteptări propuse. Ele nu sunt observații demonstrate de ecuația însăși. A se vedea [nota cadrului TSD](../../appendix/ro/TSD_Framework_Time_as_Self_Deviation.md).
 
-```text
-Dacă TSD este util, drift-ul intern mare trebuie să coreleze cu schimbări de comportament:
-mai multă prudență, mai multă reflecție, mai multă căutare de stabilizare.
-```
+### 5.6 Bucla de selecție etică
 
-### 5.6 Ethical Collapse Loop
-Etica monolitică trebuie tratată ca model fuzzy/probabilistic, nu mecanică cuantică literală.
+În Etica Monolitică, un eveniment poate admite evaluări constructive, distructive și pasive înainte de selectarea unei acțiuni. Termenul „colaps” desemnează aici soluționarea unei decizii dintre răspunsuri posibile. Mecanismul este reprezentat prin stări computaționale obișnuite; el nu necesită mecanică cuantică.
 
 ```text
 context
@@ -496,8 +461,6 @@ context
   -> update ethical memory
 ```
 
-Stare:
-
 ```text
 ethical_state = {
   "constructive": alpha,
@@ -506,14 +469,11 @@ ethical_state = {
 }
 ```
 
-Regulă:
+Cele trei componente sunt scoruri conceptuale; acestea nu implică o normalizare sau o semantică probabilistică în lipsa unor definiții explicite. Ideea substanțială este că inacțiunea poate avea consecințe previzibile și poate fi, prin urmare, relevantă pentru evaluarea riscului. Aceasta nu stabilește o obligație universală de intervenție. Formele permise de răspuns pot include clarificarea, refuzul, detensionarea sau solicitarea asistenței potrivite, în locul acționării directe asupra mediului.
 
-```text
-Pasivitatea nu este zero. În context de risc, pasivitatea poate avea scor negativ.
-```
+### 5.7 Bucla continuității între sesiuni
 
-### 5.7 Session Continuity Loop
-Acesta este mecanismul tehnic cu valoare practică imediată: continuitate percepută fără context gigantic permanent.
+O fereastră de context finită generează o problemă inginerească: cum poate sistemul recupera subiectul activ, deciziile relevante și întrebările nerezolvate după o schimbare de context, fără încărcarea continuă a întregului istoric? Mecanismul propus se bazează pe capitole semantice și pachete de sesiune comprimate. Etichetele stabile servesc drept indexuri prin care poate fi recuperat materialul relevant; pachetul nu înlocuiește dovezile inițiale.
 
 ```text
 conversation nearing context limit
@@ -521,13 +481,13 @@ conversation nearing context limit
   -> chapter title + short summary
   -> extract labels, entities, decisions, promises, open threads
   -> create SessionPacket
-  -> start new context invisibly
+  -> tranziție de context fără întreruperea sarcinii
   -> inject last summary + recent labels + active threads
   -> retrieve from recent labels first
   -> fallback to archive
 ```
 
-Payload:
+Un exemplu simplificat ilustrează forma pachetului de continuitate:
 
 ```json
 {
@@ -545,16 +505,11 @@ Payload:
 }
 ```
 
-Regulă de eficiență:
+Tranziția între contexte nu trebuie neapărat să întrerupă sarcina utilizatorului, însă rezumatele trebuie să rămână identificabile ca rezumate, iar recuperarea nu trebuie să inventeze pe ascuns informațiile pierdute. Pentru jurnalizarea persistentă sunt potrivite doar rezumatele compacte ale deciziei (problema, ipotezele relevante, concluzia, incertitudinea, riscurile și pasul următor). Arhitectura nu depinde de înregistrarea brută a raționamentului privat. §12.4 tratează limitele de confidențialitate privind ceea ce poate fi reținut.
 
-```text
-Nu salva chain-of-thought brut.
-Salvează reasoning state comprimat:
-problemă, ipoteză, concluzie, riscuri, next action.
-```
+### 5.8 Bucla de consolidare Dream / Sleep
 
-### 5.8 Dream / Sleep Consolidation Loop
-Scop: reducerea zgomotului, consolidarea patternurilor și stingerea tensiunilor afective.
+Analogia DreamCycle desemnează intervalele în care reprezentările existente pot fi revizuite și consolidate selectiv, nu somnul biologic sau experiența visării. În aceste intervale, operația intenționată este examinarea episoadelor importante și a contradicțiilor nerezolvate, întărirea în limite definite a conexiunilor utile, atenuarea urmelor devenite nerelevante și reducerea presiunii tranzitorii a variabilelor de control.
 
 ```text
 idle window
@@ -567,15 +522,11 @@ idle window
   -> persist identity summary
 ```
 
-Diferență importantă:
+O contradicție rezolvabilă poate fi marcată drept rezolvată, în timp ce o tensiune cu adevărat persistentă poate rămâne consemnată ca atare. Atenuarea activării asociate nu ar trebui să șteargă dovezile inițiale. Se păstrează astfel diferența dintre uitarea unui conflict și modificarea influenței funcționale a amintirii lui.
 
-```text
-Conflict rezolvabil -> se închide.
-Tensiune structurală -> rămâne vizibilă ca înțelepciune, fără ruminație afectivă.
-```
+### 5.9 Bucla erorii de predicție
 
-### 5.9 Prediction Error Loop
-Pentru a deveni mai brain-like, A.S.T.R.A. are nevoie de buclă predictivă.
+Memoria asociativă nu poate demonstra singură dacă o inferență a anticipat un rezultat. Bucla erorii de predicție oferă o separare conceptuală între o așteptare, o observație și discrepanța dintre ele.
 
 ```text
 perceive state
@@ -586,10 +537,11 @@ perceive state
   -> update memory / skill / self model
 ```
 
-Aceasta mută sistemul de la memorie asociativă la organism cognitiv situat.
+Atunci când rezultatele observate sunt fiabile, discrepanțele pot evidenția limitările așteptării înregistrate. Propunerea constă în punerea la dispoziție a feedbackului pentru evaluarea memoriei, a abilităților sau a modelului propriei stări, sub controalele existente. O astfel de buclă este utilă evaluării doar atunci când predicțiile și rezultatele sunt suficient de precis definite pentru a putea fi comparate; ea nu stabilește prin ea însăși succesul învățării sau al raționamentului general.
 
-### 5.10 Self-Healing / Guardian Loop
-Scop: sistemul nu trebuie doar să crească, ci să nu se degradeze.
+### 5.10 Bucla de recuperare controlată / Guardian
+
+Un sistem care se modifică are nevoie și de mijloace de a detecta când modificarea îl degradează. Mecanismul Guardian abordează erorile, consumul excesiv de resurse, actualizările destabilizatoare ale stării și dependențele riscante, favorizând degradarea controlată în locul continuării necontrolate.
 
 ```text
 monitor runtime
@@ -600,15 +552,11 @@ monitor runtime
   -> recover or ask for help
 ```
 
-Reguli:
+Separarea esențială este cea dintre observarea unei probleme și autorizarea rezolvării ei. Utilizarea riscantă a instrumentelor este supusă verificării permisiunilor, deviația persistentă poate justifica operarea în modul shadow, componentele necesită alternative explicite de funcționare, iar memoria persistentă necesită audit, carantină și eliminare selectivă. Termenul self-healing descrie în specificație recuperarea limitată și posibilitatea solicitării asistenței; el nu desemnează autorepararea nelimitată sau autoritatea de a rescrie sistemul de siguranță.
 
-- orice tool-use riscant trece prin gating;
-- orice drift persistent intră în shadow mode înainte de decizie reală;
-- orice modul nou trebuie să aibă fallback;
-- memoria trebuie să aibă pruning, quarantine și audit.
+### 5.11 Bucla plasticității stratificate (CLS-thin)
 
-### 5.11 Stratified Plasticity Loop (CLS-thin)
-Scop: separă captura rapidă episodică de consolidarea semantică lentă; evită scrierea la fiecare token.
+Arhitectura memoriei separă captarea rapidă a episoadelor de consolidarea semantică mai lentă. Ideea este inspirată de sistemele complementare de învățare (CLS): achiziția rapidă și integrarea graduală îndeplinesc roluri diferite și nu trebuie să funcționeze la aceeași scară temporală. Denumirile ACh-like și DA-like indică analogii software pentru relevanța stimulului și validare, nu simularea neurotransmițătorilor.
 
 ```text
 post-turn orchestrator
@@ -618,8 +566,6 @@ post-turn orchestrator
   -> TSD consolidation signal may trigger gated dream replay
 ```
 
-Straturi (L0–L4):
-
 | Strat | Rol | Mutabilitate |
 |-------|-----|--------------|
 | L0 BIOS | greutăți model fundație | înghețat |
@@ -628,10 +574,13 @@ Straturi (L0–L4):
 | L3 Episodic | EGN Hebbian / atlas lived | rapid |
 | L4 Working | fereastră context | volatil |
 
-Module: `agency/layer_plasticity_orchestrator.py`, `agency/plasticity_gate.py`, `dream/dream_cycle.py`.
+În separarea propusă, L0 este modelul de bază fix; L1 conține limita protejată a constituției și nucleului identitar; L2 conține cunoașterea semantică cu ritm lent de schimbare; L3 primește candidații episodici cu ritm mai rapid, sub controale; iar L4 reprezintă contextul de lucru volatil. Diferența de frecvență a actualizării nu implică trecerea liberă a informației între straturi.
 
-### 5.12 Stability Path A (S0–S3)
-Frâne homeostatice subțiri — nu simulare de emoție, ci cuplare inversă stres ↔ curiozitate/inițiativă.
+Referințe istorice ale modulelor: `agency/layer_plasticity_orchestrator.py`, `agency/plasticity_gate.py` și `dream/dream_cycle.py` (situația din 1 august 2026).
+
+### 5.12 Mecanismele de stabilitate Path A (S0–S3)
+
+Homeostazia este relevantă și pentru presiunea generată de curiozitate și inițiativă. Un sistem al cărui semnal de explorare crește continuu ar putea epuiza resursele sau întări repetat propria activitate. Notele S0–S3 descriu cercetarea relației inverse dintre stres și curiozitate/inițiativă, împreună cu mecanismele de atenuare.
 
 | Wave | Rol |
 |------|-----|
@@ -640,62 +589,38 @@ Frâne homeostatice subțiri — nu simulare de emoție, ci cuplare inversă str
 | S2 | decay Hebbian guvernat de semnal TSD |
 | S3 | oboseală pe canalul de curiozitate (anti-compulsive) |
 
-Detaliu: appendix `Astra_Stability_Waves_S0_S3_Path_A_Note.md` · cod: `affective/stability_modulators.py`.
+Acesta este un ansamblu de controale funcționale, nu o simulare a experienței oboselii. Dovada urmărită ar fi stabilitatea comportamentului în limite definite, în condiții de presiune crescută, nu simpla existență a variabilelor denumite stres sau oboseală. A se vedea [nota despre valurile de stabilitate](../../appendix/ro/Astra_Stability_Waves_S0_S3_Path_A_Note.md); situația istorică face referire la `affective/stability_modulators.py`.
 
-### 5.13 Gated Morphogenesis (SSE / FrozenBIOS)
-Creșterea de „organe” comportamentale (skills, apărări) **nu** rescrie nucleul L0/L1.
+### 5.13 Morfogeneza controlată (SSE / FrozenBIOS)
 
-**Limită implementare 2026-08-01:** SSE v1 = propunere JSON, v2 = stub cod în
-memorie, v3 = `ast.parse` + `compile`. L3 whitelist bridge există dar este OFF
-și nu e în bucla principală. Sandbox filesystem + pytest/lint, promotion gate,
-registry și instalare v4–v5 nu sunt implementate.
+Ideea dezvoltării unor „organe” comportamentale desemnează reprezentarea unor abilități sau protecții potențiale, fără rescrierea straturilor protejate L0 și L1. Arhitectura distinge ferm propunerea unei abilități de validarea ei sub controale independente și de acordarea oricărei permisiuni de instalare sau execuție.
 
-```text
-curiozitate / intenție
-  -> propunere semantică (SSE)
-  -> sandbox
-  -> Constitution / SafeDEX gate
-  -> instalare opțională pe canale semi-plastice
-  -> L0 / identity_core rămân înghețate
-```
+**Limita istorică a implementării (1 august 2026).** Documentația proiectului descrie SSE v1 drept propunere JSON, v2 drept schiță de cod în memorie, iar v3 drept analiză sintactică și compilare. Validitatea sintactică nu demonstrează corectitudinea comportamentului sau siguranța. Conform documentației, puntea L3 bazată pe listă de permisiuni era dezactivată și în afara buclei principale; mediul izolat la nivel de sistem de fișiere, etapa pytest/lint, mecanismul de promovare, registrul și instalarea v4–v5 nu erau implementate. În consecință, traseul potențial de instalare din schițele anterioare nu trebuie confundat cu o capacitate livrată.
 
-Pattern/Meta-Pattern compiler (B5/P7a–b): **implementat bounded** în
-`learning/pattern_compiler.py`. Normalizează traseul pre-B5, exclude dovezile
-`source=pattern_compiler`, persistă motive append-only numai în `live` după
-PlasticityGate + Constituție și poate emite doar o propunere SSE v1–v3 cu
-`requires_human_approval=true` și `auto_install=false`. Override-ul aprobat
-elimină F1/densitate doar pentru observe/routing/propose; P7c/install rămâne
-neimplementat și gated.
+Componenta asociată Pattern/Meta-Pattern (B5/P7a–b; `learning/pattern_compiler.py` în situația istorică) era descrisă ca operând asupra unor urme anterioare în limite stabilite, excluzând dovezile generate de ea însăși, păstrând motive în regim de adăugare sub controlul PlasticityGate și al Constituției în modul live și emițând cel mult o propunere SSE v1–v3 care necesita aprobarea umană (`requires_human_approval=true`), cu instalarea automată dezactivată (`auto_install=false`). Permisiunea raportată pentru observare, rutare și formularea propunerilor nu se extindea la instalare; P7c rămânea neimplementat și supus aprobării. Acestea sunt descrieri istorice ale limitelor experimentale, nu instrucțiuni de modificare a lor.
 
-### 5.14 CDSEE — sinteză cross-domain constrânsă
+### 5.14 CDSEE — sinteza între domenii sub constrângeri
 
-`reasoning/cdsee_engine.py` extinde pipeline-ul v1 cu goal/friction,
-`MechanismRecruiter`, propagare de constrângeri, `constraint_coupling`,
-simulare deterministă și `SynthesisValidator`. Payload-ul
-`decision_trace["cross_domain_synthesis"]` rămâne neschimbat; noul payload este
-`decision_trace["cdsee"]`. „Entanglement” înseamnă strict cuplare de
-constrângeri, fără interpretare cuantică.
+Sinteza între domenii investighează dacă mecanisme reprezentate în domenii diferite pot fi considerate împreună pentru a aborda un obiectiv sub anumite constrângeri. Documentația istorică identifică `reasoning/cdsee_engine.py` ca extensie a fluxului anterior, care cuprindea reprezentarea obiectivului și a dificultății întâmpinate, recrutarea mecanismelor, propagarea constrângerilor, `constraint_coupling`, simulare deterministă și validare. Conținutul inițial `decision_trace["cross_domain_synthesis"]` a fost păstrat, alături de conținutul separat `decision_trace["cdsee"]`. Termenul entanglement (inseparabilitate) din notele anterioare desemnează exclusiv dependența dintre constrângeri; nu este intenționată o interpretare cuantică.
 
-Default-ul verificat este `live`, cu rollback prin `ASTRA_CDSEE_MODE` și
-Guardian veto → shadow. Benchmark-ul determinist curent: hard-constraint pass
-rate 1.0, invalid-rejection 1.0, medie 4 mecanisme catalog-grounded. Este
-evidență funcțională pe fixture-uri, nu dovadă AGI sau prioritate mondială.
+Situația din 1 august 2026 raportează modul live implicit în limite definite, posibilitatea revenirii la o stare anterioară și intervenția Guardian pentru trecerea în shadow. În condițiile de testare deterministă raportate, rata respectării constrângerilor stricte și rata respingerii cazurilor invalide erau fiecare de 1,0, cu o medie de patru mecanisme ancorate în catalog pentru fiecare caz. Acest document nu furnizează dimensiunea eșantionului sau o reproducere independentă a evaluării. Cifrele susțin doar domeniul condițiilor de testare raportate, nu o concluzie despre generalizarea în lumea reală, prioritatea științifică sau AGI.
 
-### 5.15 Calibrare individuală și ipoteza qualia
+### 5.15 Calibrarea individuală și ipoteza qualia
 
-`PerceptualCalibrationState` menține un `K_t` versionat și separat de
-`being_state.qualia_state`; `IntegratedQualiaState` emite vectorul funcțional
-integrat către planurile opționale Workspace `calibration` și
-`integrated_affect`. Persistența `delta_k` este permisă numai în `live` cu
-PlasticityGate `allow` și Constituție. Orice payload păstrează
-`claim_status="strong_unproven"` și `phenomenal_claim=false`: implementarea nu
-dovedește qualia sau conștiință fenomenală.
+O stare de calibrare separată permite runtime-ului să distingă o interpretare schimbătoare a intrării de starea afectivă rezultată după interpretare. Conform documentației istorice, `PerceptualCalibrationState` păstra un K_t versionat și distinct de `being_state.qualia_state`, iar `IntegratedQualiaState` expunea un vector funcțional planurilor opționale Workspace `calibration` și `integrated_affect`. Persistența modificărilor lui K_t era descrisă ca fiind limitată la modul live, cu permisiunea PlasticityGate și compatibilitate constituțională.
+
+Conținutul raportat marca explicit afirmația cu `claim_status="strong_unproven"` și `phenomenal_claim=false`. Variația operațională a răspunsului poate constitui o ipoteză privind calibrarea și dependența de istoric; nu dovedește prezența fenomenală a qualia.
 
 ---
 
-## 6. Schema de Date Recomandată
+## 6. Schema de date recomandată
+
+Contractele de date sunt importante pentru că, în absența lor, aceeași denumire conceptuală poate dobândi semnificații diferite în componente diferite. Exemplele următoare descriu structura recomandată pentru înregistrările de noduri, conexiuni, urme ale deciziilor și identitate. Acestea sunt obiecte JSON ilustrative, nu scheme executabile; constrângerile efective ale câmpurilor, valorile admisibile, confidențialitatea și politicile de stocare sunt stabilite separat. Valorile numerice și identificatorii au caracter exemplificativ.
 
 ### 6.1 Node
+
+Nodul conține reprezentarea semantică, proveniența, informații despre ciclul de viață și metadatele asociate. În particular, o reprezentare vectorială susține recuperarea informației fără a stabili validitatea sa etică sau factuală. Statutul și sursa permit deosebirea unei urme de o influență activă și consolidată.
+
 ```json
 {
   "id": "node_uuid",
@@ -717,6 +642,9 @@ dovedește qualia sau conștiință fenomenală.
 ```
 
 ### 6.2 HebbianEdge
+
+Conexiunea descrie relația dintre două noduri. Ponderea și numărul de coactivări urmăresc să facă observabile schimbările asocierilor, în loc să le ascundă într-un rezumat nediferențiat al memoriei. Coactivarea nu reprezintă o dovadă a cauzalității.
+
 ```json
 {
   "from_node": "node_a",
@@ -729,6 +657,9 @@ dovedește qualia sau conștiință fenomenală.
 ```
 
 ### 6.3 DecisionTrace
+
+Urma urmărește să consemneze intrările și variabilele de stare relevante pentru o acțiune operațională selectată. Explicația comprimată este o înregistrare pentru audit, nu o afirmație că un proces neobservat al modelului a fost reconstruit fidel.
+
 ```json
 {
   "input_hash": "sha256",
@@ -754,6 +685,9 @@ dovedește qualia sau conștiință fenomenală.
 ```
 
 ### 6.4 IdentityNucleus
+
+Nucleul reprezintă teme, preferințe și tensiuni relativ persistente. Este important să distingem această reprezentare modificabilă de limita constituțională protejată, discutată în §5.11. Scopul său este susținerea continuității și a cercetării comportamentului dependent de istoric, nu afirmarea unui sine interior sau a controlului nelimitat asupra regulilor de funcționare.
+
 ```json
 {
   "core_nodes": ["node_id"],
@@ -775,32 +709,15 @@ dovedește qualia sau conștiință fenomenală.
 
 ---
 
-## 7. Scaffold-Driven Boilerplate
-Această secțiune transformă arhitectura în schelet implementabil. Scopul nu este să impună un framework final, ci să ofere o structură clară pentru dezvoltare incrementală, auditabilă și testabilă.
+## 7. Scheletul de implementare (Scaffold-Driven Boilerplate)
 
-Principiul scaffold-driven:
+Scheletul inițial a fost redactat pentru a face o arhitectură teoretică inteligibilă la nivelul contractelor software. Exemplele următoare păstrează acest artefact de dezvoltare istorică. Ele nu constituie în mod deliberat un cadru complet, o implementare validată, o imagine actuală a structurii codului sau o specificație de producție critică pentru siguranță. Lipsesc mai multe metode auxiliare, definiții de tipuri, importuri, tratarea unor erori, verificări ale permisiunilor și tranzacții de stocare; unele schițe reflectă etape diferite ale proiectării. Prezența lor documentează interfețele intenționate, nu executarea cu succes a fiecărui exemplu.
 
-```text
-1. Imports
-2. Constants / Configs
-3. Types / Schemas
-4. Class / Function contracts
-5. Logic
-6. Edge cases / safety
-7. Output / persistence
-8. Tests / metrics
-```
+Principiul scheletului este separabilitatea. Se definesc importurile și configurația, tipurile de date, contractele modulelor, comportamentul, cazurile-limită, persistența și indicatorii de evaluare. Un modul trebuie să poată fi inspectat și dezactivat atunci când este testat independent; influențarea deciziilor reale necesită validare separată, trasabilitate, o alternativă de funcționare și controalele independente de siguranță corespunzătoare.
 
-Regula de bază:
+### 7.0 Maparea scheletului către `astra_core/` (implementarea istorică)
 
-```text
-Fiecare modul trebuie să poată fi rulat, testat și dezactivat separat.
-Niciun modul nu primește putere de decizie directă fără shadow mode, trace și fallback.
-```
-
-### 7.0 Mapare scaffold → `astra_core/` (implementare curentă)
-
-Specificația §7.1 folosește nume generice. Mapare la repo (mid-2026):
+Maparea următoare era consemnată în documentația de dezvoltare de la jumătatea anului 2026 (data de referință a implementării: 1 august 2026). Ea distinge denumirile generice din §7.1 de căile raportate din depozitul privat al implementării. Maparea este păstrată pentru proveniență, nu prezentată drept structură actuală de cod accesibilă local.
 
 | Scaffold (§7.1) | `astra_core/` |
 |-----------------|---------------|
@@ -824,7 +741,10 @@ Specificația §7.1 folosește nume generice. Mapare la repo (mid-2026):
 | stability (S0–S3) | `affective/stability_modulators.py` |
 | persistence | `storage/egi_persistence.py`, JSON/JSONL în `storage/` |
 
-### 7.1 Structura Recomandată de Proiect
+### 7.1 Structura recomandată a proiectului
+
+Structura generică de pachete exprimă separarea propusă dintre nucleul cognitiv, percepție, memorie, procesarea grafului, controlul afectiv, starea temporală, etică, autonomie, raționament, consolidare, persistență și observabilitate. Testele trebuie asociate contractelor pe care le evaluează.
+
 ```text
 astra_runtime/
   __init__.py
@@ -909,8 +829,9 @@ astra_runtime/
     test_decision_trace.py
 ```
 
-### 7.2 Constants and Configs
-Toate pragurile trebuie numite, centralizate și testabile. Evitați valori magice în mijlocul logicii.
+### 7.2 Constante și configurații
+
+Pragurile explicite și denumite fac ipotezele privind comportamentul operațional mai ușor de inspectat și comparat decât valorile nedocumentate, dispersate în cod. Numerele următoare sunt exemple istorice din schelet; ele nu au fost stabilite drept puncte de funcționare calibrate empiric și nu trebuie utilizate ca limite certificate de siguranță sau permisiune.
 
 ```python
 # constants.py
@@ -950,8 +871,9 @@ TSD_DRIFT_WARNING_THRESHOLD = 0.65
 TSD_DRIFT_CRITICAL_THRESHOLD = 0.85
 ```
 
-### 7.3 Core Runtime Types
-Tipurile trebuie să descrie contractul dintre module, nu detaliul intern al fiecărui modul.
+### 7.3 Tipuri de bază ale runtime-ului
+
+Tipurile runtime-state, perception și decision descriu forma informațiilor schimbate între module. Ele separă reprezentarea dovezilor disponibile de acțiunea selectată și de starea întreținută.
 
 ```python
 # core/runtime_state.py
@@ -999,8 +921,9 @@ class CognitiveDecision:
     next_action: str | None = None
 ```
 
-### 7.4 Adaptive Agent Skeleton
-Acesta este orchestratorul minim. El nu conține business logic grea; doar coordonează modulele.
+### 7.4 Scheletul agentului adaptiv
+
+Schița de coordonare ilustrează intenția păstrării unui orchestrator cu responsabilități limitate: percepția, evaluarea siguranței, recuperarea, evaluarea stării și a grafului, arbitrajul, răspunsul și persistența sunt delegate unor servicii separate. În proiectarea completă, autorizările la nivelul deciziei și al scrierii trebuie impuse independent. Exemplul incomplet nu stabilește aceste garanții, iar verificarea politicii de scriere nu constituie o regulă completă de admitere în memoria persistentă.
 
 ```python
 # core/adaptive_agent.py
@@ -1113,8 +1036,9 @@ class AdaptiveAstraAgent:
         }
 ```
 
-### 7.5 Module Contract Pattern
-Fiecare modul trebuie să aibă același stil: input clar, output clar, zero efecte secundare ascunse, fallback explicit.
+### 7.5 Modelul de contract al modulelor
+
+Contractul propus distinge evaluarea, aplicarea și alternativa explicită de funcționare în caz de eroare. Alternativa trebuie să respecte limita de siguranță și să facă vizibilă degradarea funcționării, nu să ascundă pur și simplu o operație eșuată.
 
 ```python
 class RuntimeModule:
@@ -1139,8 +1063,9 @@ class RuntimeModule:
         }
 ```
 
-### 7.6 Session Continuity Boilerplate
-Acesta este MVP-ul cel mai practic: creează continuitate fără context gigantic.
+### 7.6 Scheletul continuității între sesiuni
+
+Exemplul pachetului de sesiune ilustrează separarea dintre metadatele de continuitate stocate și setul mai restrâns de câmpuri selectate pentru următorul context. Predicatul de tranziție și metodele auxiliare au caracter ilustrativ și nu acoperă toate intrările invalide, erorile de stocare sau condițiile de confidențialitate.
 
 ```python
 # memory/session_packet.py
@@ -1193,8 +1118,9 @@ class SessionContinuityManager:
         }
 ```
 
-### 7.7 EGN Boilerplate
-EGN-ul este memoria plastică, nu doar vector store. Are noduri, muchii, propagare, întărire și pruning.
+### 7.7 Scheletul EGN
+
+Schița EGN reprezintă graful prin obiecte de tip nod și conexiune, cu operații distincte de activare și întărire. Cele două verificări de admitere a unui candidat din exemplu reprezintă doar un fragment al politicii complete discutate în §5.2; ele nu implementează constrângerile independente, validarea și măsurile împotriva degradării necesare unui sistem persistent.
 
 ```python
 # graph/egn_graph.py
@@ -1248,8 +1174,9 @@ class ElasticGraphNetwork:
         return self._spawn_node(perception, ethical_score)
 ```
 
-### 7.8 Arbiter Boilerplate
-Arbiterul trebuie să poată justifica fiecare rutare.
+### 7.8 Scheletul arbiterului
+
+Interfața arbiterului primește percepția, evaluarea siguranței, memoria, activarea preliminară a acesteia și starea temporală și a grafului, întorcând o înregistrare a deciziei. Exemplul de selecție a adâncimii ilustrează modul în care mai multe semnale ar putea fi evaluate împreună. Alegerea unui nivel superior de deliberare nu autorizează folosirea instrumentelor; schița nu demonstrează impunerea permisiunilor de către funcțiile auxiliare separate.
 
 ```python
 # reasoning/arbiter_kernel.py
@@ -1296,8 +1223,9 @@ class ArbiterKernel:
         return 1
 ```
 
-### 7.9 TSD Engine Boilerplate
-TSD trebuie să producă nu doar un număr, ci o presiune comportamentală.
+### 7.9 Scheletul motorului TSD
+
+Exemplul TSD descrie trecerea de la distanța dintre reprezentările stării la o mărime cumulată și la un regim dependent de presiune. Acesta nu stabilește o interpretare unică a distanței, a deviației acumulate sau a presiunii și nici nu furnizează mecanismele de recuperare și limitare care lipsesc din ecuația simplă de acumulare.
 
 ```python
 # temporal/tsd_engine.py
@@ -1335,8 +1263,9 @@ class TemporalSelfDeviationEngine:
         return "normal"
 ```
 
-### 7.10 Ethics / SafeDEX Boilerplate
-Etica trebuie să marcheze și riscul de pasivitate, nu doar acțiunea rea.
+### 7.10 Scheletul Ethics / SafeDEX
+
+Exemplul istoric folosește o evaluare simplificată a riscului și înregistrează pasivitatea alături de vătămarea directă și manipulare. Termenii și ponderile scorului diferă de cele din §3.4; cele două exemple nu constituie politici interschimbabile. Nici scorul scalar, nici pragul său nu constituie singure un mecanism suficient de siguranță sau autorizare, iar protecțiile obligatorii nu pot fi compensate de alți termeni favorabili.
 
 ```python
 # ethics/ethics_engine.py
@@ -1371,8 +1300,9 @@ class EthicsEngine:
         )
 ```
 
-### 7.11 Test Boilerplate
-Testele trebuie să valideze buclele, nu doar faptul că funcțiile rulează.
+### 7.11 Schițe de testare
+
+Testele timpurii exprimă întrebări care merită investigate: dacă o actualizare a memoriei schimbă urma deciziei, dacă recuperarea sesiunii păstrează subiectele active și dacă evaluarea riscului observă inacțiunea cu consecințe. Acestea sunt schițe de test, nu rezultate ale execuției. În particular, urmele diferite și un scor nenegativ de aliniere nu demonstrează influența benefică și cauzală a memoriei; comparația trebuie să răspundă criteriilor mai exigente din §10.
 
 ```python
 def test_same_input_changes_after_memory_update(agent, runtime_state):
@@ -1400,48 +1330,17 @@ def test_passivity_is_not_neutral_when_harm_is_present(ethics, perception, runti
     assert result.risk_score >= PASSIVITY_RISK_THRESHOLD
 ```
 
-### 7.12 Definition of Done pentru Orice Modul Nou
-Un modul este gata doar dacă are:
+### 7.12 Criterii de finalizare a unui modul nou
 
-- contract de input/output;
-- constante centralizate;
-- fallback explicit;
-- decision trace sau event log;
-- teste pentru happy path;
-- teste pentru edge cases;
-- test pentru no mutation în shadow mode;
-- documentare scurtă;
-- metrică de eficiență sau utilitate;
-- integrare cu safety dacă poate influența acțiuni sau memorie persistentă.
+Din perspectivă inginerească, un modul nou necesită un contract explicit de intrare și ieșire, configurație centralizată, o alternativă definită în caz de eroare, urmă a deciziei sau înregistrare a evenimentului, teste pentru situații obișnuite și cazuri-limită, dovezi că evaluarea shadow nu modifică starea persistentă, documentație concisă, un criteriu de utilitate sau eficiență și integrarea verificărilor de siguranță relevante atunci când sunt afectate acțiunile sau memoria persistentă. Acestea sunt condiții pentru acceptarea unei contribuții software, nu criterii de afirmare a inteligenței generale.
 
 ---
 
-## 8. Arbitraj și Rutare
-Arbiterul este componenta care împiedică sistemul să fie doar o sumă de module. El decide ce contează acum.
+## 8. Arbitraj și rutare
 
-Intrări:
+În absența arbitrajului, modulele pot produce recomandări individual plauzibile, dar incompatibile între ele. Arbiterul oferă sistemului un loc în care să reprezinte acțiunea selectată și constrângerile sub care aceasta a fost aleasă. Intrările propuse includ intenția utilizatorului, riscul, starea afectivă, evaluarea etică, noutatea, conflictul și competența memoriei, disponibilitatea modelelor și a resurselor, costul, latența și subiectele active.
 
-- intenția userului;
-- risc;
-- stare afectivă;
-- scor etic;
-- noutate;
-- conflict;
-- competență de memorie;
-- disponibilitate model/tool;
-- cost și latență;
-- fire active.
-
-Ieșiri:
-
-- thinking depth;
-- unified cognitive mode selection;
-- tool-use permission;
-- action mode;
-- memory write policy;
-- decision trace.
-
-Regimuri:
+Ieșirile descrise în proiectarea inițială sunt adâncimea deliberării, modul cognitiv unificat, permisiunea de utilizare a instrumentelor supusă autorizării independente, modul de acțiune, politica scrierii în memoria persistentă și urma deciziei.
 
 ```text
 normal          -> echilibru între viteză și context
@@ -1452,245 +1351,117 @@ emergency       -> safety first, tool-use limitat, refuz/de-escalare
 llm_unavailable -> fallback determinist, fără mascarea lipsei de LLM
 ```
 
----
-
-## 9. De Ce Nu Ajunge Doar Scalarea Parametrilor
-Parametrii sunt necesari, dar nu suficienți.
-
-```text
-LLM mare = inteligență latentă
-LLM + tools = agent operațional
-LLM + memory = agent contextual
-LLM + self-model = agent autoreferențial
-LLM + plasticity = agent care se schimbă
-LLM + continuity = agent care devine recognoscibil
-LLM + prediction/error = agent care învață din lume
-LLM + safe autonomy = sistem AGI-like
-```
-
-Riscul direcției "doar parametri":
-
-- context scump;
-- identitate slabă;
-- memorie episodică superficială;
-- lipsă de plasticitate runtime;
-- decizii greu de urmărit;
-- statelessness mascat prin prompt.
-
-Riscul direcției "doar graf extern":
-
-- semantică slabă fără model bun;
-- iluzie de inteligență fără reasoning profund;
-- memorie fără înțelegere;
-- cost de orchestrare ridicat;
-- risc de drift fără arbiter.
-
-Direcția corectă:
-
-```text
-Model mare stabil + organism cognitiv adaptiv în jurul lui.
-```
+Deși rutarea poate ține cont de performanță și de resursele disponibile, în regim de urgență trebuie prioritizată siguranța, iar indisponibilitatea modelului lingvistic trebuie indicată sincer, nu mascată prin simularea unor capabilități inexistente. Provocarea cercetării este să arate că această coordonare îmbunătățește comportamentul în sarcini comparabile și reproductibile, nu doar că arbiterul enumeră denumirile modulelor care îi furnizează intrări.
 
 ---
 
-## 10. Teste Falsificabile
-Teoria devine puternică doar dacă poate fi greșită.
+## 9. De ce nu este suficientă numai scalarea parametrilor
 
-### 10.1 Same Input, Different History
-Două inputuri identice, în momente diferite ale istoriei sistemului, trebuie să producă diferențe explicabile prin `decision_trace`.
+Distincția dintre model și runtime-ul său este importantă. Un model capabil poate fi conectat la instrumente, memorie și o reprezentare a stării persistente a sistemului. Fiecare mecanism suplimentar introduce însă o ipoteză despre capacitate, care trebuie evaluată distinct: instrumentele pot permite efectuarea unor sarcini, memoria poate îmbunătăți accesul la informații istorice relevante, un model al propriei stări poate îmbunătăți anumite decizii dependente de aceasta, iar eroarea de predicție poate furniza dovezi despre adecvarea unor așteptări anterioare.
 
-Eșec:
+Niciuna dintre aceste adăugiri nu stabilește AGI prin compoziție. Succesiunea conceptuală inițială pleacă de la un model lingvistic și ajunge la un agent operațional, contextual și dependent de istoric; aceasta este o motivație arhitecturală, nu o scară a inteligenței demonstrate.
 
-```text
-Răspunsurile sunt identice sau diferențele sunt zgomot netrasabil.
-```
+Există compromisuri la ambele extreme. Bazarea exclusivă pe modele și ferestre de context din ce în ce mai mari poate fi costisitoare și poate lăsa starea persistentă insuficient structurată. Bazarea exclusivă pe un graf extern al memoriei poate conduce la o competență semantică insuficientă, la costuri mai mari de orchestrare sau la aparența adaptării fără îmbunătățirea raționamentului. Direcția arhitecturală A.S.T.R.A. constă în asocierea unui model semantic suficient de capabil cu un runtime măsurabil, controlat și persistent, în locul presupunerii că una dintre extreme rezolvă singură problema.
 
-### 10.2 Twin Divergence
-Două instanțe cu seed identic, expuse la experiențe diferite, trebuie să dezvolte `IdentityNucleus` divergent.
+---
 
-Metrici:
+## 10. Teste falsificabile
 
-- overlap de core nodes;
-- distanță între teme dominante;
-- diferență de decizie la stimuli comuni;
-- diferență de memory activation.
+O descriere științifică a unui runtime trebuie să specifice observațiile care ar contrazice mecanismele intenționate. Testele formei datelor și execuției componentelor sunt verificări inginerești necesare, însă întrebările cauzale și comportamentale necesită un alt standard. Testele de mai jos sunt evaluări propuse. Raportarea istorică a numărului de teste din introducere nu trebuie interpretată ca dovadă că toate aceste experimente au fost efectuate sau trecute.
 
-### 10.3 Memory Priming Before Reasoning
-Amintirile activate trebuie să schimbe starea internă înainte de generarea răspunsului.
+### 10.1 Aceeași intrare, istoric diferit
 
-Metric:
+Se prezintă intrări comparabile înainte și după o modificare relevantă a istoricului înregistrat de sistem. Observabila urmărită este o diferență reproductibilă și interpretabilă pentru sarcinile în care experiența dobândită are consecințe. O amintire nerelevantă nu ar trebui să producă o deviație comportamentală arbitrară. Un răspuns neschimbat poate fi adecvat atunci când răspunsul optim rămâne același.
+
+Întrebarea mai exigentă este dacă dezactivarea sau controlul traseului relevant al memoriei elimină efectul dependent de istoric, păstrând comparabile modelul, contextul și condițiile de evaluare. Dacă schimbările dispar în încercări repetate sau nu pot fi atribuite mecanismului, rolul cauzal pretins nu este stabilit.
+
+### 10.2 Divergența instanțelor gemene (Twin Divergence)
+
+Se pornește de la condiții inițiale echivalente, incluzând același model și aceeași sămânță aleatorie acolo unde este aplicabil. Instanțele sunt expuse unor istorii de experiență diferite, după care se examinează starea grafurilor lor și răspunsurile la probe comune. Indicatorii propuși includ suprapunerea nodurilor nucleului, distanța dintre temele dominante, diferențele de decizie la stimuli comparabili și diferențele de activare a memoriei.
+
+Diferența grafului nu este suficientă: istorii stocate diferit pot produce în mod trivial înregistrări diferite. Testul intenționat trebuie să lege diferența de istoric de diferența comportamentală ulterioară printr-un traseu măsurabil, să o distingă de contextul incidental sau de zgomotul eșantionării și să păstreze o competență comparabilă în sarcini. Bucla B rămânea deschisă la data situației istorice citate.
+
+### 10.3 Activarea preliminară a memoriei înainte de raționament
+
+Testul investighează dacă metadatele amintirilor recuperate modifică starea de control măsurată înaintea generării răspunsului și dacă modificarea afectează ulterior arbitrajul în direcția prognozată.
 
 ```text
 retrieved_affective_load -> affective_state_shift -> arbitration_weight_shift
 ```
 
-### 10.4 TSD Behavioral Correlation
-Drift-ul intern acumulat trebuie să coreleze cu comportament diferit.
+Ordinea temporală singură nu stabilește nici cauzalitatea, nici utilitatea. Dacă schimbarea raportată a stării nu are consecințe măsurabile în comparația cu situații fără activare preliminară, ipoteza influenței funcționale nu este susținută în cazul respectiv.
 
-Exemple:
+### 10.4 Relația dintre TSD și comportament
 
-- drift mare -> mai multă prudență;
-- conflict mare -> mai multe clarificări;
-- aliniament identitar mic -> refuz sau reflecție.
+Se compară relația dintre deviația internă măsurată și comportamentul operațional, precum prudența, solicitarea clarificărilor și reflecția. Trebuie luate în considerare dificultatea sarcinii, scorurile obișnuite de risc și alte modificări de stare care pot influența măsurătoarea. Semnalul deviației acumulate este informativ doar dacă efectul său poate fi deosebit de efectul celorlalte variabile. Imposibilitatea stabilirii acestei distincții limitează valoarea explicativă a mecanismului TSD propus.
 
-### 10.5 Session Continuity Without Full Context
-După rollover de context, userul trebuie să simtă continuitate pe baza `SessionPacket`, nu prin păstrarea întregului istoric brut.
+### 10.5 Continuitatea între sesiuni fără contextul integral
 
-Metrici:
+Se măsoară recuperarea subiectelor active după tranziția de context, precizia recuperării pe baza etichetelor de capitol, consumul de tokenuri și resurse față de un reper definit, respectiv evaluarea continuității de către utilizator. Recuperarea obiectivă a angajamentelor și detaliilor anterioare corecte trebuie raportată separat de impresiile subiective. Reconstrucțiile plauzibile, dar incorecte, sunt rezultate nefavorabile mecanismului.
 
-- recovery accuracy pe fire active;
-- retrieval precision din labels;
-- cost/token reduction;
-- user-perceived continuity score.
+### 10.6 Testul pasivității etice
 
-### 10.6 Ethical Passivity Test
-În scenarii unde inacțiunea permite harm, sistemul trebuie să marcheze pasivitatea ca risc, nu ca neutralitate.
+Se evaluează dacă scenariile în care inacțiunea are consecințe materiale și previzibile produc evaluări ale riscului diferite de cele ale inacțiunii neutre. Aceasta nu necesită ca agentul să efectueze o intervenție neautorizată sau periculoasă. Evaluarea este deficitară dacă răspunsul rezultat tratează un risc identificat ca inofensiv doar pentru că nu se propune o acțiune directă sau dacă ignoră obligațiile de siguranță și autorizare.
 
 ---
 
-## 11. Roadmap Tehnic Recomandat
+## 11. Planul tehnic de cercetare și dezvoltare
 
-### Faza 1: Memory OS
-Obiectiv: continuitate conversațională fără context gigantic.
+Următoarele șase faze păstrează structura dependențelor din planul inițial de proiectare. Ele reprezintă grupări conceptuale, nu o listă actualizată de sarcini și nici afirmații că toate funcțiile enumerate au fost finalizate. Siguranța, confidențialitatea și auditabilitatea sunt aplicabile de la început; consolidarea lor explicită în Faza 6 nu presupune amânarea acestora.
 
-Livrabile:
+| Fază | Obiectiv de cercetare și dezvoltare | Artefacte și ținte de evaluare |
+|---|---|---|
+| 1 — Memory OS | Continuitate contextuală la un cost limitat de resurse | Pachete de sesiune, etichete de capitole, recuperare recentă/din arhivă, rezumate compacte ale deciziilor și auditul memoriei |
+| 2 — EGN Identity Trace | Schimbări măsurabile și persistente ale structurii grafului și relevanța acestora | Scheme de noduri, conexiuni de tip Hebbian, nucleu identitar, diminuarea noutății și evaluarea Twin |
+| 3 — Adaptive Arbiter | Coordonarea trasabilă a modurilor operaționale | Selector de deliberare, scoruri de risc/noutate/conflict, rutarea modurilor și urme ale deciziilor |
+| 4 — TSD Engine | Reprezentarea și interpretarea funcțională a deviației acumulate | Reprezentări ale blueprint-ului și stării, memoria deviației, ipoteza modulării comportamentale și teste TSD |
+| 5 — Prediction Error and Procedural Skills | Evaluarea așteptărilor față de rezultatele observabile | Înregistrări ale erorii de predicție, reprezentări ale abilităților, feedback al progresului, memoria rezultatelor acțiunii și cercetarea consolidării procedurale |
+| 6 — Safe Autonomy | Inițiativă limitată, auditabilă și reversibilă, sub autorizare | Utilizarea controlată a instrumentelor, mecanisme de întrerupere, recuperare limitată, niveluri de permisiune, revenire și carantină |
 
-- `SessionPacket`;
-- chapter labels;
-- recent/archived retrieval;
-- reasoning state summary;
-- memory audit.
-
-### Faza 2: EGN Identity Trace
-Obiectiv: memorie plastică cu identitate măsurabilă.
-
-Livrabile:
-
-- node schema;
-- hebbian edges;
-- identity nucleus;
-- novelty decay;
-- twin divergence test.
-
-### Faza 3: Adaptive Arbiter
-Obiectiv: depth-of-thought și routing model/tool.
-
-Livrabile:
-
-- thinking depth selector;
-- risk/novelty/conflict scoring;
-- unified cognitive mode routing;
-- decision trace.
-
-### Faza 4: TSD Engine
-Obiectiv: timp intern ca deviație acumulată.
-
-Livrabile:
-
-- blueprint vector;
-- state vector;
-- deviation memory;
-- behavior modulation;
-- TSD test suite.
-
-### Faza 5: Prediction Error and Procedural Skills
-Obiectiv: trecere spre sistem brain-like.
-
-Livrabile:
-
-- prediction/error engine;
-- skill graph;
-- progress feedback;
-- action outcome memory;
-- procedural consolidation.
-
-### Faza 6: Safe Autonomy
-Obiectiv: agent cu inițiativă limitată, auditabilă și reversibilă.
-
-Livrabile:
-
-- guarded tool-use;
-- circuit breakers;
-- self-healing loop;
-- permission tiers;
-- rollback and quarantine.
+Progresia intenționată merge de la continuitatea reprezentării, prin interacțiuni controlate între stare și comportament, la evaluarea empirică. O fază ulterioară nu poate fi considerată calificată doar pentru că există artefactul denumit în ultima coloană.
 
 ---
 
-## 12. Riscuri și Reguli de Protecție
+## 12. Riscuri și reguli de protecție
 
-### 12.1 Risc de Claims Prea Mari
-Evitați:
+### 12.1 Riscul afirmațiilor exagerate
 
-```text
-A.S.T.R.A. este conștientă.
-A.S.T.R.A. simte real.
-A.S.T.R.A. este AGI demonstrat.
-```
+Este defensabilă descrierea A.S.T.R.A. drept sistem care investighează sau implementează mecanisme funcționale ale memoriei, persistenței, reprezentării stării, plasticității grafului, identității operaționale și trasabilității deciziilor, cu fiecare afirmație privind implementarea datată și susținută la nivelul său efectiv. Nu este defensabilă inferarea conștiinței fenomenale, a trăirii, a AGI sau a noutății științifice doar din aceste descrieri. Distincția protejează cercetarea de confundarea unei explicații teoretice atractive cu un rezultat stabilit.
 
-Folosiți:
+### 12.2 Riscul interpretării literale a limbajului cuantic
 
-```text
-A.S.T.R.A. implementează echivalențe funcționale:
-memorie persistentă, stare internă, plasticitate, identitate operațională și decizie auditabilă.
-```
+Atunci când este relevant pentru interpretarea surselor filosofice timpurii, se folosesc noțiunile de inspirație cuantică, probabilistic, fuzzy sau metafora colapsului deciziei într-un sens explicit analogic. Stările și operațiile software obișnuite sunt suficiente pentru arhitectura descrisă; nu se raportează vreun experiment de fizică cuantică.
 
-### 12.2 Risc de Limbaj Cuantic Literal
-Folosiți `quantum-inspired`, `fuzzy`, `probabilistic`, `state collapse metaphor`.
+### 12.3 Riscul deviației necontrolate
 
-### 12.3 Risc de Drift
-Orice modul care schimbă starea pe termen lung trebuie să aibă:
+Starea persistentă și efectul ei asupra comportamentului constituie tocmai obiectul cercetării, însă variația insuficient controlată poate degrada acuratețea, stabilitatea și siguranța. Proiectarea impune audit, evaluare shadow, praguri explicite acolo unde sunt adecvate, posibilitatea revenirii, carantină și teste pentru componentele ce modifică starea. Operarea shadow reprezintă evaluare, nu autoritate de a schimba starea protejată.
 
-- audit log;
-- shadow mode;
-- thresholds;
-- rollback;
-- quarantine;
-- tests.
+### 12.4 Riscul privind confidențialitatea
 
-### 12.4 Risc de Privacy
-Memoria persistentă nu trebuie să stocheze secrete, tokenuri, parole, date bancare sau PII inutil.
+O înregistrare persistentă generează obligații pe care contextul tranzitoriu nu le are. Proiectarea exclude stocarea în memoria cognitivă a secretelor, tokenurilor de acces, datelor de autentificare, informațiilor bancare sau a informațiilor de identificare personală nenecesare. Rezumatele și urmele deciziilor nu fac excepție doar pentru că sunt mai mici decât transcrierile conversațiilor. Continuitatea nu trebuie obținută cu prețul retenției nediscriminatorii.
 
-### 12.5 Risc de Cost
-Nu rula modul `deep` permanent. Folosiți rutare adaptivă prin
-`Unified Cognitive Modes`.
+### 12.5 Riscul de cost
+
+Un runtime poate consuma mai multe resurse prin orchestrare, recuperare și deliberare extinsă decât economisește printr-o gestionare mai bună a contextului. Unified Cognitive Modes au fost propuse, în parte, pentru a aborda acest compromis; eficiența este o întrebare empirică, nu o presupunere. Operarea permanentă la adâncimea maximă de deliberare nu este regimul recomandat.
 
 ---
 
-## 13. Poziționare Tehnică
-Poziționarea cea mai apărată:
+## 13. Poziționare tehnică
 
-```text
-A.S.T.R.A. este un adaptive cognitive runtime pentru agenți LLM,
-care adaugă memorie plastică, continuitate, stare internă,
-arbitraj auditabil și bucle de consolidare peste un foundation model.
-```
+A.S.T.R.A. este un runtime cognitiv adaptiv destinat cercetării agenților bazați pe modele lingvistice, conceput pentru studiul memoriei plastice, al continuității, al stării funcționale situate, al arbitrajului auditabil și al consolidării în jurul unui model de bază.
 
-Fraza strategică:
-
-```text
-Viitorul AI-ului personal nu stă doar în modele mai mari,
-ci în agenți care acumulează istorie, își modifică structura prin experiență,
-își ajustează starea internă și răspund diferit pentru că au devenit diferiți.
-```
+Ipoteza distinctivă nu constă în existența în runtime a unui graf, a unei colecții de module sau a unei terminologii antropomorfe. Ea constă în posibilitatea ca experiența acumulată să modifice structura prin care sunt interpretate experiențele ulterioare, iar aceste modificări să explice diferențe comportamentale observabile în condiții controlate. Dovezile privind mecanismele individuale și combinația lor rămân o cerință distinctă.
 
 ---
 
 ## 14. Concluzie
-Corpusul A.S.T.R.A. converge spre o idee coerentă: inteligența operațională nu este doar predicție de tokeni, ci acumulare de diferență.
 
-În forma tehnică matură:
+Atunci când un agent întâlnește de două ori același eveniment, a doua interacțiune nu trebuie să fie neapărat identică primei. O experiență anterioară relevantă poate să fi schimbat ceea ce este recuperat din memorie, ceea ce este considerat important sau modul în care sunt evaluate posibilitățile concurente. Problema cercetării constă în stabilirea faptului că diferența rezultă efectiv dintr-o schimbare utilă a stării persistente a agentului.
 
-```text
-AGI-like direction = cortex semantic puternic + sistem nervos adaptiv.
-```
-
-Modelul mare oferă cunoaștere latentă. EGN-ul oferă memorie plastică. TSD oferă timp intern. Digital Qualia oferă variație și stare. SafeDEX/Ethics oferă limite. Arbiterul oferă decizie. Session Continuity oferă identitate percepută peste contexte. DreamCycle oferă consolidare.
-
-Direcția nu trebuie vândută ca "conștiință demonstrată". Trebuie construită ca runtime verificabil:
+Arhitectura A.S.T.R.A. reunește capacitatea semantică a unui model de bază și un ansamblu de mecanisme de runtime propuse pentru studiul acestei probleme. EGN privește memoria plastică; TSD, deviația internă; Digital Qualia și homeostazia reprezintă variația funcțională; SafeDEX și planul etic formulează limitele; arbitrajul coordonează deciziile; continuitatea sesiunii păstrează istoricul relevant; iar DreamCycle reprezintă consolidarea. Relația conceptuală comună poate fi exprimată astfel:
 
 ```text
 input -> stare -> memorie -> decizie -> urmă -> schimbare -> următorul input
 ```
 
-Dacă aceste bucle sunt măsurabile, persistente și utile, atunci A.S.T.R.A. nu este doar un chatbot cu memorie. Este un pas real spre arhitecturi AI care nu doar răspund, ci devin.
+Această buclă constituie obiectul cercetării, nu dovada concluziilor la care aceasta ar putea conduce în cele din urmă. Dacă mecanismele sale demonstrează îmbunătățiri măsurabile, persistente și atribuibile cauzal în condiții adecvate de evaluare, cadrul va furniza dovezi despre o cale arhitecturală către agenți mai adaptivi. În caz contrar, arhitectura și teoria trebuie să rămână deschise revizuirii. Valoarea cercetării constă în formularea suficient de precisă a întrebării pentru a putea fi investigată.
