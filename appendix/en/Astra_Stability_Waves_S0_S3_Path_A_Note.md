@@ -1,92 +1,40 @@
-# A.S.T.R.A. Stability Waves S0–S3 (Path A) — Implementation Note
+# A.S.T.R.A. Stability Waves S0–S3 (Path A): Historical Implementation Note
 
-**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**
-**License:** [CC BY-NC-ND 4.0](LICENSE)
+**Author:** Teodor Cătălin Bîtica  
+**Original period:** 2026-07-22  
+**Document status:** Supplementary methods note; reported July 2026 evidence, not independently reproduced here  
+**Editorial edition:** 1.5.0-draft  
+**License:** [CC BY-NC-ND 4.0](../../LICENSE) — © 2025–2026 Teodor Cătălin Bîtica
 
+## 1. Motivation
 
-**Type:** short methods / runtime evidence note (supplementary to the TI/TSD preprint)  
-**Date:** 2026-07-22  
-**Status:** implemented thin (Path A) · tested  
-**Preprint link:** TI/TSD **v1.4.3** §8.3 *(Path A introduced in v1.4.2)*  
-**Runtime module:** `astra_core/affective/stability_modulators.py`  
-**Tests:** `tests/test_stability_modulators.py`
+An adaptive runtime that couples affective state, curiosity and initiative can be exposed to positive feedback: an increase in one state variable may repeatedly increase another, without the damping required to return toward a stable operating region. The July 2026 design distinguished a targeted intervention on selected paths (*Path A*) from a broader, proposed neuromodulation mesh (*Path B*).
 
----
+According to the implementation record dated 2026-07-22, Path A introduced inverse stress modulation, TSD-governed decay and curiosity-channel fatigue in a small group of modules. These are computational stability mechanisms, not claims that the runtime experiences panic, fatigue or other phenomenal states.
 
-## 1. What this note claims (and does not)
+## 2. Four incremental waves
 
-**Claims (functional / engineering):**
+| Wave | Functional role | Historical implementation surface |
+|---|---|---|
+| S0 | Deterministic stability telemetry | stability snapshot helper in `astra_core/affective/stability_modulators.py` |
+| S1 | Increased stress down-modulates curiosity and initiative; stress-lock constrains the emitted initiative level | `CuriosityEngine`, `InitiativeEngine` |
+| S2 | Increased TSD drift or inactivity accelerates decay of dynamic affective and synaptic traces | `LifeCircuit`, `DNEngine.decay_all`, `decay_edges`; TSD input |
+| S3 | Repeated high curiosity activity on a topic produces temporary channel fatigue | `CuriosityChannelFatigue` |
 
-1. Closed affective–curiosity–initiative loops without brakes can form **positive-feedback attractors** (stress/explore amplification).
-2. A.S.T.R.A. Path A adds **measurable inverse neuromodulation**, **TSD-governed decay**, and **channel fatigue** on a small surface — without rewriting the whole reverb mesh.
-3. Unit tests show: high stress reduces curiosity/initiative; stress-lock clamps emit level; higher TSD drift accelerates homeostatic/synaptic decay; repeated hot curiosity pulses accumulate fatigue.
+The reported hard limit during the stress-lock case was an emitted initiative level no greater than 1. FrozenBIOS and constitution surfaces are explicitly outside the auto-mutation scope of these modulators. Decay and activation do not by themselves grant permission for a persistent write.
 
-**Does not claim:**
+## 3. Evidence and its limit
 
-- Phenomenal consciousness, qualia, or “digital panic” as lived experience.
-- AGI completion or biological neuromodulation equivalence.
-- That Path B (sigmoid + fatigue on every reverb node) is implemented.
-
-Path B remains an **architecture archive only** (`Astra_Stabilizare_Monolit_Neuromodulare_Arhiva.md`, Romanian design note).
-
----
-
-## 2. Path A waves (thin)
-
-| Wave | Mechanism | Wiring (selected) |
-|------|-----------|-------------------|
-| **S0** | Deterministic `stability_snapshot` telemetry | helper in `stability_modulators.py` |
-| **S1** | Stress↑ ⇒ curiosity/initiative↓; lock ⇒ `max_emit_level ≤ 1` | `CuriosityEngine`, `InitiativeEngine` |
-| **S2** | TSD drift / idle↑ ⇒ faster decay on dynamic planes | `LifeCircuit`, `DNEngine.decay_all` / `decay_edges`; seeded from `TSDEngine` in `core.processInput` |
-| **S3** | Repeated hot curiosity pulses on a topic ⇒ temporary fatigue | `CuriosityChannelFatigue` in `CuriosityEngine` |
-
-**Anchor (permanent):** FrozenBIOS / constitution surfaces are **not** auto-mutated by these modulators. Dual gating (activation ≠ plasticity) remains upstream policy.
-
----
-
-## 3. Publication phrasing (recommended)
-
-Use language of this form in abstracts, deposits, or talks:
-
-> “We implement thin homeostatic brakes on an adaptive cognitive runtime: inverse stress–curiosity/initiative coupling, TSD-modulated decay of dynamic affective/synaptic state, and curiosity-channel fatigue. Evidence is unit-tested. This is stability engineering for closed causal loops, not a claim of phenomenal affect or AGI.”
-
-Avoid:
-
-- “Astra feels panic / recovers emotionally” (phenomenal inflation)
-- “Full biological neuromodulation mesh” (Path B not built)
-- Equating stress-lock silence with wisdom or moral agency
-
----
-
-## 4. Relation to CRT / C→V / TSD
-
-| Theory surface | Stability role |
-|----------------|----------------|
-| CRT closed loops | Brakes prevent destructive attractors on plastic nodes |
-| C→V | Curiosity/initiative remain identity- and constitution-gated; stress can down-modulate explore drive |
-| TSD | Drift/idle accelerate forgetting of unconsolidated dynamic traces (not L0 identity) |
-| CLS-thin dual gate | Decay ≠ write permission; FrozenBIOS stays frozen |
-
----
-
-## 5. Evidence command
+The original note reports unit tests for the direction of stress–curiosity/initiative coupling, the stress-lock level clamp, drift-modulated decay and accumulated fatigue. The historical test reference is:
 
 ```bash
 python -m pytest tests/test_stability_modulators.py -q
 ```
 
-Expected: all tests PASS (S0–S3 suite).
+The expected outcome recorded in July was a passing S0–S3 suite. Source and test files are maintained in a separate implementation repository and are not supplied with this public note. This edition does not independently rerun those tests or claim long-horizon system stability from them. The broader sigmoid/fatigue design designated Path B remained a design archive, not an implemented result in the cited snapshot.
 
----
+## 4. Relationship to the framework
 
-## 6. Deposit suggestion
+The stability mechanisms are relevant to [CRT](../../02_CRT/en/Causal_Reverberation_Theory_EN.md), because causal feedback can amplify as well as attenuate perturbations; to [Curiosity-to-Volition](Curiosity_to_Volition_Loop.md), because exploration and initiative depend on internal state; and to [TSD](TSD_Framework_Time_as_Self_Deviation.md), because drift can modulate the retention of dynamic traces. These mechanisms preserve a separation between adaptive state and foundational constraints.
 
-For Zenodo / archive packages:
-
-1. Primary: TI/TSD preprint (EN canonical).  
-2. Supplementary: this note + (optional) Romanian design archive.  
-3. Code evidence: git commit containing `stability_modulators.py` and the test file.
-
----
-
-**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**
+The primary publication is the [TI/TSD preprint](../../01_preprint/Triggered_Intention_and_Temporal_Self_Deviation_Preprint.md), §8.3 in the original v1.4.3 edition. Path A entered the preprint in version 1.4.2. For a deposition with reproducible implementation evidence, the corresponding source and test revision would need to accompany the note.

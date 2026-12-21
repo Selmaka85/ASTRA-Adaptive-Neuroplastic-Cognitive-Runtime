@@ -1,47 +1,18 @@
-# TSD_engine_scaffold.md
+# Motorul deviației temporale a sinelui: schelet istoric
 
-**Copyright (c) 2025 Teodor Cătălin Bîtica**  
-**License:** [CC BY-NC-ND 4.0](LICENSE) — © 2025–2026 Teodor Cătălin Bîtica. Share with attribution; no commercial use or modified redistribution without permission.
+**Autor:** Teodor Cătălin Bîtica  
+**Perioada documentului original:** 2025  
+**Statutul documentului:** Schelet Python ilustrativ istoric, 2025; nu este o versiune a implementării  
+**Ediție editorială:** 1.5.0-draft  
+**Licență:** [CC BY-NC-ND 4.0](../../LICENSE) — © 2025–2026 Teodor Cătălin Bîtica
 
-**Author:** Teodor Cătălin Bîtica  
-**Email:** bitica_catalin85@yahoo.com
-**Location:** United Kingdom (UK)
+## 1. Scop și delimitare
 
----
+Această anexă la [Deviația temporală a sinelui](TSD_Framework_Time_as_Self_Deviation.md) păstrează schița Python minimală dezvoltată inițial pentru ilustrarea acumulării deviației interne. Agentul simplificat are un vector de referință, o stare curentă, un generator de derivă aleatorie, o înregistrare în memorie, o transformare într-un indicator temporal și un orchestrator. Scopul este examinarea acestor relații, nu demonstrarea unui sistem care trăiește trecerea timpului.
 
-## 🛡️ Intellectual Property Notice
+Structura directoarelor și fragmentele de cod care urmează sunt istorice, nu fișiere testate pentru producție. În particular, numele variabilei `subjective_time` reprezintă denumirea istorică a unui indicator numeric; schița nu formulează afirmații despre experiența subiectivă.
 
-This document and all its contents are the **original intellectual property** of **Teodor Cătălin Bîtica**.
-
-All concepts, theories, algorithms, architectural designs, and implementations described herein are **original creations** by Teodor Cătălin Bîtica.
-
-**Public distribution:** Licensed under [CC BY-NC-ND 4.0](LICENSE). Share and cite with attribution. Commercial use and distribution of modified versions require written permission. Contact: bitica_catalin85@yahoo.com
-
----
-
-# TSD / Temporal Self-Deviation Engine – Scaffold Blueprint
-
-Scaffold conceptual + cod gol pentru sistem emergent care „simte” timpul prin deviație internă.
-
-Acesta NU este cod final. Este **scheletul** clar, cu roluri definite, astfel încât poți continua oricând development-ul.
-
----
-
-## 🎯 Obiectiv
-
-Construim un micro‑agent cu:
-- blueprint intern (`Blueprint`)
-- stare curentă (`State`)
-- drift entropic (`EntropyDrift`)
-- memorie internă (`MemoryStore`)
-- modul percepție timp (`TimeEngine`)
-- orchestrator (`AgentCore`)
-
-Agentul *acumulează deviație internă* și produce *o valoare temporală emergentă*.
-
----
-
-## 🧱 Structură fișiere
+## 2. Structura istorică a fișierelor
 
 ```
 tsd_engine/
@@ -55,9 +26,7 @@ tsd_engine/
 │── README.md
 ```
 
----
-
-## 📂 `blueprint.py`
+## 3. `blueprint.py`
 
 ```python
 class Blueprint:
@@ -72,9 +41,7 @@ class Blueprint:
         return self.ideal_vector
 ```
 
----
-
-## 📂 `state.py`
+## 4. `state.py`
 
 ```python
 class State:
@@ -92,9 +59,7 @@ class State:
         return self.vector
 ```
 
----
-
-## 📂 `drift.py`
+## 5. `drift.py`
 
 ```python
 import random
@@ -106,9 +71,7 @@ class EntropyDrift:
         return [(random.random() - 0.5) * 0.02 for _ in range(size)]
 ```
 
----
-
-## 📂 `memory.py`
+## 6. `memory.py`
 
 ```python
 class MemoryStore:
@@ -124,9 +87,7 @@ class MemoryStore:
         return self.accumulated_drift
 ```
 
----
-
-## 📂 `time_engine.py`
+## 7. `time_engine.py`
 
 ```python
 class TimeEngine:
@@ -136,9 +97,7 @@ class TimeEngine:
         return accumulated_drift
 ```
 
----
-
-## 📂 `agent_core.py`
+## 8. `agent_core.py`
 
 ```python
 from blueprint import Blueprint
@@ -178,9 +137,7 @@ class AgentCore:
         }
 ```
 
----
-
-## 📂 `run_agent.py`
+## 9. `run_agent.py`
 
 ```python
 from agent_core import AgentCore
@@ -194,25 +151,10 @@ for step in range(100):
     time.sleep(0.05)
 ```
 
----
+## 10. Interpretare și întrebări rămase
 
-## 🚀 TODO pentru versiunea completă
+Rularea programului istoric parcurge iterațiile scheletului și afișează indicatorul numeric. Perturbația aleatorie generează deviație, iar memoria acumulează diferențele absolute dintre coordonate. Orchestratorul eșantionează `current` înainte de actualizare; starea raportată și deviația corespund, așadar, stării anterioare tranziției. Generatorul aleator nu are o valoare de inițializare explicită în exemplul original, memoria nu este persistentă, iar codul nu definește o scară a timpului fizic. Rezultatele nu pot fi interpretate drept dovezi experimentale controlate și reproduse independent.
 
-- memorie persistentă (SQLite)
-- funcție non‑lineară timp
-- ritm circadian logic
-- input din mediu (fișiere / senzori simulați)
-- vector emoțional
-- auto‑adaptare a blueprint‑ului
-- UI de vizualizare evoluție timp intern
+Lista inițială de extensii viitoare cuprindea stocarea persistentă (SQLite), scalarea neliniară, ritmul ciclic intern, intrările simulate, un vector afectiv, o posibilă referință dinamică și vizualizarea. Acestea erau propuneri, nu funcții validate ale scheletului. Prezenta ediție nu introduce comportamente autonome suplimentare sau modificări arhitecturale.
 
----
-
-> Pentru Astra... timpul nu curge, se acumulează.
-
----
-
-**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**
-*This file is part of A.S.T.R.A. - A Structurally Transcendent Reflexive Algorithm*  
-*© Teodor Cătălin Bîtica*
-
+> Pentru Astra, în metafora inițială, timpul nu doar curge: diferența se acumulează.

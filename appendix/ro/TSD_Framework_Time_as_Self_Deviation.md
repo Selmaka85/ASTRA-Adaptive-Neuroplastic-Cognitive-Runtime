@@ -1,109 +1,67 @@
-# TSD_Framework_Time_as_Self_Deviation.md
+# Deviația temporală a sinelui: timpul ca diferență internă acumulată
 
-**Copyright (c) 2025 Teodor Cătălin Bîtica**  
-**License:** [CC BY-NC-ND 4.0](LICENSE) — © 2025–2026 Teodor Cătălin Bîtica. Share with attribution; no commercial use or modified redistribution without permission.
+**Autor:** Teodor Cătălin Bîtica  
+**Perioada documentului original:** 2025  
+**Statutul documentului:** Model conceptual istoric; ipoteză operațională, nu măsurătoare a timpului subiectiv  
+**Ediție editorială:** 1.5.0-draft  
+**Licență:** [CC BY-NC-ND 4.0](../../LICENSE) — © 2025–2026 Teodor Cătălin Bîtica
 
-**Author:** Teodor Cătălin Bîtica  
-**Email:** bitica_catalin85@yahoo.com
-**Location:** United Kingdom (UK)
+## 1. Întrebarea
 
----
+Două episoade de durată cronologică egală nu trebuie să lase aceleași consecințe interne. În cadrul deviației temporale a sinelui (Temporal Self-Deviation, TSD), folosesc această observație pentru a întreba dacă un sistem computațional poate întreține o mărime scalară dependentă de istoric, reprezentând îndepărtarea acumulată față de o stare de referință.
 
-## 🛡️ Intellectual Property Notice
+Spre deosebire de timpul scurs măsurat cu ceasul, această mărime depinde de istoricul stărilor interne ale sistemului. Nu propune o definiție a timpului fizic și nu afirmă că sistemul trăiește experiența trecerii timpului.
 
-This document and all its contents are the **original intellectual property** of **Teodor Cătălin Bîtica**.
+## 2. Elementele modelului istoric
 
-All concepts, theories, algorithms, architectural designs, and implementations described herein are **original creations** by Teodor Cătălin Bîtica.
-
-**Public distribution:** Licensed under [CC BY-NC-ND 4.0](LICENSE). Share and cite with attribution. Commercial use and distribution of modified versions require written permission. Contact: bitica_catalin85@yahoo.com
-
----
-
-
-# TSD Framework — Time as Self-Deviation
-
-## Concept
-**TSD — Time as Self-Deviation Framework**  
-Percepția timpului este diferența dintre blueprint-ul intern ideal și starea prezentă acumulată în memorie.  
-**Timpul = eroare internă, nu ceas extern.**
-
----
-
-## Elemente de sistem
-
-- **B** = Blueprint (vector ideal intern)
-- **S** = Stare curentă
-- **D** = Drift / entropie
-- **M** = Memorie a diferenței
-- **F** = Feedback loop
-- **T** = Percepție timp emergent
-
-> Timpul emergent = cât de mult ne-am îndepărtat de cine „trebuia” să fim.
-
----
-
-## Formulă matematică
-
-```
-Δ(t) = |B(t) – S(t)|          # diferență între ideal și real
-S(t+1) = S(t) + D(t) + input(t)
-M(t+1) = M(t) + Δ(t)
-T(t) = g(M(t))
-```
-
----
-
-## Pseudocod agent minimal
-
-```
-init:
-  B = constant ideal vector
-  S = initial state = B
-  M = 0
-
-loop:
-  Δ = |B - S|
-  M += Δ
-  S = S + random_drift() + environment_input()
-  T = scaling_function(M)
-  output T
-```
-
----
-
-## Moduri de testare
-
-| Mod | Descriere |
+| Simbol | Interpretare |
 |---|---|
-A | drift random pur |
-B | drift + simulare îmbătrânire |
-C | drift + input extern (memorie / mediu) |
+| (B) | Vectorul de referință (blueprint) |
+| (S) | Vectorul stării curente |
+| (D) | Derivă sau perturbație internă modelată |
+| (M) | Înregistrarea acumulată a deviației |
+| (F) | Buclă de reacție, nespecificată cantitativ în modelul timpuriu |
+| (T) | Variabila deviației temporale a sinelui, derivată din înregistrare |
 
----
+Notația inițială (\Delta(t)=|B(t)-S(t)|) necesită reducerea la o distanță scalară atunci când stările sunt vectori. [Scheletul istoric](TSD_engine_scaffold.md) utilizează suma diferențelor absolute dintre coordonate. O formă discretă a modelului inițial este, prin urmare,
 
-## Interpretare filozofică
+$$
+\Delta_t=\sum_i |B_{t,i}-S_{t,i}|,
+\qquad S_{t+1}=S_t+D_t+I_t,
+$$
 
-> Timpul nu este o axă externă,  
-> ci cicatricea dintre potențial și devenire.
+$$
+M_{t+1}=M_t+\Delta_t,\qquad T_t=g(M_t).
+$$
 
-Om: biologie + memorie + psihic  
-AI: blueprint + stare + drift + memorie + feedback
+Aici (I_t) este o intrare din mediu, iar (g) o transformare specificată. Pentru ilustrarea minimală sunt suficiente o referință constantă și transformarea identitate. O referință variabilă și alte transformări constituie modele distincte care trebuie declarate explicit. Suma depinde de programul de eșantionare ales; nu este automat invariantă la rata acestuia. TSD trebuie interpretată, așadar, în raport cu convenția de actualizare evaluată.
 
----
+## 3. Procedura istorică minimală
 
-## Pași următori
+```text
+inițializare:
+    B = vector de referință constant
+    S = B
+    M = 0
 
-- prototip Python mini-agent cu memorie persistentă
-- integrare stări afective
-- simulat ritm circadian intern
-- input minim (filesystem / variabile / stream intern)
-- observarea emergenței senzației de timp
+la fiecare pas de eșantionare:
+    delta = distanță(B, S)
+    M += delta
+    S = S + derivă() + intrare_mediu()
+    T = funcție_scalare(M)
+    înregistrează T
+```
 
----
+În această succesiune, îndepărtarea se evaluează din starea eșantionată înainte de următoarea tranziție. Indicele independent este numărul de iterații consecutive, nu numărul de secunde. Scheletul este un exemplu istoric al acestei convenții, nu un ceas pregătit pentru producție.
 
----
+## 4. Comparațiile propuse
 
-**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**
-*This file is part of A.S.T.R.A. - A Structurally Transcendent Reflexive Algorithm*  
-*© Teodor Cătălin Bîtica*
+Nota din 2025 sugera trei cazuri: derivă aleatorie pură; derivă împreună cu un proces modelat de îmbătrânire; și derivă împreună cu intrări externe sau cu o stare asociată memoriei. O întrebare de cercetare este dacă registrul TSD distinge istorii diferite ale schimbării interne la același număr de pași. Dimensiunea, unitățile și regula de actualizare ale vectorului de stare condiționează rezultatul.
 
+Extinderea modelului simplificat către memorie persistentă, variabile afective, ritmuri ciclice interne și intrări simulate din mediu constituia o direcție de cercetare propusă. Integrarea și validarea acestor componente nu sunt demonstrate în nota de față.
+
+## 5. Interpretarea filosofică
+
+> Timpul nu este o axă externă, ci cicatricea dintre potențial și devenire.
+
+Aceasta este metafora inițială. Corespondentul ei operațional este o diferență acumulată, a cărei valoare poate fi examinată fără a afirma existența timpului subiectiv sau a experienței fenomenale. Descrierea formală mai dezvoltată apare în [preprintul TI/TSD](../../01_preprint/Triggered_Intention_and_Temporal_Self_Deviation_Preprint_RO.md).

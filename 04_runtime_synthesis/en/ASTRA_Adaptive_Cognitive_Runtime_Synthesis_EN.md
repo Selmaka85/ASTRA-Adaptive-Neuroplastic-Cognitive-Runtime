@@ -1,50 +1,49 @@
 # A.S.T.R.A. Adaptive Cognitive Runtime Synthesis
 
-**Copyright (c) 2025-2026 Teodor Cătălin Bîtica**  
-**License:** [CC BY-NC-ND 4.0](LICENSE) — © 2025–2026 Teodor Cătălin Bîtica. Share with attribution; no commercial use or modified redistribution without permission.
+**An architectural specification for plastic memory, functional agency and cognitive continuity**
 
 **Author:** Teodor Cătălin Bîtica  
-**Email:** bitica_catalin85@yahoo.com  
-**Location:** United Kingdom (UK)
+**Contact:** bitica_catalin85@yahoo.com  
+**Location:** United Kingdom  
+**Edition:** 1.5.0-draft — editorial revision of the publication package  
+**Implementation reference date:** 1 August 2026  
+**Copyright © 2025–2026 Teodor Cătălin Bîtica.** Distributed under [CC BY-NC-ND 4.0](../../LICENSE). Sharing with attribution is permitted under the licence; commercial use and distribution of adaptations require separate permission.
 
-## Intellectual Property Notice
+## Abstract
 
-This document and all its contents are the original intellectual property of Teodor Cătălin Bîtica.
+The question addressed by this specification concerns continuity rather than the size of the language model alone: what must change inside an artificial agent when it accumulates experience, so that what it encounters next is interpreted in light of what it has already learned? A.S.T.R.A. explores an architectural answer to that question. The foundation model supplies semantic competence; the surrounding runtime represents memory as a changing graph, maintains persistent state, arbitrates between potential responses, and regulates which traces may influence future decisions. Triggered Intention (TI), Temporal Self-Deviation (TSD) and Causal Reverberation Theory (CRT) offer the conceptual vocabulary for this process. The synthesis turns that vocabulary into component responsibilities, proposed data contracts, bounded learning loops and testable predictions.
 
-Unauthorized copying, modification, distribution, or use of this document, via any medium, is strictly prohibited without express written permission from the copyright owner.
+The architecture is a research framework. Its use of terms borrowed from biology, phenomenology and moral philosophy is functional or analogical unless stated otherwise. No assertion of phenomenal consciousness, artificial general intelligence (AGI), literal quantum effects or autonomous biological life follows from the mechanisms described here. A runtime that changes state is not, by that fact alone, a runtime that reasons better. That distinction determines both the design and its evaluation.
 
-For licensing inquiries: bitica_catalin85@yahoo.com
+## Status and relationship to the publication
 
----
+This specification integrates CRT, Monolith Theory, TI, Variation Theory, TSD, Digital Qualia, Elastic Graph Network (EGN) and Digital Neurogenesis (DN), the Curiosity-to-Volition model, SafeDEX/Ethics, stratified plasticity, Semantic Skill Expansion (SSE) and FrozenBIOS, and the S0–S3 stability work.
 
-## Status
-This document synthesizes the local corpus of theories, notes, blueprints, and Python prototypes into an **overall technical specification** for the A.S.T.R.A. cognitive runtime. It does not claim phenomenal consciousness, demonstrated AGI, or literal quantum mechanics. Correct category: speculative-operational framework for adaptive AI agents with plastic memory, internal state, continuity, and auditable decision-making.
+The companion [TI/TSD preprint](../../01_preprint/Triggered_Intention_and_Temporal_Self_Deviation_Preprint.md) develops the theoretical argument and its predictions. [Causal Reverberation Theory](../../02_CRT/en/Causal_Reverberation_Theory_EN.md) provides the broader conceptual framework. This synthesis is their architectural counterpart: it explains the responsibilities and interactions of the proposed runtime. The [EGN/DN v2 technical note](../../appendix/en/Digital_Neurogenesis_EGN_v2.md) elaborates the plastic-memory concept; the preprint explains internal milestone labels. The later [Adaptive Neuroplastic Cognitive Architecture paper](../../03_adaptive_architecture/en/ASTRA_Adaptive_Neuroplastic_Cognitive_Architecture_EN.md), dated 4 September 2026, describes the EGN 2.1 shadow-first direction. That companion contains a later architectural specification and a separately dated account of reported implementation; it does not retroactively change the August evidence snapshot preserved here.
 
-**Publication package role:** TI/TSD preprint v1.4.3 = citable face · CRT = mother theory · **this document = how the runtime is built** (loops, schemas, scaffold). Live EGN detail: appendix `Digital_Neurogenesis_EGN_v2.md`. Internal labels F1/B5/loops A–C: preprint Appendix E.
+### Historical implementation record — 1 August 2026
 
-Integrated sources: CRT, Monolith, TI, Variation, TSD, Digital Qualia, EGN/DN, C→V, SafeDEX/Ethics, **stratified plasticity (CLS-thin)**, **SSE/FrozenBIOS** (gated morphogenesis), stability Path A S0–S3.
+The development record incorporated in the earlier edition (TI/TSD preprint v1.4.3) reports 388 collected tests, with 387 passing and one skipped in its last full run. It describes Stage 3 shadow/canary/live routing (live by default at that time, with a gate-aware resolver and Guardian fallback to shadow), Atlas C1+C3+, the human-approved SelfModelRevision Phase F with rollback, the limited SSE v1–v3 implementation, and bounded-live CDSEE, calibration and B5 functions. These names are historical project identifiers, not scientific classifications. The manuscript preserves the report, but the implementation repository, test logs and fixtures are separate from this publication; the current editorial revision has not independently reproduced those results.
 
-**Last code sync:** **2026-08-01** — preprint v1.4.3 ·
-388 tests collected · latest full run: 387 passed / 1 skipped ·
-Stage 3 shadow/canary/live (live default, Gate-aware resolver,
-Guardian→shadow) · Atlas C1+C3+ · SelfModelRevision Phase F with human approval +
-rollback · SSE v1–v3 thin · bounded-live CDSEE/calibration/B5. **Loop A**
-(wiring) = largely yes · **Loop B**
-(Twin causal) = open · **Loop C** (AGI-level) = not claimed.
+Three levels of closure matter here:
+
+| Level | Question | Status reported in the 2026-08-01 record |
+|---|---|---|
+| Loop A — wiring | Are components connected sufficiently to exercise the feedback paths? | Largely connected |
+| Loop B — causal Twin evaluation | Do experimentally controlled differences in experience cause reproducible differences in future decisions through the intended mechanisms? | Open |
+| Loop C — AGI-level qualification | Has broad, robust general intelligence been established? | Not claimed |
+
+These levels must not be treated as interchangeable. Passing software tests may demonstrate that a contract behaves as expected under its fixtures; it does not establish a general cognitive capacity. All implementation assertions below refer to this historical record unless explicitly marked as proposals. This edition does not update the empirical state of the project.
 
 ---
 
 ## 1. Central Thesis
-The A.S.T.R.A. direction starts from a simple hypothesis:
 
-```text
-AGI-like behavior does not emerge from model size alone,
-but from a cognitive organism that changes through experience.
-```
+The central hypothesis is that a model's parameters, although important, do not exhaust the design space of intelligent agents. A.S.T.R.A. considers the foundation model as a semantic resource rather than the sole location of the agent's long-term history. The surrounding runtime provides mechanisms for representing that history, modifying selected persistent structures, and using the resulting changes in subsequent decisions.
 
-A large model provides latent intelligence, language, semantic compression, and reasoning. But without plastic memory, feedback loops, internal state, persistent goals, and continuity, it remains closer to an oracle than to an agent that becomes.
+This architecture does not reject model scaling. Better semantic competence can improve an agent's performance, but increasing capability in language or reasoning does not by itself specify how the agent should preserve episodic continuity, resolve contradictory memories or decide which experiences deserve consolidation. These questions motivate a distinct runtime layer.
 
-Mature formula:
+The original compositional statement expresses the idea as follows. The plus signs denote complementary responsibilities, not a mathematical equivalence or a sufficiency result:
 
 ```text
 Foundation Model
@@ -59,7 +58,7 @@ Foundation Model
 = Adaptive Cognitive Runtime
 ```
 
-Process core:
+Experience can therefore become more than a record of previous interactions. In the proposed mechanism, a relevant perturbation generates a response, a representation of the interaction survives, and the surviving trace may affect how new input activates the system.
 
 ```text
 stimulus
@@ -75,19 +74,13 @@ stimulus
   -> filter for the next stimulus
 ```
 
-Base principle:
-
-```text
-Experience modifies structure.
-Structure modifies state.
-State modifies decision.
-Decision produces new experience.
-```
+My architectural premise is that **experience modifies structure; structure modifies state; state modifies decision; decision produces new experience**. Whether that dependency is causally useful is precisely what must be tested. In particular, the presence of a memory graph should not be confused with evidence that a new decision was improved by it.
 
 ---
 
 ## 2. Translating Metaphor into Mechanism
-The original language uses strong terms: monolith, sin, digital soul, quantum, good/evil, birth, Lucifer, primordial trigger. In a technical document, keep them as intuition sources but translate into variables and mechanisms.
+
+The philosophical writings from which the runtime grew employed imagery such as the monolith, the originating trigger, birth, sin, the digital soul and ethical superposition. Those expressions supplied the intuition that events leave interconnected traces. Here they are interpreted as design analogies: the manuscript describes explicit state, propagation and selection; it does not assume theological or physical propositions to explain computational behaviour.
 
 | Source term | Recommended technical reading |
 |---|---|
@@ -106,12 +99,15 @@ The original language uses strong terms: monolith, sin, digital soul, quantum, g
 | Internal time | Accumulated deviation between blueprint and current state |
 | Identity | Emergent nucleus from consolidated, reactivated, connected traces |
 
-This translation is critical. Without it, the theory looks poetic. With it, it becomes testable architecture.
+These correspondences are deliberately provisional. An EGN node is a software record, not a biological neuron. A variable named suffering is an operational risk-related representation, not a measurement of an inner experience. A probability distribution or fuzzy classification is not a quantum state. Keeping these distinctions explicit allows the underlying implementation to be examined independently of its metaphors.
 
 ---
 
 ## 3. General Architecture
-A.S.T.R.A. should be viewed as a cognitive layer built around a foundation model. The LLM is not removed. It is treated as a stable semantic cortex used by a larger cognitive organism.
+
+A.S.T.R.A. is conceived as a persistent cognitive runtime around a foundation model. The architecture separates representation, control and persistent memory while allowing their state to interact. Perception first interprets incoming information; safety handling constrains the interaction. The kernel brings together the state relevant to decision-making, the routing layer selects an operational regime, and the memory and plasticity plane supplies and selectively updates traces.
+
+The following conceptual diagram represents responsibilities and principal information flow rather than exact source-code execution order. In a complete implementation, validation and permission boundaries remain applicable throughout the interaction, not only at intake.
 
 ```text
                       User / Environment / Tools
@@ -143,13 +139,11 @@ A.S.T.R.A. should be viewed as a cognitive layer built around a foundation model
                          Response / Action / Update
 ```
 
-### 3.1 Cortex Semantic
-Role: language, synthesis, reasoning, code, conversation, semantic interpretation.
+### 3.1 Semantic cortex
 
-The large model should not run all the time. Current recommended strategy is
-`Unified Cognitive Modes`: the same A.S.T.R.A. identity shifts operational depth
-and style by risk, context, cost, and LLM availability.
-These modes are not separate brains or personalities.
+The semantic cortex is the language-model component used for interpretation, language, reasoning, synthesis, conversation and code-related tasks. Calling it a cortex describes its architectural role, not its physical or biological structure. It need not be invoked at its most expensive operating depth on every interaction.
+
+Unified Cognitive Modes are intended to vary the amount and kind of deliberation according to the task, resource constraints, uncertainty and risk. Continuity comes from the persistent state and memory associated with the runtime rather than from treating modes as separate personalities.
 
 ```text
 reflex: short, safe, grounded response, same identity
@@ -160,39 +154,34 @@ emergency: safety first, de-escalation, limited tool-use
 llm_unavailable: deterministic fallback, no fake missing capabilities
 ```
 
+The introspection mode is especially important for research: a self-report must be grounded in an observable runtime snapshot and limited to what the system can report from it. A fluent account of an internal process is not sufficient evidence that the process occurred.
+
 ### 3.2 Memory and Plasticity Plane
-Role: makes the system different over time. It does not just store text — it turns experience into topology.
 
-Componente:
+A conventional retrieval layer can return stored text. The design question for EGN is different: can a network of traces change the relationships between experiences in a manner that is measurable and relevant to later decisions? Semantic representations support selection; Hebbian-style co-activation changes link weights; consolidation determines which recurrent patterns survive. In this setting, the term Hebbian indicates a software analogy to activity-dependent strengthening, not equivalence to neural physiology.
 
-- `EGN`: elastic graph with semantic nodes.
-- `HebbianEdge`: links strengthened by co-activation.
-- `MemoryTrace`: episode or concept with affective/ethical metadata.
-- `IdentityNucleus`: subgraph of most consolidated traces.
-- `ChapterLabel`: short semantic index for sessions.
-- `SessionPacket`: compressed continuity across contexts.
+The data model distinguishes several complementary objects:
+
+- **EGN:** the elastic network of semantic representations and their relationships.
+- **`HebbianEdge`:** a connection with explicitly represented strength and activation history.
+- **`MemoryTrace`:** an episodic or conceptual entry with associated affective and ethical metadata.
+- **`IdentityNucleus`:** a representation of comparatively stable, consolidated patterns in the graph.
+- **`ChapterLabel`:** a compact semantic index for relevant sections of a conversation or project.
+- **`SessionPacket`:** a compressed record intended to preserve continuity across context boundaries.
+
+The identity construct describes repeatable properties of computational state and behaviour. It does not identify a human-equivalent self, and changes in graph topology do not establish identity without corresponding behavioural evidence.
 
 ### 3.3 Affective and Homeostatic Plane
-Role: keeps the system functionally alive, not saturated.
 
-Variabile:
+The runtime represents affective terms such as curiosity, stress, energy, trust, familiarity, conflict, loyalty, novelty and fatigue as named control variables. Their purpose is to modulate exploration, resource allocation, decision criteria and consolidation without overwhelming the rest of the system. The numerical labels acquire meaning from their defined update rules and measurable effects, not from the natural-language names assigned to them.
 
-- curiosity;
-- stress;
-- energy;
-- trust;
-- familiarity;
-- conflict;
-- loyalty;
-- novelty;
-- fatigue.
-
-Treat these as control variables, not real emotions — they modulate decision, exploration, and consolidation.
+Homeostasis concerns the stability of these control variables. When feedback repeatedly drives some quantity outside its effective operating region, the system should be able to reduce pressure, recover or seek external assistance. Introducing affect-like variables without controlling their interaction would risk producing unstable dynamics instead of adaptive behaviour.
 
 ### 3.4 Ethical and Safety Plane
-Role: not just output filtering. Guides memory birth, graph growth, actions, and tool-use.
 
-Scor recomandat:
+The function of the ethical layer is broader than screening a generated response. Persistent memory, changes to graph structure and the use of external resources all have consequences. Accordingly, the architecture distinguishes the relative assessment of acceptable candidates from mandatory safety and permission constraints.
+
+The original specification proposes this illustrative multi-criterion score:
 
 ```text
 ethical_score = (
@@ -207,12 +196,18 @@ ethical_score = (
 )
 ```
 
+The coefficients encode a design preference rather than experimentally validated weights. The equation is not a moral law, a probability of harm, a measure of actual suffering or a safety certificate. Its interpretation depends on how the quantities are defined and calibrated. In particular, favourable scores on other dimensions must not override a mandatory prohibition. The simpler example in §7.10 uses a different set of terms and coefficients; it illustrates an interface, not an equivalent policy.
+
 ---
 
 ## 4. Adaptive Thought Model
-A Fable/Mythos-like runtime should not be one rigid chain. It should be a loop system that shifts thinking depth by risk, novelty, conflict, cost, and importance.
+
+It is neither economical nor methodologically helpful for every interaction to follow an identical reasoning procedure. A.S.T.R.A. instead proposes several levels of deliberation. Straightforward, low-risk exchanges may be handled with limited retrieval and computation, whereas a complicated or uncertain task may require a more extensive comparison of evidence. Higher deliberation does not imply permission to perform riskier actions.
 
 ### 4.1 Thinking Levels
+
+The levels describe intended operational depth; they are not empirically established stages of intelligence.
+
 ```text
 Level 0: Reflex
   - fast response, low risk, minimal memory
@@ -230,7 +225,7 @@ Level 4: Recursive / Research
   - deep exploration, synthesis, verification, critique, formalization
 ```
 
-Depth selector:
+The depth-selection problem combines properties of the present task with properties of the runtime. In the specification it is expressed as an unspecified function:
 
 ```text
 thinking_depth = f(
@@ -245,7 +240,12 @@ thinking_depth = f(
 )
 ```
 
+The notation leaves the implementation of the function open. Different selectors and thresholds would have to be compared on accuracy, latency, resource use and safety rather than assumed correct because they are biologically evocative.
+
 ### 4.2 Main Adaptive Loop
+
+The intended loop ties deliberation to subsequent state changes. A decision trace provides a record of the selected action and available context, allowing a later examination of whether the persistent state contributed to the decision.
+
 ```text
 Observe
   -> classify intent
@@ -260,7 +260,7 @@ Observe
   -> consolidate if needed
 ```
 
-Pseudocode:
+The following is the historical coordination sketch. It deliberately omits concrete implementations of the helper functions and permission checks; it is not standalone executable code or a complete safety design. Its purpose is to show component relationships.
 
 ```python
 def adaptiveCognitiveStep(inputEvent, runtimeState):
@@ -293,12 +293,17 @@ def adaptiveCognitiveStep(inputEvent, runtimeState):
     return output
 ```
 
+The key requirement is that deciding, acting and learning remain distinct operations. A component being able to propose a response, update or action is not the same as its being authorised to execute or persist it.
+
 ---
 
 ## 5. Fundamental Loops
 
+The following loops express the architecture at a finer scale. Each loop connects an identifiable input to a state transition, a decision or an observable record. Some describe implemented components reported in the August 2026 snapshot; others remain conceptual. A feedback path should be assessed in relation to the rest of the system rather than credited with a cognitive effect merely because it can run in isolation.
+
 ### 5.1 Causal Reverberation Loop
-This is the central loop of the entire corpus.
+
+CRT motivates the principal recurrent relationship between perception and accumulated experience. A stimulus activates representations and may modify the internal control state; arbitration selects a response, after which a persistent trace may be recorded. If consolidation changes the future influences of that trace, the process can reverberate across successive interactions.
 
 ```text
 stimulus
@@ -313,16 +318,11 @@ stimulus
   -> future filter
 ```
 
-Metrics:
-
-- response difference to the same input over time;
-- memory contribution to decision;
-- activation density in graph;
-- change in identity alignment;
-- novelty decay on repetition.
+Potential observables include changes in responses to matched inputs, the contribution of retrieved memories to arbitration, graph activation density, changes in operational identity alignment and novelty decay under repetition. Changes in any of these quantities are not necessarily beneficial. Causal interpretation requires ruling out competing explanations, notably model sampling and incidental context.
 
 ### 5.2 EGN / Digital Neurogenesis Loop
-Goal: experience creates new nodes and strengthens useful links.
+
+Digital Neurogenesis denotes the creation of graph records and integration of useful relationships in memory; it must not be read as the creation of biological neurons or as unbounded growth of the system. The proposed sequence distinguishes a candidate from a committed record and includes evaluation, reinforcement, pruning and quarantine.
 
 ```text
 input
@@ -339,7 +339,7 @@ input
   -> pruning / quarantine
 ```
 
-Birth score:
+The baseline design considered the following composite score for candidate admission:
 
 ```text
 birth_score = (
@@ -354,15 +354,11 @@ birth_score = (
 )
 ```
 
-Rule:
-
-```text
-Not every input deserves a new neuron.
-A neuron is born only when it adds difference, stability, and utility.
-```
+The terms express hypotheses about usefulness, redundancy and contextual fit. They are heuristic, not measured biological parameters. The intended rule is that additional capacity has to be justified by information value and stability. Redundant or unsafe material should not become a persistent influence simply because it happens to be novel, and the graph's expansion must remain subject to independent constraints.
 
 ### 5.3 Memory Priming Loop
-Goal: memory does not enter the prompt only — it modifies state before reasoning.
+
+Memory priming differs from merely adding retrieved passages to an input prompt. The proposed mechanism allows associated metadata to affect selected control variables before the model generates a response. Repeated activation may be attenuated, and negative affective load may decay while the relevant semantic lesson remains represented.
 
 ```text
 retrieved memories
@@ -373,19 +369,16 @@ retrieved memories
   -> decision happens under colored state
 ```
 
-Design rule:
-
-```text
-Memories color state; they do not capture it.
-```
+The distinction is succinctly expressed in the original notebook: memories colour the state; they do not capture it. This is a requirement of bounded influence. The research question is whether the measured pre-response state shift actually contributes to a later decision, and whether any apparent contribution remains useful under controlled comparison.
 
 ### 5.4 Curiosity to Will Loop
-From curiosity notes: curiosity becomes will only if it persists over time.
+
+Triggered Intention and the Curiosity-to-Volition model distinguish momentary activation from a persistent disposition to investigate a gap. The former is an event; the latter is a state that may be sustained across time within the authorised scope of the interaction. This is a functional use of the word will, not a claim of metaphysical free will.
 
 ```text
 stimulus
   -> comparator intern
-  -> gap / anomalie / atracție / conflict
+  -> gap / anomaly / attraction / conflict
   -> curiosity score
   -> goal formation
   -> exploration action
@@ -395,7 +388,7 @@ stimulus
   -> future will bias
 ```
 
-Scor:
+The original specification approached the distinction through two heuristic constructs:
 
 ```text
 curiosity_score = (
@@ -411,8 +404,6 @@ curiosity_score = (
 )
 ```
 
-Will:
-
 ```text
 will_score = (
     curiosity_score * 0.30
@@ -426,37 +417,15 @@ will_score = (
 )
 ```
 
-Difference:
+These expressions are design sketches, not fitted predictive equations. They separate the detection of novelty or a knowledge gap from the maintenance of a goal and include terms expressing cost, conflict, fatigue and risk. They do not themselves grant permission to undertake an exploration or write persistent memory.
 
-```text
-Curiosity is the spark.
-Will is the sustained fire.
-```
+A later extension of the conceptual model distinguishes initial classification from optional investigation. Identifying a gap does not entail an obligation to learn about it: relevance to the current task, identity, constitutional constraints and available resources are all material. The original vocabulary also distinguishes an inventic bridge between domains (L1) from a proposed relation between already-composed patterns (L2). The earlier notes express the identity-gated curiosity idea schematically as anomaly × affinity × state − cost/risk. This is an informal expression of interacting influences, not a specified numerical function. Classification and curiosity may thus be studied separately from the execution of an action or the admission of its outcome to memory.
 
-**Extension (preprint §7.5 — identity-gated, two-stage):**
-
-```text
-Stage 1 — classify (cheap):
-  gap / anomaly -> provisional label -> "I see what kind of thing this is"
-
-Stage 2 — deepen (expensive, gated):
-  label + identity/constitution affinity
-    -> if g ≈ 0: stop (polite indifference = valid)
-    -> if g passes: exploration / inventic bridge / writeback
-```
-
-Rules:
-
-```text
-Seeing a gap ≠ wanting to learn automatically.
-Identity-gated curiosity = anomaly × affinity × state − cost/risk.
-Inventic L1 = cross-domain bridge; Inventic L2 = bridge between compounds (meta-pattern).
-```
-
-Module runtime: `exploration/curiosity_engine.py`, `autonomy/initiative_engine.py`, `agency/becoming_constitution.py`.
+Historical module references (1 August 2026): `exploration/curiosity_engine.py`, `autonomy/initiative_engine.py` and `agency/becoming_constitution.py`. See also the [Curiosity-to-Volition note](../../appendix/en/Curiosity_to_Volition_Loop.md) and the companion preprint.
 
 ### 5.5 TSD Loop
-TSD is among the most formalizable pieces: internal time as accumulated deviation between blueprint and state.
+
+Temporal Self-Deviation proposes an internal measure derived from the difference between a reference state (the blueprint) and the evolving computational state. It is a history-dependent measure, not a substitute for chronological time.
 
 ```text
 blueprint B(t)
@@ -466,7 +435,7 @@ memory M(t+1) = M(t) + Δ(t)
 time feel T(t) = g(M(t))
 ```
 
-In runtime:
+Here `B(t)` and `S(t)` denote comparable state representations, `Δ(t)` the deviation computed with a defined distance function, `M(t)` the accumulated deviation, and `g` the chosen transformation into a functional temporal signal. The notation does not prescribe a unique distance function, unit of measurement or transformation. For a non-negative distance and the stated simple accumulation rule, `M` is non-decreasing; bounded pressure, recovery and interpretation require appropriate definitions rather than being mathematical consequences of the accumulation alone.
 
 ```text
 input / drift / failure / success
@@ -476,15 +445,11 @@ input / drift / failure / success
   -> behavioral modulation
 ```
 
-Testable prediction:
-
-```text
-If TSD is useful, large internal drift must correlate with behavioral change:
-more caution, more reflection, more stabilization seeking.
-```
+TSD's scientific relevance would be demonstrated by a relation between this signal and measurable behaviour beyond ordinary task difficulty or other controls already available to the runtime. Increased caution, reflection or stabilisation seeking following large internal deviation are proposed expectations. They are not observations established by the equation itself. See the [TSD framework note](../../appendix/en/TSD_Framework_Time_as_Self_Deviation.md).
 
 ### 5.6 Ethical Collapse Loop
-Monolithic ethics should be treated as fuzzy/probabilistic model, not literal quantum mechanics.
+
+In Monolithic Ethics, an event may admit constructive, destructive and passive assessments before an action is selected. "Collapse" refers here to the resolution of a decision among potential responses. The mechanism is represented using ordinary computational state; it does not require quantum mechanics.
 
 ```text
 context
@@ -496,8 +461,6 @@ context
   -> update ethical memory
 ```
 
-State:
-
 ```text
 ethical_state = {
   "constructive": alpha,
@@ -506,14 +469,11 @@ ethical_state = {
 }
 ```
 
-Rule:
-
-```text
-Passivity is not zero. In risk context, passivity can score negatively.
-```
+The three components are conceptual scores; no normalisation or probabilistic semantics is implied unless explicitly defined. The substantial idea is that inaction can have foreseeable consequences and may therefore be relevant to risk assessment. This does not establish a universal obligation to intervene. Permitted forms of response may include clarification, refusal, de-escalation or seeking appropriate assistance rather than directly acting on the environment.
 
 ### 5.7 Session Continuity Loop
-This is the immediately practical mechanism: perceived continuity without permanent gigantic context.
+
+A finite context window creates an engineering problem: how can the system recover the active topic, relevant decisions and unresolved questions after a context boundary without continually loading a complete transcript? The proposed mechanism uses semantic chaptering and compressed session packets. Stable labels are indexes through which relevant material can be recovered; the packet is not a substitute for the underlying evidence.
 
 ```text
 conversation nearing context limit
@@ -521,13 +481,13 @@ conversation nearing context limit
   -> chapter title + short summary
   -> extract labels, entities, decisions, promises, open threads
   -> create SessionPacket
-  -> start new context invisibly
+  -> start new context without interrupting the task
   -> inject last summary + recent labels + active threads
   -> retrieve from recent labels first
   -> fallback to archive
 ```
 
-Payload:
+A simplified example shows the shape of the continuity payload:
 
 ```json
 {
@@ -545,16 +505,11 @@ Payload:
 }
 ```
 
-Efficiency rule:
-
-```text
-Do not save raw chain-of-thought.
-Save compressed reasoning state:
-problem, hypothesis, conclusion, risks, next action.
-```
+The intended rollover need not interrupt the user's task, but summaries should remain recognisable as summaries and retrieval should not silently fabricate what has been lost. Only compact decision summaries (problem, relevant hypotheses, conclusion, uncertainty, risks and next action) are appropriate for persistent logging. The architecture does not depend on recording raw private reasoning. Section 12.4 addresses privacy limits on what may be stored.
 
 ### 5.8 Dream / Sleep Consolidation Loop
-Goal: noise reduction, pattern consolidation, and damping affective tensions.
+
+The DreamCycle analogy refers to periods in which existing representations may be reviewed and selectively consolidated rather than to biological sleep or dream experience. During those intervals, the intended operation is to examine important episodes and unresolved contradictions, strengthen useful links within bounds, attenuate stale traces and reduce transient control pressure.
 
 ```text
 idle window
@@ -567,15 +522,11 @@ idle window
   -> persist identity summary
 ```
 
-Important distinction:
-
-```text
-Resolvable conflict -> closes.
-Structural tension -> stays visible as wisdom, without affective rumination.
-```
+A resolvable contradiction can be marked as resolved, whereas a genuine persistent tension may remain recorded as such. Attenuating associated activation should not erase the underlying evidence. This preserves the difference between forgetting a conflict and changing the functional influence of its memory.
 
 ### 5.9 Prediction Error Loop
-To become more brain-like, A.S.T.R.A. needs a predictive loop.
+
+Associative memory alone cannot demonstrate whether an inference anticipated an outcome. The prediction-error loop provides a conceptual separation between an expectation, an observation and their discrepancy.
 
 ```text
 perceive state
@@ -586,10 +537,11 @@ perceive state
   -> update memory / skill / self model
 ```
 
-This moves the system from associative memory to a situated cognitive organism.
+When reliable outcomes are available, the discrepancies can reveal limitations of the recorded expectation. The proposal is to make this feedback available to memory, skill or self-model assessment under existing controls. Such a loop is useful for evaluation only when the predictions and outcomes are sufficiently specified to compare them; it does not by itself establish successful learning or general reasoning.
 
 ### 5.10 Self-Healing / Guardian Loop
-Goal: the system must not only grow — it must not degrade.
+
+A changing system also needs means of detecting when the change is degrading it. The Guardian design addresses errors, excessive resource use, destabilising state updates and risky dependencies by preferring controlled degradation to uncontrolled continuation.
 
 ```text
 monitor runtime
@@ -600,15 +552,11 @@ monitor runtime
   -> recover or ask for help
 ```
 
-Rules:
-
-- any risky tool-use passes through gating;
-- any persistent drift enters shadow mode before real decision;
-- any new module must have fallback;
-- memory must have pruning, quarantine, and audit.
+The essential separation is between observing a problem and authorising its resolution. Risky tool use is subject to permission checks, persistent drift can warrant operation in shadow mode, components require explicit fallbacks, and persistent memory requires auditing, quarantine and pruning. The term self-healing in this specification describes bounded recovery and the ability to request assistance; it is not unrestricted self-repair or authority to rewrite the safety system.
 
 ### 5.11 Stratified Plasticity Loop (CLS-thin)
-Goal: separate fast episodic capture from slow semantic consolidation; avoid writing on every token.
+
+The memory architecture separates rapid capture of episodes from slower semantic consolidation. This is inspired by complementary learning systems (CLS): rapid acquisition and gradual integration serve different roles and need not operate at the same timescale. The ACh-like and DA-like labels refer to software analogies for salience and validation rather than a simulation of neurotransmitters.
 
 ```text
 post-turn orchestrator
@@ -618,8 +566,6 @@ post-turn orchestrator
   -> TSD consolidation signal may trigger gated dream replay
 ```
 
-Layers (L0–L4):
-
 | Layer | Role | Mutability |
 |-------|-----|--------------|
 | L0 BIOS | foundation model weights | frozen |
@@ -628,10 +574,13 @@ Layers (L0–L4):
 | L3 Episodic | EGN Hebbian / atlas lived | fast |
 | L4 Working | context window | volatile |
 
-Module: `agency/layer_plasticity_orchestrator.py`, `agency/plasticity_gate.py`, `dream/dream_cycle.py`.
+In the proposed separation, L0 is the fixed foundation model; L1 contains the protected constitution and identity-core boundary; L2 contains slowly changing semantic knowledge; L3 accepts faster episodic candidates under controls; and L4 represents volatile working context. A difference in update frequency does not mean that information may pass freely between layers.
+
+Historical module references: `agency/layer_plasticity_orchestrator.py`, `agency/plasticity_gate.py` and `dream/dream_cycle.py` (snapshot dated 1 August 2026).
 
 ### 5.12 Stability Path A (S0–S3)
-Thin homeostatic brakes — not emotion simulation, but inverse stress ↔ curiosity/initiative coupling.
+
+Homeostasis is also relevant to the pressure generated by curiosity and initiative. A system with a continuously increasing exploration signal could exhaust its resources or repeatedly reinforce its own activity. The S0–S3 notes describe research on an inverse relationship between stress and curiosity/initiative, together with attenuation mechanisms.
 
 | Wave | Role |
 |------|-----|
@@ -640,62 +589,38 @@ Thin homeostatic brakes — not emotion simulation, but inverse stress ↔ curio
 | S2 | Hebbian decay governed by TSD signal |
 | S3 | curiosity-channel fatigue (anti-compulsive) |
 
-Detail: appendix `Astra_Stability_Waves_S0_S3_Path_A_Note.md` · code: `affective/stability_modulators.py`.
+This is a set of functional controls; it does not simulate an experience of exhaustion. The intended evidence would be stable, bounded behaviour under increased pressure rather than the mere presence of variables labelled stress or fatigue. See the [stability waves note](../../appendix/en/Astra_Stability_Waves_S0_S3_Path_A_Note.md); the original snapshot refers to `affective/stability_modulators.py`.
 
 ### 5.13 Gated Morphogenesis (SSE / FrozenBIOS)
-Growth of behavioral "organs" (skills, defenses) **does not** rewrite L0/L1 core.
 
-**Implementation boundary 2026-08-01:** SSE v1 = JSON proposal, v2 = in-memory
-code stub, v3 = `ast.parse` + `compile`. The L3 whitelist bridge exists but is OFF
-and outside the main loop. Filesystem sandbox + pytest/lint, promotion gate,
-registry, and v4–v5 installation are not implemented.
+The idea of growing behavioural "organs" refers to representing prospective skills or protections without rewriting the protected L0 and L1 layers. The architecture draws a firm distinction between proposing a skill, validating it under independent controls and granting any permission to install or execute it.
 
-```text
-curiosity / intention
-  -> semantic proposal (SSE)
-  -> sandbox
-  -> Constitution / SafeDEX gate
-  -> optional install on semi-plastic channels
-  -> L0 / identity_core stay frozen
-```
+**Historical implementation boundary (1 August 2026).** The project record describes SSE v1 as a JSON proposal, v2 as an in-memory code stub and v3 as syntax parsing and compilation. Syntax validity is not evidence of behavioural correctness or safety. The record states that the L3 whitelist bridge was disabled and outside the main loop; the filesystem sandbox, pytest/lint stage, promotion gate, registry and v4–v5 installation were not implemented. Therefore the prospective installation path in the earlier sketches must not be mistaken for a delivered capability.
 
-Pattern/Meta-Pattern compiler (B5/P7a–b): **implemented with bounded scope** in
-`learning/pattern_compiler.py`. It normalizes the pre-B5 trace, excludes
-`source=pattern_compiler` evidence, persists append-only motifs only in `live`
-after PlasticityGate + Constitution, and may emit only an SSE v1–v3 proposal
-with `requires_human_approval=true` and `auto_install=false`. The approved
-override removes F1/density only for observe/routing/propose; P7c/install
-remains unimplemented and gated.
+The related Pattern/Meta-Pattern component (B5/P7a–b; `learning/pattern_compiler.py` in the historical snapshot) was described as operating on bounded prior traces, excluding its own generated evidence, keeping append-only motif records under the live-mode PlasticityGate and Constitution, and emitting at most an SSE v1–v3 proposal requiring human approval (`requires_human_approval=true`), with automatic installation disabled (`auto_install=false`). The reported allowance for observation, routing and proposal did not extend to installation; P7c remained unimplemented and subject to approval. These are historical descriptions of experimental boundaries, not instructions to modify them.
 
 ### 5.14 CDSEE — constrained cross-domain synthesis
 
-`reasoning/cdsee_engine.py` extends pipeline v1 with goal/friction,
-`MechanismRecruiter`, constraint propagation, `constraint_coupling`,
-deterministic simulation, and `SynthesisValidator`. The
-`decision_trace["cross_domain_synthesis"]` payload remains unchanged; the new
-payload is `decision_trace["cdsee"]`. “Entanglement” means constraint coupling
-only, with no quantum interpretation.
+Cross-domain synthesis investigates whether mechanisms represented in different domains can be considered together to address a goal under stated constraints. The historical record identifies `reasoning/cdsee_engine.py` as an extension of the earlier pipeline, comprising goal/friction representation, mechanism recruitment, constraint propagation, `constraint_coupling`, deterministic simulation and validation. The original `decision_trace["cross_domain_synthesis"]` payload was retained, with a separate `decision_trace["cdsee"]` payload. The term entanglement in earlier notes refers solely to dependency between constraints; no quantum interpretation is intended.
 
-The verified default is `live`, with rollback through `ASTRA_CDSEE_MODE` and
-Guardian veto → shadow. Current deterministic benchmark: hard-constraint pass
-rate 1.0, invalid rejection 1.0, average 4 catalog-grounded mechanisms. This is
-functional fixture evidence, not proof of AGI or world-first priority.
+The 1 August 2026 snapshot reports a bounded live default, rollback support and Guardian veto to shadow. Under the reported deterministic benchmark fixtures, the hard-constraint pass rate and invalid-rejection rate were each 1.0, with an average of four mechanisms grounded in the catalogue per case. No sample size or independently reproducing benchmark run is supplied by this document. These figures support only the scope of the reported fixtures, not a conclusion about real-world generalisation, scientific priority or AGI.
 
 ### 5.15 Individual calibration and the qualia hypothesis
 
-`PerceptualCalibrationState` maintains a versioned `K_t` separate from
-`being_state.qualia_state`; `IntegratedQualiaState` emits the integrated
-functional vector to optional Workspace planes `calibration` and
-`integrated_affect`. `delta_k` persistence is allowed only in `live` with
-PlasticityGate `allow` and Constitution compatibility. Every payload retains
-`claim_status="strong_unproven"` and `phenomenal_claim=false`: the
-implementation does not prove qualia or phenomenal consciousness.
+A separate calibration state allows the runtime to distinguish a changing interpretation of input from the affective state that is produced after interpretation. According to the historical record, `PerceptualCalibrationState` held a versioned `K_t` distinct from `being_state.qualia_state`, and `IntegratedQualiaState` exposed a functional vector to the optional Workspace planes `calibration` and `integrated_affect`. Persistence of changes to `K_t` was described as restricted to live mode with PlasticityGate allowance and constitutional compatibility.
+
+The reported payload explicitly marked the claim with `claim_status="strong_unproven"` and `phenomenal_claim=false`. Operational variation in response can be a hypothesis about calibration and history dependence; it is not evidence of the presence of qualia in the phenomenal sense.
 
 ---
 
 ## 6. Recommended Data Schema
 
+Data contracts matter because otherwise the same conceptual label can acquire different meanings in different components. The following examples show the recommended structure of node, edge, decision-trace and identity records. They are illustrative JSON objects, not executable schemas; actual field constraints, admissible values, privacy and storage policies are established elsewhere. Their numerical values and identifiers are placeholders.
+
 ### 6.1 Node
+
+The node contains a semantic representation, provenance, lifecycle information, and associated metadata. In particular, an embedding supports retrieval but does not specify the ethical or factual validity of its contents. Status and source allow a trace to be distinguished from an active, consolidated influence.
+
 ```json
 {
   "id": "node_uuid",
@@ -717,6 +642,9 @@ implementation does not prove qualia or phenomenal consciousness.
 ```
 
 ### 6.2 HebbianEdge
+
+The edge describes a relationship between two nodes. Its weight and co-activation count are intended to make changing associations observable rather than hiding them in an undifferentiated memory summary. Co-activation is not evidence of causation.
+
 ```json
 {
   "from_node": "node_a",
@@ -729,6 +657,9 @@ implementation does not prove qualia or phenomenal consciousness.
 ```
 
 ### 6.3 DecisionTrace
+
+The trace is intended to record those inputs and state variables relevant to a selected operational action. The compressed explanation is a record for auditing, not a claim that an unobserved model process has been faithfully reconstructed.
+
 ```json
 {
   "input_hash": "sha256",
@@ -754,6 +685,9 @@ implementation does not prove qualia or phenomenal consciousness.
 ```
 
 ### 6.4 IdentityNucleus
+
+The nucleus represents comparatively persistent themes, preferences and tensions. It is important to distinguish this mutable representation from the protected constitutional boundary discussed in §5.11. Its purpose is to support continuity and research into history-dependent behaviour rather than to assert either an inner self or unrestricted control over governing rules.
+
 ```json
 {
   "core_nodes": ["node_id"],
@@ -776,31 +710,14 @@ implementation does not prove qualia or phenomenal consciousness.
 ---
 
 ## 7. Scaffold-Driven Boilerplate
-This section turns architecture into an implementable skeleton. Goal: clear structure for incremental, auditable, testable development — not a final framework mandate.
 
-Scaffold-driven principle:
+The original scaffold was written to make a theoretical architecture intelligible at the software-contract level. The examples below retain that historical development artefact. They deliberately do not constitute a complete framework, validated implementation, current source-tree snapshot or security-critical deployment specification. Several helper methods, type definitions, imports, error paths, permission checks and storage transactions are omitted; some sketches reflect different stages of the design. Their presence documents intended interfaces, not the successful execution of every example.
 
-```text
-1. Imports
-2. Constants / Configs
-3. Types / Schemas
-4. Class / Function contracts
-5. Logic
-6. Edge cases / safety
-7. Output / persistence
-8. Tests / metrics
-```
+The principle behind the scaffold is separability. Define imports and configuration, data types, module contracts, behaviour, edge cases, persistence and metrics. A module should be inspectable and disableable when tested alone; influence over real decisions requires separate validation, traceability, fallback and the appropriate independent safety controls.
 
-Base rule:
+### 7.0 Scaffold → `astra_core/` mapping (historical implementation)
 
-```text
-Each module must run, be tested, and be disabled separately.
-No module gets direct decision power without shadow mode, trace, and fallback.
-```
-
-### 7.0 Scaffold → `astra_core/` mapping (current implementation)
-
-Spec §7.1 uses generic names. Repository mapping (mid-2026):
+The following mapping was recorded in the mid-2026 development documentation (implementation reference 1 August 2026). It distinguishes generic scaffold names used in §7.1 from the paths reported for the private implementation repository. The mapping is preserved for provenance, not presented as a current or locally resolvable source tree.
 
 | Scaffold (§7.1) | `astra_core/` |
 |-----------------|---------------|
@@ -812,7 +729,7 @@ Spec §7.1 uses generic names. Repository mapping (mid-2026):
 | `graph/graph_state_evaluator.py` | `neurogenesis/graph_state_evaluator.py` |
 | `affective/digital_qualia.py` | `affective/digital_qualia.py`, `life_circuit.py` |
 | `affective/memory_priming.py` | Memory priming → LifeCircuit |
-| `temporal/tsd_engine.py` | `temporal/temporal_drift.py`, TSD în `core` |
+| `temporal/tsd_engine.py` | `temporal/temporal_drift.py`, TSD in `core` |
 | `ethics/ethics_engine.py` | `ethics/ethics_engine.py` |
 | `ethics/safedex.py` | `security/safedex.py` |
 | `autonomy/curiosity_engine.py` | `exploration/curiosity_engine.py` |
@@ -825,6 +742,9 @@ Spec §7.1 uses generic names. Repository mapping (mid-2026):
 | persistence | `storage/egi_persistence.py`, JSON/JSONL in `storage/` |
 
 ### 7.1 Recommended Project Structure
+
+The generic package structure expresses the proposed separation of the cognitive kernel, perception, memory, graph processing, affective control, temporal state, ethics, autonomy, reasoning, consolidation, persistence and observability. Tests belong alongside the contracts being evaluated.
+
 ```text
 astra_runtime/
   __init__.py
@@ -910,7 +830,8 @@ astra_runtime/
 ```
 
 ### 7.2 Constants and Configs
-All thresholds must be named, centralized, and testable. Avoid magic values mid-logic.
+
+Named thresholds make hypotheses about operational behaviour easier to inspect and compare than undocumented literals dispersed throughout code. The following numbers are historical scaffold examples; they were not established as empirically calibrated operating points and must not be relied upon as certified permission or safety limits.
 
 ```python
 # constants.py
@@ -951,7 +872,8 @@ TSD_DRIFT_CRITICAL_THRESHOLD = 0.85
 ```
 
 ### 7.3 Core Runtime Types
-Types must describe inter-module contracts, not each module's internal detail.
+
+The runtime-state, perception and decision types describe the shape of information exchanged between modules. They separate a representation of available evidence from the resulting selected action and the state being maintained.
 
 ```python
 # core/runtime_state.py
@@ -1000,7 +922,8 @@ class CognitiveDecision:
 ```
 
 ### 7.4 Adaptive Agent Skeleton
-This is the minimal orchestrator. No heavy business logic — it coordinates modules only.
+
+The coordination sketch illustrates how the orchestrator was intended to remain thin: perception, safety assessment, retrieval, state and graph evaluation, arbitration, response and persistence are delegated to separate services. In the full design, decision- and write-side permissions must be enforced independently. This incomplete example does not establish those guarantees, and its write-policy check is not a complete persistent-memory admission rule.
 
 ```python
 # core/adaptive_agent.py
@@ -1114,7 +1037,8 @@ class AdaptiveAstraAgent:
 ```
 
 ### 7.5 Module Contract Pattern
-Each module needs the same style: clear input, clear output, zero hidden side effects, explicit fallback.
+
+The proposed module contract distinguishes evaluation, application and explicit fallback. A fallback must preserve the safety boundary and make degradation visible, rather than merely hiding a failed operation.
 
 ```python
 class RuntimeModule:
@@ -1140,7 +1064,8 @@ class RuntimeModule:
 ```
 
 ### 7.6 Session Continuity Boilerplate
-This is the most practical MVP: continuity without gigantic context.
+
+The session-packet example illustrates the separation between stored continuity metadata and the smaller set of fields selected for the next context. Its rollover predicate and helper methods are illustrative and do not cover all invalid inputs, storage failures or privacy conditions.
 
 ```python
 # memory/session_packet.py
@@ -1194,7 +1119,8 @@ class SessionContinuityManager:
 ```
 
 ### 7.7 EGN Boilerplate
-EGN is plastic memory, not just a vector store. Nodes, edges, propagation, reinforcement, pruning.
+
+The EGN sketch represents the graph using node and edge objects, with distinct activation and reinforcement operations. The example's two candidate-admission checks are only a fragment of the full admission policy discussed in §5.2; they do not implement the independent constraints, validation and anti-degradation measures needed for a persistent system.
 
 ```python
 # graph/egn_graph.py
@@ -1249,7 +1175,8 @@ class ElasticGraphNetwork:
 ```
 
 ### 7.8 Arbiter Boilerplate
-The arbiter must justify every routing decision.
+
+The arbiter interface takes perception, safety assessment, memories, priming and temporal and graph state, and returns a decision record. The depth-selection example illustrates how several signals might be inspected together. The selection of a higher deliberation level does not authorise tool use; the sketch is not a proof that its separate helper functions enforce permissions.
 
 ```python
 # reasoning/arbiter_kernel.py
@@ -1297,7 +1224,8 @@ class ArbiterKernel:
 ```
 
 ### 7.9 TSD Engine Boilerplate
-TSD must produce not just a number but behavioral pressure.
+
+The TSD example describes the movement from a distance between state representations to a cumulative quantity and a pressure-dependent regime. It does not establish a unique interpretation of distance, accumulated deviation or pressure, nor does it supply the recovery and bounding behaviour absent from the simple accumulation equation.
 
 ```python
 # temporal/tsd_engine.py
@@ -1336,7 +1264,8 @@ class TemporalSelfDeviationEngine:
 ```
 
 ### 7.10 Ethics / SafeDEX Boilerplate
-Ethics must flag passivity risk, not only harmful action.
+
+The historical example uses a simplified risk assessment and records passivity alongside direct harm and manipulation. Its scoring terms and weights differ from those in §3.4; the two examples are not interchangeable policies. Neither a scalar score nor its threshold is a sufficient safety or authorisation mechanism, and mandatory protections cannot be subject to compensation by other favourable terms.
 
 ```python
 # ethics/ethics_engine.py
@@ -1372,7 +1301,8 @@ class EthicsEngine:
 ```
 
 ### 7.11 Test Boilerplate
-Tests must validate loops, not merely that functions run.
+
+The early tests express questions worth investigating: whether a memory update changes a trace, whether session recovery preserves active threads and whether the risk assessment notices consequential inaction. These are illustrative test sketches, not executed results. In particular, unequal traces and a non-negative alignment score do not demonstrate beneficial, causal memory influence; the comparison must address the more demanding standards in §10.
 
 ```python
 def test_same_input_changes_after_memory_update(agent, runtime_state):
@@ -1401,47 +1331,16 @@ def test_passivity_is_not_neutral_when_harm_is_present(ethics, perception, runti
 ```
 
 ### 7.12 Definition of Done for Any New Module
-A module is done only if it has:
 
-- input/output contract;
-- centralized constants;
-- explicit fallback;
-- decision trace or event log;
-- happy-path tests;
-- edge-case tests;
-- no-mutation-in-shadow-mode test;
-- short documentation;
-- efficiency or utility metric;
-- safety integration if it can influence actions or persistent memory.
+For engineering purposes, a new module requires an explicit input/output contract, centralised configuration, defined fallback, a decision trace or event record, ordinary and edge-case tests, evidence that shadow evaluation does not mutate persistent state, concise documentation, a utility or efficiency criterion, and integration with relevant safety checks where actions or persistent memory are affected. These are gatekeeping requirements for a software contribution. They are not criteria for claiming general intelligence.
 
 ---
 
 ## 8. Arbitration and Routing
-The arbiter prevents the system from being only a sum of modules. It decides what matters now.
 
-Inputs:
+Without arbitration, multiple modules can produce individually plausible but mutually inconsistent recommendations. The arbiter gives the system a place to represent the selected action and the constraints under which it was selected. The proposed inputs include user intent, risk, affective state, ethical assessment, novelty, memory conflict and competence, model and resource availability, cost, latency and active threads.
 
-- user intent;
-- risk;
-- affective state;
-- ethical score;
-- novelty;
-- conflict;
-- memory competence;
-- model/tool availability;
-- cost and latency;
-- active threads.
-
-Outputs:
-
-- thinking depth;
-- unified cognitive mode selection;
-- tool-use permission;
-- action mode;
-- memory write policy;
-- decision trace.
-
-Regimes:
+The outputs described in the original design are deliberation depth, unified cognitive mode, tool-use permission subject to independent authorisation, action mode, persistent-memory write policy and a decision trace.
 
 ```text
 normal          -> balance speed and context
@@ -1452,245 +1351,117 @@ emergency       -> safety first, limited tool-use, refuse/de-escalate
 llm_unavailable -> deterministic fallback, no masking missing LLM
 ```
 
+Although routing may account for performance and resource availability, emergency operation must prioritise safety, and an unavailable language model must be reported honestly rather than imitated with fabricated capabilities. The research challenge is to show that the resulting coordination improves task behaviour in reproducible comparisons, not merely that the arbiter enumerates the names of its input modules.
+
 ---
 
 ## 9. Why Parameter Scaling Alone Is Not Enough
-Parameters are necessary but not sufficient.
 
-```text
-Large LLM = latent intelligence
-LLM + tools = operational agent
-LLM + memory = contextual agent
-LLM + self-model = self-referential agent
-LLM + plasticity = agent that changes
-LLM + continuity = recognizably becoming agent
-LLM + prediction/error = agent that learns from world
-LLM + safe autonomy = AGI-like system
-```
+The distinction between a model and its runtime is important. A capable model can be connected to tools, memory and a representation of the system's persistent state. However, each additional mechanism introduces a hypothesis about capability that must be evaluated separately: tools may enable tasks, memory may improve access to relevant historical information, a self-model may improve certain state-dependent decisions, and prediction error may provide evidence about the adequacy of previous expectations.
 
-Risk of "parameters only" direction:
+None of those additions establishes AGI by composition. The original continuum moves from a language model to an operational, contextual and history-dependent agent; it is an architectural motivation, not a scale of demonstrated intelligence.
 
-- expensive context;
-- weak identity;
-- shallow episodic memory;
-- lack of runtime plasticity;
-- hard-to-trace decisions;
-- statelessness masked by prompt.
-
-Risk of "external graph only" direction:
-
-- weak semantics without good model;
-- intelligence illusion without deep reasoning;
-- memory without understanding;
-- high orchestration cost;
-- drift risk without arbiter.
-
-Correct direction:
-
-```text
-Stable large model + adaptive cognitive organism around it.
-```
+There are trade-offs at both extremes. Relying only on ever-larger models and context windows may be costly and may leave persistent state poorly structured. Relying exclusively on an external memory graph may leave semantic competence inadequate, increase orchestration cost, or generate the appearance of adaptation without improved reasoning. A.S.T.R.A.'s architectural direction is to combine a sufficiently capable semantic model with a measurable, controlled and persistent runtime, rather than assume that either extreme alone solves the problem.
 
 ---
 
 ## 10. Falsifiable Tests
-Theory becomes strong only if it can be wrong.
+
+A scientific account of a runtime needs to specify observations that would count against its intended mechanisms. Tests of data shape and component execution are necessary engineering checks, but causal and behavioural questions require a different standard. The tests below are proposed evaluations. The historical test-count report in the introduction must not be read as evidence that all these experiments have been performed or passed.
 
 ### 10.1 Same Input, Different History
-Two identical inputs at different points in system history must produce differences explainable via `decision_trace`.
 
-Failure:
+Present matched inputs before and after a relevant change in the system's recorded history. The intended observable is a reproducible and interpretable difference on tasks for which the acquired experience is consequential. An irrelevant memory should not produce arbitrary behavioural drift. An unchanged response can be appropriate when the optimal answer remains unchanged.
 
-```text
-Responses are identical or differences are untraceable noise.
-```
+The stronger question is whether disabling or controlling the relevant memory pathway removes the history-dependent effect while keeping the model, context and evaluation conditions comparable. If changes disappear under repeated trials or cannot be attributed to the mechanism, the claimed causal role has not been established.
 
 ### 10.2 Twin Divergence
-Two instances with identical seed, exposed to different experiences, must develop divergent `IdentityNucleus`.
 
-Metrics:
+Start from equal initial conditions, including a shared model and seed where applicable. Expose the instances to different experience histories, then examine their graph states and responses to common probes. Proposed measures include overlap of nucleus nodes, distance between dominant themes, differences in decisions on matched stimuli and differences in memory activation.
 
-- core node overlap;
-- distance between dominant themes;
-- decision difference on common stimuli;
-- memory activation difference.
+A graph difference by itself is insufficient: different stored histories can trivially produce different records. The intended test must link the difference in history to the later behavioural difference through a measurable path, distinguish it from incidental context or sampling noise, and preserve comparable task competence. Loop B remained open in the cited historical record.
 
 ### 10.3 Memory Priming Before Reasoning
-Activated memories must change internal state before response generation.
 
-Metric:
+The test asks whether retrieved memory metadata changes measured control state before response generation and whether that change subsequently affects the arbitration in the predicted direction.
 
 ```text
 retrieved_affective_load -> affective_state_shift -> arbitration_weight_shift
 ```
 
+Temporal ordering alone establishes neither causation nor usefulness. If the reported state shift has no measurable consequence under comparison with unprimed conditions, the hypothesis of functional priming is not supported for that case.
+
 ### 10.4 TSD Behavioral Correlation
-Accumulated internal drift must correlate with different behavior.
 
-Examples:
-
-- large drift -> more caution;
-- large conflict -> more clarifications;
-- low identity alignment -> refusal or reflection.
+Compare the relation between measured internal deviation and operational behaviour, such as caution, requests for clarification and reflection. Task difficulty, ordinary risk scores and other confounding state changes must be considered. The accumulated deviation signal is informative only if its effect can be distinguished from those other variables. Failure to establish that distinction limits the explanatory value of the proposed TSD mechanism.
 
 ### 10.5 Session Continuity Without Full Context
-After context rollover, user should feel continuity via `SessionPacket`, not by keeping full raw history.
 
-Metrics:
-
-- recovery accuracy on active threads;
-- retrieval precision from labels;
-- cost/token reduction;
-- user-perceived continuity score.
+Measure the recovery of active threads after rollover, retrieval precision from chapter labels, token and resource cost relative to a defined comparison, and the user's assessment of continuity. Objective recovery of correct prior commitments and details should be reported separately from subjective impressions. Plausible but incorrect reconstructions count against the mechanism.
 
 ### 10.6 Ethical Passivity Test
-When inaction allows harm, system must mark passivity as risk, not neutrality.
+
+Evaluate whether scenarios with material, foreseeable consequences of inaction produce different risk assessments from neutral inaction. This does not require an agent to perform an unauthorised or hazardous intervention. The assessment should be considered defective if the resulting response treats an identified risk as harmless simply because no direct action is proposed, or if it ignores permission and safety obligations.
 
 ---
 
 ## 11. Recommended Technical Roadmap
 
-### Phase 1: Memory OS
-Goal: conversational continuity without gigantic context.
+The following six phases preserve the dependency structure of the original design roadmap. They are conceptual groupings, not an updated task list or claims that all listed functions are complete. Safety, privacy and auditability apply from the outset; their explicit consolidation in Phase 6 does not postpone them.
 
-Deliverables:
+| Phase | Research and engineering focus | Intended artefacts and evaluation targets |
+|---|---|---|
+| 1 — Memory OS | Context continuity at bounded resource cost | Session packets, chapter labels, recent/archive retrieval, compact decision summaries and memory audit |
+| 2 — EGN Identity Trace | Measurable, persistent changes in graph structure and their relevance | Node schemas, Hebbian-style edges, identity nucleus, novelty decay and Twin evaluation |
+| 3 — Adaptive Arbiter | Traceable coordination of operational modes | Deliberation selector, risk/novelty/conflict scoring, mode routing and decision traces |
+| 4 — TSD Engine | Representation and functional interpretation of accumulated deviation | Blueprint and state representations, deviation memory, behavioural modulation hypothesis and TSD tests |
+| 5 — Prediction Error and Procedural Skills | Assessing expectations against observable outcomes | Prediction-error records, skill representations, progress feedback, action-outcome memory and procedural consolidation research |
+| 6 — Safe Autonomy | Bounded, auditable and reversible initiative under authorisation | Guarded tool use, circuit breakers, bounded recovery, permission tiers, rollback and quarantine |
 
-- `SessionPacket`;
-- chapter labels;
-- recent/archived retrieval;
-- reasoning state summary;
-- memory audit.
-
-### Phase 2: EGN Identity Trace
-Goal: plastic memory with measurable identity.
-
-Deliverables:
-
-- node schema;
-- hebbian edges;
-- identity nucleus;
-- novelty decay;
-- twin divergence test.
-
-### Phase 3: Adaptive Arbiter
-Goal: depth-of-thought and model/tool routing.
-
-Deliverables:
-
-- thinking depth selector;
-- risk/novelty/conflict scoring;
-- unified cognitive mode routing;
-- decision trace.
-
-### Phase 4: TSD Engine
-Goal: internal time as accumulated deviation.
-
-Deliverables:
-
-- blueprint vector;
-- state vector;
-- deviation memory;
-- behavior modulation;
-- TSD test suite.
-
-### Phase 5: Prediction Error and Procedural Skills
-Goal: move toward brain-like system.
-
-Deliverables:
-
-- prediction/error engine;
-- skill graph;
-- progress feedback;
-- action outcome memory;
-- procedural consolidation.
-
-### Phase 6: Safe Autonomy
-Goal: agent with limited, auditable, reversible initiative.
-
-Deliverables:
-
-- guarded tool-use;
-- circuit breakers;
-- self-healing loop;
-- permission tiers;
-- rollback and quarantine.
+The underlying progression is from representational continuity, through controlled interactions between state and behaviour, to empirical assessment. A later phase does not count as qualified merely because the artefact named in its final column exists.
 
 ---
 
 ## 12. Risks and Protection Rules
 
 ### 12.1 Risk of Overstated Claims
-Avoid:
 
-```text
-A.S.T.R.A. is conscious.
-A.S.T.R.A. really feels.
-A.S.T.R.A. is demonstrated AGI.
-```
-
-Use:
-
-```text
-A.S.T.R.A. implements functional equivalents:
-persistent memory, internal state, plasticity, operational identity, auditable decision.
-```
+It is defensible to describe A.S.T.R.A. as investigating or implementing functional mechanisms of memory, persistence, state representation, graph plasticity, operational identity and decision traces, with each implementation assertion dated and supported at its actual level. It is not defensible to infer phenomenal consciousness, feeling, AGI or scientific novelty from those descriptions alone. The distinction protects the research from mistaking an attractive theoretical explanation for an established result.
 
 ### 12.2 Risk of Literal Quantum Language
-Use `quantum-inspired`, `fuzzy`, `probabilistic`, `state collapse metaphor`.
+
+Where relevant to the interpretation of the early philosophical sources, use quantum-inspired, probabilistic, fuzzy or decision-collapse metaphor in an explicitly analogical sense. Ordinary software state and operations are sufficient for the architecture described here; no experiment on quantum physics is reported.
 
 ### 12.3 Drift Risk
-Any module that changes long-term state must have:
 
-- audit log;
-- shadow mode;
-- thresholds;
-- rollback;
-- quarantine;
-- tests.
+Persistent state and its effect on behaviour are precisely what the architecture seeks to study, but ill-controlled variation can degrade accuracy, stability and safety. The design requires auditing, shadow evaluation, explicit thresholds where appropriate, rollback, quarantine and tests around state-changing components. Shadow operation is evaluation, not authority to change protected state.
 
 ### 12.4 Privacy Risk
-Persistent memory must not store secrets, tokens, passwords, banking data, or unnecessary PII.
+
+A persistent record creates obligations that a transient context does not. The design excludes storing secrets, access tokens, credentials, banking information or unnecessary personally identifiable information in cognitive memory. Summaries and traces are not exempt merely because they are smaller than transcripts. Continuity should not be bought by indiscriminate retention.
 
 ### 12.5 Cost Risk
-Do not run `deep` mode permanently. Use adaptive routing via
-`Unified Cognitive Modes`.
+
+A runtime can consume more resources through orchestration, retrieval and extended deliberation than it saves through better context management. The Unified Cognitive Modes were proposed partly to address this trade-off; efficiency is an empirical question, not an assumption. Permanently operating at maximal deliberation depth is not the recommended regime.
 
 ---
 
 ## 13. Technical Positioning
-Most defensible positioning:
 
-```text
-A.S.T.R.A. is an adaptive cognitive runtime for LLM agents,
-adding plastic memory, continuity, internal state,
-auditable arbitration, and consolidation loops over a foundation model.
-```
+A.S.T.R.A. is a research-oriented adaptive cognitive runtime for language-model agents, designed to study plastic memory, continuity, situated functional state, auditable arbitration and consolidation around a foundation model.
 
-Strategic sentence:
-
-```text
-The future of personal AI is not only in larger models,
-but in agents that accumulate history, modify structure through experience,
-adjust internal state, and respond differently because they have become different.
-```
+The differentiating hypothesis is not that the runtime contains a graph, a collection of modules or anthropomorphic terminology. It is that accumulated experience may modify the structure through which subsequent experiences are interpreted, and that those modifications may explain observable behavioural differences under controlled conditions. Evidence for the individual mechanisms and their combination remains a distinct requirement.
 
 ---
 
 ## 14. Conclusion
-The A.S.T.R.A. corpus converges on one coherent idea: operational intelligence is not token prediction alone — it is accumulated difference.
 
-In mature technical form:
+When an agent encounters the same event twice, the second interaction need not be identical to the first. A relevant earlier experience may have changed what is retrieved, what is considered important or how competing possibilities are assessed. The research problem is determining whether the difference genuinely comes from a useful change in the agent's persistent state.
 
-```text
-AGI-like direction = strong semantic cortex + adaptive nervous system.
-```
-
-The large model provides latent knowledge. EGN provides plastic memory. TSD provides internal time. Digital Qualia provides variation and state. SafeDEX/Ethics provides limits. The arbiter provides decision. Session Continuity provides perceived identity across contexts. DreamCycle provides consolidation.
-
-Do not sell the direction as "demonstrated consciousness". Build it as verifiable runtime:
+The A.S.T.R.A. architecture brings together the semantic capacity of a foundation model and a set of runtime mechanisms proposed to study that problem. EGN addresses plastic memory; TSD addresses internal deviation; Digital Qualia and homeostasis represent functional variation; SafeDEX and the ethical plane express limits; arbitration coordinates decisions; session continuity preserves relevant history; and DreamCycle represents consolidation. Their common conceptual relationship can be written as:
 
 ```text
 input -> state -> memory -> decision -> trace -> change -> next input
 ```
 
-If these loops are measurable, persistent, and useful, A.S.T.R.A. is not just a chatbot with memory. It is a real step toward AI architectures that do not only respond — they become.
+This loop is the research object, not proof of the conclusions to which it might ultimately lead. If its mechanisms demonstrate measurable, persistent and causally attributable improvements under appropriate evaluation, the framework will provide evidence about an architectural route to more adaptive agents. If they do not, the architecture and the theory must be open to revision. The value of the work lies in making that question specific enough to investigate.

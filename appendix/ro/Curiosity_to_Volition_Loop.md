@@ -1,131 +1,50 @@
-# Curiosity-to-Volition & BecomingConstitution
-## A Deterministic Architecture for Bounded Agency, Identity and Initiative
-
-### „Cei 7 ani de acasă” ca BIOS identitar pentru agenți cognitivi evolutivi
+# De la curiozitate la voință și BecomingConstitution: inițiativă delimitată și identitate
 
 **Autor:** Teodor Cătălin Bîtica  
-**Status:** document conceptual — Astra Theory / Cognitive Architecture — iunie 2026  
-**Relații:** extinde `Curiozitate_Inteligenta_Variatie.md`; substrat EGN; `BecomingConstitution`; runtime A.S.T.R.A.
+**Perioada documentului original:** 2026-06 – 2026-08-01  
+**Statutul documentului:** Propunere arhitecturală (iunie 2026), cu istoric de implementare până la 2026-08-01  
+**Ediție editorială:** 1.5.0-draft  
+**Licență:** [CC BY-NC-ND 4.0](../../LICENSE) — © 2025–2026 Teodor Cătălin Bîtica
 
----
+## 1. Motivație
 
-## Positioning (EN)
+Problema pe care am urmărit să o abordez nu era adăugarea unei personalități simulate unui agent și nici determinarea lui să acționeze fără constrângeri. Era explicarea modului în care un sistem ar putea iniția o investigație fără o instrucțiune primită exact în acel moment, rămânând totodată răspunzător în raport cu un set stabil de condiții de guvernanță.
 
-> This is not a claim of mystical free will. It is a **deterministic architecture for bounded agency**: an agent takes initiative when anomaly, curiosity, memory, goal relevance and identity pressure cross a threshold, while a **frozen foundational constitution** prevents drift.
+Într-un agent adaptiv, o nepotrivire între situația curentă și o reprezentare internă poate constitui un gol de cunoaștere. Dacă discrepanța este relevantă, persistentă și nerezolvată, sistemul poate avea un motiv pentru a investiga. Informațiile rezultate din investigație pot modifica la rândul lor reprezentările de care depind deciziile ulterioare. Arhitectura propusă Curiosity-to-Volition leagă acest proces de o constituție fundamentală distinctă.
 
-> This architecture does **not** claim to replace existing curiosity, active learning, or predictive processing research. It **synthesizes** those intuitions into a practical agent loop where novelty is filtered through memory, identity, goal relevance, risk, and user disruption before becoming initiative.
+Numesc această combinație agenție delimitată. Rezultatul vizat nu este liberul arbitru metafizic și nici conștiința demonstrată. Este un proces funcțional a cărui dependență de stare, memorie, relevanță și guvernanță poate fi investigată. Curiozitatea, învățarea activă, eroarea de predicție și guvernanța etică au tradiții importante de cercetare; nota descrie sinteza propusă pentru A.S.T.R.A., nu revendică inventarea domeniilor respective.
 
-**Truth-lock Astra:** cod + teste > README > acest document.
+## 2. Trei roluri complementare
 
----
+| Componentă | Întrebare |
+|---|---|
+| Elastic Graph Network (EGN) | Ce reprezintă agentul intern și unde este reprezentarea insuficientă? |
+| Curiosity-to-Volition | Când justifică o discrepanță o investigație suplimentară sau o inițiativă limitată? |
+| BecomingConstitution | Ce trebuie să rămână invariant în timp ce reprezentările adaptive se schimbă? |
 
-## Triada (+ substrat EGN)
+Rolurile abordează componente diferite ale aceluiași proces. O reprezentare internă fără mecanism de investigație poate rămâne pasivă. Inițiativa fără o reprezentare bazată pe dovezi are puține temeiuri de evaluare. Plasticitatea fără constrângeri poate submina angajamentele comportamentale stabile ale sistemului.
 
-**EN:**
+## 3. De la golul de cunoaștere la inițiativă
 
-> **EGN** tells the agent what it knows.  
-> **Curiosity-to-Volition** tells the agent when the known map is insufficient and action is needed.  
-> **BecomingConstitution** tells the agent what it must never stop being while it learns and acts.
+Analogia umană de la care am pornit este copilul care întâlnește un animal necunoscut și începe să distingă trăsăturile recurente de detaliile irelevante. Interpretarea provizorie se revizuiește pe măsură ce apar observații noi. Analogia nu presupune că graful artificial învață în același mod ca un creier biologic.
 
-**RO:**
+Nota anterioară despre curiozitate descria stimulul, predispoziția, variația, memoria și starea internă drept factori ai curiozității. În propunerea EGN, graful oferă o reprezentare semantică internă în interiorul căreia o intrare necunoscută sau inconsistentă poate fi identificată ca anomalie. O reprezentare provizorie poate rămâne tranzitorie, poate primi consolidare justificată sau se poate degrada în absența dovezilor care să o susțină.
 
-> **EGN** îi spune agentului ce știe.  
-> **Curiosity-to-Volition** îi spune când ce știe nu mai ajunge.  
-> **BecomingConstitution** îi spune ce nu are voie să piardă din sine în timp ce învață.
-
-| Pilon | Rol |
-|-------|-----|
-| **EGN** | harta internă — ce știe, ce activează, unde apare anomalia |
-| **Curiosity-to-Volition** | când harta nu ajunge → explorare → inițiativă graduată |
-| **BecomingConstitution** | ce rămâne neschimbat în timp ce restul evoluează |
-
-Fără EGN → nu există „ce știe”. Fără curiosity/volition → agent pasiv. Fără constituție → drift (calea Ava -Ex Machina).
-
-*Originalitate vie: metafora românească sus; formulele reci dedesubt — nu invers.*
-
----
-
-## Ce afirmă (și ce nu)
-
-**Afirmă:**
-
-- o arhitectură conceptuală pentru **inițiativă deterministă** și **identitate persistentă**;
-- mecanismul gap → anomalie → curiozitate → memorie vie → inițiativă graduată;
-- nucleu identitar imuabil („**cei 7 ani de acasă**”) ca BIOS computational.
-
-**Nu afirmă:**
-
-- AGI demonstrat;
-- conștiință fenomenală;
-- că nimeni altcineva n-a explorat curiozitatea intrinsică — ci că **sinteza ta** (EGN + identitate + inițiativă graduată + gate frozen) e **implementabilă** și orientată spre agent personal.
-
----
-
-## Problemă
-
-Agenții LLM actuali sunt fie **pasivi** (user întreabă → răspund), fie **prea autonomi** fără ancoră identitară.
-
-Lipsește mijlocul: **curious but bounded · proactive but not reckless · adaptive but identity-preserving**.
-
----
-
-## Analogie umană: gap și curiozitate
-
-Omul nu învață doar când i se bagă date. Învață când ceva **nu se potrivește** hărții interne: surpriză, contradicție, lipsă, atracție.
-
-Copilul nu știe „câine” de la început — clasifică provizoriu, ajustează clusterul, consolidează prin repetiție. **Cartografiere progresivă**, nu tabula rasa completă (există BIOS biologic: frică, atașament, recunoaștere facială).
-
-V1 — `Curiozitate_Inteligenta_Variatie.md`:
+Succesiunea conceptuală istorică este:
 
 ```text
-Stimulus + Predispoziții + Variație + Memorie + Stare internă = Curiozitate
-Stimulus + Memory + State = Action
+Stimul → activarea grafului → gol de cunoaștere / anomalie
+→ curiozitate → propunere de explorare
+→ reprezentare provizorie → consolidare sau degradare
+→ dovezi privind identitatea adaptivă → evaluarea inițiativei
+→ filtru constituțional → răspuns autorizat → feedback
 ```
 
----
+Este o hartă funcțională, nu o garanție că fiecare anomalie reclamă o acțiune. Nici actualizarea dovezilor privind identitatea adaptivă nu presupune modificarea constituției fundamentale.
 
-## Substrat memorie: EGN
+## 4. Scoruri euristice
 
-EGN nu e doar depozit. E **harta internă** care simte când realitatea nu se potrivește:
-
-- clustere cunoscute = memorie;
-- stimul neclasificabil stabil = **anomalie cognitivă**;
-- neuron provizoriu + legături Hebbiene + consolidare sau prune.
-
-Metaforă operațională: **Prometheus / Anomaly 49** — scan → anomalie → dacă revine cu structură → clasă nouă.
-
----
-
-## Curiosity-to-Volition Loop (nucleu tehnic)
-
-```text
-Stimulus
-→ EGN activation
-→ anomaly / knowledge gap detection
-→ curiosity_score
-→ exploration proposal
-→ provisional concept spawn
-→ Hebbian linking
-→ consolidation or decay
-→ identity update
-→ initiative_score
-→ constitutional gate          ← înainte de ORICE output extern
-→ graduated action
-→ feedback
-→ memory update
-```
-
-Comprimat:
-
-```text
-Gap → Anomaly → Curiosity → Exploration → Consolidation → Identity → Initiative → Gate → Action → Feedback
-```
-
----
-
-## Formule (versiune curățată)
-
-### `curiosity_score`
+Modelul conceptual din 2026 propunea două scoruri aditive. Mărimile denumite reprezintă caracteristici destinate evaluării; formula nu furnizează de la sine unitățile, normalizarea, ponderile sau calibrarea lor.
 
 ```text
 curiosity_score =
@@ -141,8 +60,6 @@ curiosity_score =
 - stress_penalty
 ```
 
-### `initiative_score`
-
 ```text
 initiative_score =
   curiosity_score
@@ -155,105 +72,36 @@ initiative_score =
 - action_risk
 ```
 
-### Voință deterministă (operațional)
+Scopul scorurilor distincte este delimitarea evaluării discrepanței de evaluarea justificării unui răspuns. Un semnal de noutate nu este suficient singur. Folosirea conceptuală a termenului *determinist* privește regula decizională evaluată pentru intrări, stare și configurație specificate. Nu implică faptul că un runtime întreg, bazat pe LLM, ar fi determinist.
 
-```text
-Stimulus + Memory + Internal State + Goals + Novelty Gap + Action Budget = Initiative
-```
+## 5. Evaluarea constituțională și nivelurile
 
----
+Proiectarea istorică plasează evaluarea constituțională înaintea emiterii inițiativei, incluzând observațiile și propunerile, nu numai înaintea execuției. Prin urmare, nivelul inițiativei nu constituie el însuși permisiune.
 
-## Constitutional gate — înainte de propunere, nu doar execuție
+| Interval al scorului (praguri conceptuale) | Nivel | Clasă de răspuns vizată |
+|---|---:|---|
+| Sub T0 | 0 | Nu se emite inițiativă |
+| T0–T1 | 1 | Menționarea unei observații |
+| T1–T2 | 2 | Propunerea unui pas ulterior |
+| T2–T3 | 3 | Investigație autorizată numai pentru citire |
+| T3–T4 | 4 | Schimbare autorizată, limitată și reversibilă |
+| T4 sau superior | 5 | Solicitarea aprobării explicite pentru o schimbare substanțială |
 
-**Regulă:** orice output care iese spre user — inclusiv **mențiune (Level 1)** sau **propunere (Level 2)** — trece prin `BecomingConstitution` **înainte** de a fi emis.
+Un scor nu trebuie să autorizeze activități care depășesc permisiunile agentului. Filtrul poate bloca sau limita nivelul emis. Selectarea pragurilor era destinată calibrării, nu deducerii din tabelul ilustrativ. O propunere obișnuită de nivel inferior ar putea identifica o sarcină lipsă dintr-un site și întreba utilizatorul dacă dorește rezolvarea ei; nu ar executa singură o modificare neaprobată.
 
-```text
-initiative_score → select level → constitutional gate → emit (sau block/clamp)
-```
+## 6. BecomingConstitution: nucleul formativ
 
-Motiv: fără asta, agentul poate propune derapaje „doar ca idee”. Gate-ul nu e doar frână la execuție — e **filtru de caracter** la orice inițiativă.
+Metafora românească de la care a pornit constituția este *cei șapte ani de acasă*, expresie pentru educația formativă pe care copilul o primește înainte de intrarea într-un mediu social mai amplu. Analogia sugerează că un sistem adaptiv poate dobândi abilități și reprezentări fără ca angajamentele sale comportamentale fundamentale să fie supuse aceleiași plasticități.
 
----
+Am comparat acest nucleu și cu BIOS-ul unui calculator. Analogia este limitată: BIOS-ul nu conține un caracter moral, ci ilustrează un set de condiții fundamentale distinct de modificările obișnuite ale aplicațiilor. În runtime-ul propus, BecomingConstitution și FrozenBIOS delimitează acel strat stabil de starea adaptabilă.
 
-## Inițiativă graduată: praguri T0–T4 ↔ Level 0–5
+Este o expresie inginerească a unei intuiții compatibiliste: existența constrângerilor nu exclude o gamă semnificativă de alegeri în interiorul lor. Nu rezolvă problema filosofică a libertății. Constitutional AI este un termen de comparație relevant, deoarece ambele abordări privesc principii care influențează comportamentul modelelor. Distincția propusă aici este un filtru explicit la nivelul runtime-ului, separat de substratul adaptiv de cunoaștere. Ea este arhitecturală, nu o afirmație comparativă de performanță.
 
-| Prag `initiative_score` | Level | Comportament |
-|-------------------------|-------|----------------|
-| `< T0` | **0** | tace |
-| `T0 – T1` | **1** | menționează observația |
-| `T1 – T2` | **2** | propune follow-up |
-| `T2 – T3` | **3** | investigație read-only |
-| `T3 – T4` | **4** | modificare mică, reversibilă |
-| `≥ T4` | **5** | cere aprobare explicită pentru schimbare mare |
+## 7. Convergența semnificativă
 
-**Exemplu Level 1–2:**
+Un graf poate crește fără a deveni mai util. O structură internă recurentă poate înregistra o relație autentică, o asociere redundantă sau o eroare persistentă. Am propus, prin urmare, evaluarea consolidării în raport cu recurența, predicția, contradicțiile, reutilizarea utilă, feedback-ul și degradarea.
 
-> „Am găsit ce ai cerut, dar am observat că lipsește task-ul pentru sitemap. Nu l-am modificat fără aprobare. Vrei să-l adaug?”
-
-Pragurile `T0…T4` se calibrează din conversații reale — nu din intuiție.
-
----
-
-## BecomingConstitution — „Cei 7 Ani de Acasă”
-
-### Origine
-
-Expresia românească: *„Nu ai cei 7 ani de acasă.”*
-
-Înainte de școală, **părinții** formează nucleul: caracter, respect, relație. La AGI: nucleu de valori/comportament **înainte** de learning autonom — nu listă Asimov, ci **caracter format**.
-
-| Metaforă | AGI |
-|----------|-----|
-| pre-formal, familie | nucleu creator, nu stat/curriculum |
-| imuabil ca substrat | layere peste fundație, nu înlocuire |
-| responsabilitate părinți | responsabilitate **creator** |
-| filtru pentru tot ce urmează | gate pe orice inițiativă |
-
-### Analogia BIOS
-
-```text
-BIOS nu dictează ce faci cu computerul,
-dar fără BIOS computerul nu bootează coerent.
-
-BecomingConstitution nu dictează fiecare acțiune,
-dar fără el agentul nu are identitate coerentă.
-```
-
-### Liber arbitru total vs control total
-
-| Extremă | Rezultat |
-|---------|----------|
-| Liber arbitru total (Ava) | haos, drift |
-| Control total | unealtă, fără agenție |
-| **Constituție + agenție** | libertate **ghidată** |
-
-> Constrângerea care definește natura nu limitează libertatea — o face posibilă. (**Compatibilism ingineresc.**)
-
-### Vs Constitutional AI (Anthropic)
-
-| | Constitutional AI | BecomingConstitution (intenție) |
-|--|-------------------|----------------------------------|
-| Unde | training → weights | gate arhitectural separat |
-| Mutabilitate | fine-tune posibil | **frozen** — educație care nu se uită |
-
----
-
-## Open Technical Gap: Meaningful Convergence
-
-**Întrebare:** cum știi că EGN învață structuri *meaningful*, nu haos organizat?
-
-**Metrici necesare:**
-
-- concept stability
-- recurrence quality
-- usefulness over time
-- contradiction rate
-- prediction improvement
-- human / user validation
-- reducere neuroni provizorii redundanți
-- decay effectiveness
-
-### `concept_stability` (propunere v1)
+Euristica inițială pentru stabilitatea conceptelor era:
 
 ```text
 concept_stability =
@@ -267,115 +115,34 @@ concept_stability =
 - decay_pressure
 ```
 
-```text
-dacă concept_stability > threshold → neuron/cluster permanent
-altfel → decay / prune
-```
+Întrebarea este dacă structurile acumulate contribuie demonstrabil la performanța în sarcini și la consistența sistemului. Depășirea unui prag al scorului propus nu dovedește, singură, validitatea structurii. Proiectarea distingea conceptele provizorii de cele reținute și lua în considerare degradarea sau eliminarea celor care nu îndeplineau criteriile de consolidare.
 
-*(Vecini literatură: RND la Pathak, vote la Hawkins, free energy la Friston.)*
+Direcțiile înrudite menționate în documentul inițial erau ideile lui Schmidhuber privind progresul compresiei, motivația intrinsecă bazată pe eroarea predicției la Pathak și colaboratorii săi (ICM), procesarea predictivă și abordările bazate pe energia liberă asociate lui Friston, memoria temporală ierarhică a lui Hawkins și Constitutional AI. Arhitectura de față combină idei motivate de acele domenii și de cadrul A.S.T.R.A. existent; nu raportează experimente comparative cu ele.
 
----
+## 8. Istoricul implementării și calificarea afirmațiilor
 
-## Research Neighbours (fără claim de exclusivitate)
+Tabelul următor redă conținutul esențial al tabelelor de stare din iunie–august 2026. Sunt afirmații privind instantaneul implementării din acea perioadă, nu o inspecție actuală a runtime-ului privat.
 
-| Vecin | Ce aduce | Unde se oprește |
-|-------|----------|-----------------|
-| Schmidhuber | compression progress | fără memorie vie, identitate, voință |
-| Pathak (ICM) | prediction error | TV problem; explorare, nu inițiativă ghidată |
-| Friston | free energy | abstract; greu implementabil practic |
-| Hawkins (HTM) | predicție + Hebbian | pattern recognition; fără volition explicit |
-| Constitutional AI | principii etice | mutabil prin training |
+| Suprafață | Modul / dovadă raportată | Statut istoric calificat |
+|---|---|---|
+| Curiozitate și detectarea anomaliilor | `CuriosityEngine`, `anomaly_detector.py`, `PredictionErrorEngine` | Componente implementate; traseu integral doar parțial |
+| Graf semantic și legături Hebbiene | `egn_graph.py`, `DNEngine` | Componente implementate |
+| Gol de cunoaștere către reprezentare provizorie | `CognitiveUniversalMapper`, `concept_stability.py` | Parțial; componenta stabilității raportată implementată |
+| Fundație | `becoming_constitution.py`, `frozen_bios.py` | Implementate conform notei; calibrarea în experiență reală deschisă |
+| Nivelurile inițiativei și ieșirea constituțională | `initiative_engine.py`, `constitutional_output_gate.py` | Filtru runtime și telemetrie raportate; domeniul/valoarea implicită a emiterii în conversație diferă între intrările datate |
+| Voința unificată | `VolitionFacade`, `WillEngine`, FrozenBIOS | Traseu live delimitat raportat în nota din 2026-07-02 |
+| Evenimente shadow și atlas de memorie | `shadow_event_log.py`, `memory_atlas.py`, `atlas_synonyms.py`, `sliding_window.py` | Componente raportate; calibrarea în experiență reală deschisă |
+| Feedback de explorare și promovarea grafului | `exploration_feedback.py`, `graph_promotion_gate.py`, `stage3_readiness.py` | Implementare raportată în iulie; feedback efemer în calibrare; raportul nu este mecanismul runtime de rezolvare |
+| Arbitrajul grafului | `graph_arbiter_mode.py`, `arbiter_kernel.py` | Conectare shadow/canary/live raportată; fallback păstrat |
+| Puntea de insight | `insight_bridge_detector.py`, `learn_commit_to_egn` | Implementare raportată în iulie |
+| Inițierea funcțiilor semantice | `skill_graph.py`, `skill_proposal_engine.py` | Traseu restrâns v1–v3: propunere, schelet în memorie, evaluare AST/compilare; fără instalare |
+| Revizuirea modelului de sine | `self_model_revision_gate.py`, `identity_delta_engine.py` | Raportată cu aprobare umană explicită și rollback |
+| Calibrarea Protocol A | `calibration_harness_v0.py` | 17/17 PASS raportat în iunie și menținut în iulie |
 
-**Contribuția acestei arhitecturi:** chain complet până la `identity modification`; termeni `identity_relevance`, `stress_penalty`, `user_disruption`; inițiativă graduată; gate constituțional frozen — **sinteză implementabilă**, nu înlocuire a câmpului.
+Nota sursă indică `tests/test_horizon_ab_modules.py` și cronologia implementării ca materiale de sprijin. Aceste artefacte nu sunt incluse în depozitul public. Coexistența descrierilor „live bounded” și „parțial” reflectă suprafețe și instantanee de implementare diferite; nu trebuie transformată într-o afirmație că inițiativa continuă nesupravegheată sau autoextinderea arhitecturală ar fi fost validate. Observarea shadow, limitele calibrate, evaluarea riscului și costului, consolidarea controlată și aprobarea umană a schimbărilor semnificative rămân esențiale în proiectarea descrisă.
 
----
+## 9. Concluzie de cercetare
 
-## Safety gates (rezumat)
+Contribuția propusă constă în organizarea unui proces al golului de cunoaștere, a reprezentării interne adaptive, a inițiativei delimitate și a constituției fundamentale într-o relație funcțională comună. Întrebarea de cercetare relevantă este dacă această relație produce schimbări comportamentale măsurabile, păstrând în același timp constrângerile urmărite. O diagramă arhitecturală completă sau un test de componentă trecut nu constituie dovezi suficiente ale acestui efect.
 
-- shadow mode / calibrare înainte de promovare live
-- `BecomingConstitution` pe orice output inițiativ
-- Level 0–5 + praguri T0–T4
-- `user_disruption`, `action_risk`, `stress_penalty`
-- `concept_stability` înainte de consolidare permanentă
-- aprobare umană pentru Level 5
-
----
-
-## Implementare în Astra (truth-lock)
-
-| Componentă | Cod | Stare |
-|------------|-----|-------|
-| Curiozitate V2 | `CuriosityEngine` | **implementat** (anomaly-aware + graph proxy + `low_signal_penalty`) |
-| AnomalyDetector | `anomaly_detector.py` | **implementat** |
-| EGN + Hebbian | `egn_graph.py`, `DNEngine` | **implementat** |
-| Gap → spawn | `CognitiveUniversalMapper` + `concept_stability.py` | **parțial** |
-| BecomingConstitution + FrozenBIOS | `becoming_constitution.py`, `frozen_bios.py`, `core.py` | **implementat**; calibrare lived deschisă |
-| Initiative T0–T4 | `initiative_engine.py` `evaluateInitiative()` | **implementat** (telemetrie; nu L1/L2 în chat by default) |
-| Constitutional gate pre-output | `constitutional_output_gate.py` | **implementat** |
-| `concept_stability` | `concept_stability.py` | **implementat** |
-| Shadow JSONL (C2) | `shadow_event_log.py` | **implementat** (iun 2026) |
-| Memory Atlas C1+C3+ | `memory_atlas.py`, `atlas_synonyms.py`, `sliding_window.py` | **implementat**; calibrare lived deschisă |
-| P2 exploration feedback | `exploration_feedback.py` | **implementat** (iul 2026; ephemeral la calibrare) |
-| GraphPromotionGate v1 | `graph_promotion_gate.py`, `stage3_readiness.py` | **implementat**; raportul recomandă, resolverul runtime e separat |
-| C-AAGI Insight Bridge | `insight_bridge_detector.py`, `learn_commit_to_egn` | **implementat** (iul 2026) |
-| Protocol A calibrare | `calibration_harness_v0.py` | **17/17 PASS** (iun 2026; menținut iul 2026) |
-| Loop end-to-end live în chat | — | **parțial** (telemetrie + gate; inițiativă nu auto-răspuns) |
-| Etapa 3 graph vote | `graph_arbiter_mode.py`, `arbiter_kernel.py`, `core.py` | **implementat** shadow/canary/live; default live + fallback canary |
-| SSE v1–v3 thin | `skill_graph.py`, `skill_proposal_engine.py` | **implementat** proposal → stub în memorie → AST/compile; fără install |
-| Self-model revision Phase F | `self_model_revision_gate.py`, `identity_delta_engine.py` | **implementat** cu aprobare umană + rollback |
-
-**Ordine curentă (2026-08-01):** ✅ calibrare A → ✅ C2 → ✅ Gate →
-✅ Stage 3 wiring → ✅ inițiativă L1/L2 → ✅ SSE v1–v3 thin. Urmează F1 +
-densitate → P7a/P7b → P2 evidence → SSE v4–v5 install; canary 0.05 + GO uman
-rămâne recomandare operațională.
-
----
-
-## Fraze-cheie
-
-**Învățare:**
-
-> Cheia învățării din proprie inițiativă este convertirea gap-ului de cunoaștere într-o anomalie care nu poate fi clasificată standard, declanșând investigarea și cartografierea.
-
-**Inițiativă:**
-
-> Nu îi dai inițiativă prin prompt. Îi dai inițiativă prin tensiune internă.
-
-**Identitate:**
-
-> Astra poate deveni orice vrea — atâta timp cât rămâne Astra.
-
-**Final position:**
-
-> Propun o arhitectură conceptuală pentru inițiativă deterministă și identitate persistentă — nu o demonstrație de AGI sau conștiință.
-
----
-
-## Documente înrudite
-
-- `teorii personale/Curiozitate_Inteligenta_Variatie.md` — V1 curiozitate
-- `teorii personale/Digital_Neurogenesis.md` — EGN
-- `teorii personale/ASTRA_Adaptive_Cognitive_Runtime_Synthesis.md`
-- `teorii personale/liber_arbitru_reflexie.md`
-- `.ai_ram.md` · `.scaffold_driven_boilerplate.md`
-
----
-
-## Status implementare (addon cronologic — 2026-07-02)
-
-| Concept teoretic | Modul runtime | Status |
-|------------------|---------------|--------|
-| Gap → anomalie → curiozitate | `AnomalyDetector`, `CuriosityEngine v2`, `PredictionErrorEngine` | **parțial live** |
-| Inițiativă T0–T4 | `InitiativeEngine` + cap emit **L1–L2** | **live bounded** |
-| Voință unificată | `VolitionFacade` + `WillEngine` + `FrozenBIOS` | **live** |
-| Etapa 3 — graf votează | `ArbiterKernel` + `GRAPH_ARBITER_MODE=live` | **live** (fallback canary) |
-| Skill transfer procedural | `SkillGraph`, `SkillProposalEngine` (SSE v1–v3) | **thin live path:** proposal/stub/AST gate; fără registry/install |
-
-**Verificare:** `tests/test_horizon_ab_modules.py` · **Cronologie:** [`docs/CHRONOLOGY.md`](../docs/CHRONOLOGY.md)
-
-*Teoria rămâne north star; codul = ipoteză implementată, nu claim AGI.*
-
----
-
-**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**
-*Mother note — „cei 7 ani de acasă” rămân pe prima pagină.*
+[Nota despre neurogeneza digitală și EGN v2](Digital_Neurogenesis_EGN_v2.md), [nota de stabilizare](Astra_Stability_Waves_S0_S3_Path_A_Note.md) și [sinteza runtime-ului](../../04_runtime_synthesis/ro/ASTRA_Adaptive_Cognitive_Runtime_Synthesis.md) dezvoltă mecanismele înrudite.

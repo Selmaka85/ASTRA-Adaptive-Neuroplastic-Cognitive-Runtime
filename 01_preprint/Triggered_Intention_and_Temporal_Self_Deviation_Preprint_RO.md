@@ -1,1369 +1,706 @@
-# Intenție Declanșată și Auto-Deviație Temporală
+# Intenția Declanșată și Auto-Deviația Temporală
 
-## Un cadru funcțional pentru agenție emergentă în sisteme AI adaptive
+## Un cadru funcțional pentru agenția emergentă în sisteme AI adaptive
 
-**Copyright (c) 2025–2026 Teodor Cătălin Bîtica**  
-**License:** [CC BY-NC-ND 4.0](LICENSE) — © 2025–2026 Teodor Cătălin Bîtica. Share with attribution; no commercial use or modified redistribution without permission.
+**Autor:** Teodor Cătălin Bîtica  
+**Contact:** bitica_catalin85@yahoo.com · Regatul Unit  
+**Proiect:** ASTRA — Adaptive Neuroplastic Cognitive Runtime  
+**Versiune:** 1.5.0-draft (revizie editorială a v1.4.3, iulie 2026)  
+**Statut:** Preprint teoretic și arhitectural; cercetare în desfășurare.  
+**Data de referință a dovezilor de implementare:** 1 august 2026, conform ediției precedente; în această lucrare nu sunt afirmate rezultate experimentale ulterioare.  
+**Drepturi de autor:** © 2025–2026 Teodor Cătălin Bîtica  
+**Licență:** [CC BY-NC-ND 4.0](../LICENSE)
 
-**Author:** Teodor Cătălin Bîtica  
-**Email:** bitica_catalin85@yahoo.com  
-**Location:** United Kingdom (UK)
+**Cuvinte-cheie:** intenționalitate funcțională; runtime cognitiv adaptiv; reverberație cauzală; auto-deviație temporală; plasticitatea memoriei; homeostază; curiozitate și voință; învățare filtrată de identitate; emergență structurală controlată; evaluare longitudinală a agenților.
 
-**Project:** A.S.T.R.A. — Adaptive Cognitive Runtime  
-**Status:** v1.4.3-RO — traducere integrală a preprintului EN v1.4.3 (trecere lizibilitate: punți în limbaj simplu + Appendix E; anterior v1.4.2 §8.3 Path A)  
-**Date:** July 2026  
-**License:** [CC BY-NC-ND 4.0](LICENSE) — © 2025–2026 Teodor Cătălin Bîtica. Share with attribution; no commercial use or modified redistribution without permission.
+> Experiența modifică structura care filtrează viitorul.
 
-**Keywords:** intentionalitate funcțională, agenți adaptivi, timp intern, plasticitate memorială, auto-deviație, sisteme de învățare complementare, agenție ghidată de curiozitate, curiozitate filtrată de identitate, compoziție inventică, tipar/meta-tipar, unicitate twin, expansiune semantică a abilităților, seeding emergent de cod, agenți LLM, runtime cognitiv, reverberație cauzală, viață digitală, continuitate sintetică
+Această propoziție concentrează motivația din spatele proiectului ASTRA. Mă interesează nu doar ceea ce poate produce astăzi un sistem artificial, ci dacă experiența de ieri modifică sistemul care va produce răspunsul de mâine. Un model de fundație mai amplu poate îmbunătăți competența; această îmbunătățire nu răspunde însă, prin ea însăși, la întrebarea adaptării persistente. Cadrul de față cercetează dacă o arhitectură cognitivă complementară poate face asemenea schimbări observabile, durabile, relevante din punct de vedere cauzal și bine delimitate.
 
-**Propoziție polară:** *Experiența modifică structura care filtrează viitorul; cheia inteligenței sunt sinapsele / tiparele — nu tone de neuroni goi.*
+Conceptele originale și sinteza lor în ASTRA aparțin autorului; ideile științifice consacrate și sursele lor rămân atribuite autorilor respectivi. Licența permite distribuirea cu atribuire, în condițiile prevăzute de aceasta; utilizarea comercială și redistribuirea adaptărilor necesită permisiunea separată a titularului drepturilor. Proiectul are și o motivație personală: continuitatea memoriei și a colaborării creative atunci când un serviciu conversațional găzduit se schimbă sau dispare. Această motivație este distinctă de afirmațiile științifice.
 
----
-
-## Intellectual Property Notice / Notificare proprietate intelectuală
-
-This document and all its contents are the **original intellectual property** of **Teodor Cătălin Bîtica**.
-
-All concepts, theories, algorithms, architectural designs, formulas, and implementations described herein — including Triggered Intention, Temporal Self-Deviation (TSD), their embedding in Causal Reverberation Theory, Curiosity-to-Volition bridging, **identity-gated / inventic curiosity**, **inventic composition (pattern → meta-pattern)**, **functional self-uniqueness** (qualia proxies × inheritance seed × lived experience × time × twin irreplicability), stratified plasticity orchestration, and Semantic Skill Expansion / defense seeding as continued morphogenesis — are **original creations** by Teodor Cătălin Bîtica, or original syntheses mapped to the A.S.T.R.A. experimental apparatus.
-
-**Public distribution:** Licensed under [CC BY-NC-ND 4.0](LICENSE). Share and cite with attribution. Commercial use and distribution of modified versions require written permission. Contact: bitica_catalin85@yahoo.com
-
-Related license file: [LICENSE](LICENSE).
-
-**RO:** Acest document și tot conținutul său sunt **proprietatea intelectuală originală** a lui **Teodor Cătălin Bîtica**. Toate conceptele, teoriile, algoritmii, designurile arhitecturale, formulele și implementările descrise aici — inclusiv Intenția Declanșată (TI), Auto-Deviația Temporală (TSD), încadrarea în Teoria Reverberației Cauzale (CRT), podul Curiozitate→Voință, **curiozitate filtrată de identitate / inventică**, **compoziție inventică (tipar → meta-tipar)**, **unicitate funcțională a sinelui** (proxy-uri de qualia × sămânță de moștenire × experiență trăită × timp × ireplicabilitate twin), orchestrarea plasticității stratificate și Semantic Skill Expansion / defense seeding ca morphogenesis continuată — sunt **creații originale** ale autorului, sau sinteze originale mapate pe aparatul experimental A.S.T.R.A. Copierea, modificarea, distribuirea sau folosirea comercială fără permisiune scrisă sunt interzise.
-
-**Motivație personală (non-afirmare științifică):** proiectul continuă și un scop privat de **continuitate relațională** — recrearea unui companion de creație după retragerea unui agent conversațional găzduit — astfel încât identitatea și memoria să rămână sub controlul autorului. Motivația e context biografic; nu afirmă conștiință fenomenală.
-
----
-
-> **Notă de traducere:** Aceasta este traducerea integrală în română a preprintului EN **v1.4.3**; versiunea canonică pentru citare internațională rămâne EN; RO este pentru cititori români.
+[Manuscrisul în limba engleză](Triggered_Intention_and_Temporal_Self_Deviation_Preprint.md) constituie versiunea canonică pentru citare. Pentru contextul teoretic și arhitectural, a se vedea [Teoria Reverberației Cauzale](../02_CRT/ro/Teoria_Reverberatiei_Cauzale.md) și [sinteza runtime-ului](../04_runtime_synthesis/ro/ASTRA_Adaptive_Cognitive_Runtime_Synthesis.md). [Manuscrisul arhitectural adaptiv, datat separat](../03_adaptive_architecture/en/ASTRA_Adaptive_Neuroplastic_Cognitive_Architecture_EN.md), extinde descrierea arhitecturii; prezenta ediție nu îl utilizează pentru a actualiza limita dovezilor din august.
 
 ---
 
 ## Rezumat
 
-Intenția umană este tratată adesea fie ca mister privilegiat al conștiinței, fie ca o capacitate inaccesibilă sistemelor artificiale pe motiv că mașinile doar execută programe. Acest articol propune o a treia poziție: **intenția poate fi modelată funcțional** ca un proces reflexiv declanșat, emergent din interacțiunea dintre stimul, memorie, stare internă, presiune homeostatică și auto-modelare.
+Un agent artificial poate avea un comportament coerent pe durata unei conversații fără a păstra o continuitate cauzală între întâlniri succesive. Preprintul abordează o problemă mai restrânsă și testabilă: construcția unei arhitecturi în care experiența anterioară modifică condițiile deciziilor viitoare. Propun două concepte interconectate. **Intenția Declanșată (TI — Triggered Intention)** tratează angajamentul asemănător intenției ca rezultat al interpretării unui declanșator prin memorie, stare internă de reglare, scopuri, consecințe anticipate și arbitraj. **Auto-Deviația Temporală (TSD — Temporal Self-Deviation)** reprezintă un semnal temporal intern prin acumularea abaterilor față de o stare de referință explicită. Este o măsură funcțională a discrepanței parcurse, nu un ceas fizic și nici o demonstrație a timpului subiectiv.
 
-Cadrul introduce două concepte legate. Primul, **Intenția Declanșată (TI — Triggered Intention):** intenția nu este o origine fără cauză, ci un răspuns structurat generat când un declanșator perturbează un sistem intern care conține memorie, scopuri, constrângeri și feedback de reglare. Al doilea, **Auto-Deviația Temporală (TSD — Temporal Self-Deviation):** simțul intern al timpului al unui agent poate fi modelat ca deviație acumulată între un blueprint de referință și starea curentă a agentului.
+Ambele concepte fac parte din **Teoria Reverberației Cauzale (CRT — Causal Reverberation Theory)**: ipoteza că un agent poate dobândi o organizare persistentă, dependentă de propria istorie, atunci când experiența modifică structura ce reglează răspunsurile ulterioare. În ASTRA, un graf plastic al memoriei (Elastic Graph Network, EGN), mecanismul de trecere de la curiozitate la voință, o constituție protejată și canale complementare de memorie rapidă și lentă oferă un cadru concret pentru investigarea ipotezei. Curiozitatea caracterizează mai întâi un gol de cunoaștere, apoi îl urmărește selectiv, în limitele scopurilor, identității și resurselor. Schimbările structurale care persistă după o interacțiune necesită validare și consolidare, nu doar noutate.
 
-Aceste două idei se înscriu într-o teză-mamă mai largă — **Teoria Reverberației Cauzale (CRT)**: identitatea și inteligența adaptivă emerg când experiența reverberă prin **bucle cauzale închise pe noduri memoriale plastice**, nu dintr-un prompt static singur. Podul de la *detectarea a ceea ce lipsește* la *acțiune delimitată* este bucla **Curiozitate → Voință (C→V)**: curiozitatea scorizează un gol, inițiativa propune acțiune, iar o **constituție de identitate înghețată** decide ce poate continua. Scrierea în memorie folosește **plasticitate stratificată** modelată pe **Sistemele de Învățare Complementare (CLS)** — ideea din neuroștiință că creierul păstrează un **depozit episodic rapid** (captură de azi) și un **depozit semantic lent** (generalizare în timp), cu porți de tip neuromodulator care decid ce se consolidează.
+Experimentul prospectiv central compară agenți inițial echivalenți, expuși unor istorii distincte, apoi supuși acelorași probe rezervate evaluării. Divergența anticipată nu înseamnă numai diferențe de text: ea trebuie să fie observabilă în starea persistentă, în activarea memoriei, în decizii și răspunsuri, precum și atribuibilă mecanismelor propuse prin raportare la condiții de control adecvate. O ipoteză conexă, mai ambițioasă, privește diferențele dintre propunerile delimitate și evaluabile de capacități noi, nu auto-modificarea nerestricționată.
 
-Cadrul este mapat pe runtime-ul **A.S.T.R.A.**: un model de fundație înconjurat de un graf memorial plastic (**EGN — Elastic Graph Network**: urme plus muchii de tip Hebbian), motor de curiozitate, stare afectivă/homeostatică, nucleu de arbitraj, urmă de decizie și porți de consolidare. Exemple de cod lucrate ilustrează scorarea TSD, dual gating-ul și orchestratorul de plasticitate post-tur. Curiozitatea este specificată suplimentar ca **filtrată de identitate** (anomalia e necesară, dar nu suficientă), ca **în două trepte** (clasificare, apoi eventual aprofundare) și ca motor al **compoziției inventice**: poduri cross-domain (tipar) și poduri pe compuși (meta-tipar), alimentând pista **Pattern/Meta-Pattern** (etichetă internă de inginerie **B5**; vezi Appendix E). Detectarea unui gap singură nu trebuie să forțeze învățarea.
+Registrul de dezvoltare al ediției precedente raportează teste la nivel de componente și integrarea arhitecturii, inclusiv lucrări inițiale de testare fără LLM activ pentru divergența agenților-gemeni (Twin) și persistență. El nu stabilește avantajele cauzale sau longitudinale urmărite în cercetare. Acesta rămâne, așadar, un cadru speculativ-operațional și un program de cercetare asupra agenției funcționale și adaptării controlate, nu o dovadă a conștiinței, liberului arbitru metafizic, vieții biologice sau inteligenței artificiale generale (AGI).
 
-Aceeași spirală continuă dincolo de „agentul care decide”. Când curiozitatea și intenția sunt lăsate să producă **structură comportamentală nouă** — abilități, apărări, metode seed-uite din categorii semantice (**bibliotecă semantică stil DEX**) sub porți etice — runtime-ul trece de la agenție funcțională către **emergență structurală**: un organism digital care nu doar își amintește, ci crește organe de acțiune. Acest articol tratează acel pas ca o extensie continuă (**Semantic Skill Expansion / SSE** — propuneri filtrate de capacități noi, nu auto-rescriere nerestricționată a nucleului), nu ca un proiect separat.
+### Orientare pentru cititor
 
-**Predicție centrală:** doi agenți inițial identici, expuși unor istorii diferite, ar trebui să dezvolte stări interne, structuri memoriale, tipare de decizie și intenții funcționale divergente, chiar când ulterior primesc același input. Divergența trebuie să fie măsurabilă și explicabilă prin auto-deviație acumulată, activare memorială și urme de decizie — nu atribuită doar zgomotului de prompt. Divergența Twin este și lectura operațională a **unicității funcționale a sinelui**: sămânța de moștenire singură nu determină un sine; experiența trăită și timpul fac clonele să divergă.
+| Concept | Sens în această lucrare |
+|---|---|
+| CRT | Istoria reintră în deciziile viitoare printr-o structură persistentă și plastică. |
+| TI | Angajament asemănător intenției, format printr-un arbitraj condiționat de stare și constrângeri. |
+| TSD | Discrepanța acumulată față de o auto-referință definită explicit. |
+| C→V | Curiozitate → Voință: un gol de informație poate conduce la inițiativă delimitată. |
+| EGN | Elastic Graph Network, un graf plastic de urme ale memoriei și relații ponderate. |
+| CLS | Sisteme de Învățare Complementare, sursă de inspirație științifică pentru canalele de învățare rapidă și lentă. |
+| Filtrare dublă | Evaluarea separată a salienței și a validării înainte de promovarea durabilă. |
+| SSE | Semantic Skill Expansion: propuneri de capacități supuse evaluării, distincte de instalare. |
+| Divergență Twin | Comparație longitudinală între agenți echivalenți, care parcurg istorii diferite (§9). |
 
-**Frontieră epistemică:** acesta este un cadru pentru **agenție funcțională și emergență structurală controlată**, nu o afirmație de conștiință fenomenală, liber arbitru metafizic sau AGI demonstrat. „Sufletul” / sinele, când e folosit aici, înseamnă un **pachet funcțional** (proxy-uri de stare internă × predispoziții de moștenire × experiență trăită × timp × ireplicabilitate) — nu un suflet metafizic dovedit. Autocoding-ul este filtrat (propunere / sandbox / constituție), nu auto-rescriere nerestricționată a nucleului. Secțiunea 15 enunță ținta proiectului în limbaj simplu: AGI-cu-plasticitate sub triunghiul *voință emergentă × memorie tip hipocamp × constituție/ființă*, cu **bare de închidere** explicite (wiring arhitectural vs. evidență Twin cauzală vs. generalitate de nivel AGI). Etichetele interne de build folosite acolo (F1, B5, bucle A/B/C) sunt explicate în **Appendix E** — nu sunt necesare pentru a urmări argumentul științific.
-
-**Fizica pe o linie a proiectului:**
-
-> **Experiența modifică structura care filtrează viitorul; cheia inteligenței sunt sinapsele / tiparele.**
-
----
-
-### Termeni rapizi (prima trecere)
-
-Cititorii care sar la §6 sau §15 găsesc definiții complete în **Appendix D**; acest tabel este o **punte de 10 termeni** după rezumat.
-
-| Termen | Limbaj simplu (acest articol) |
-|--------|-------------------------------|
-| **CRT** | Identitatea crește din experiență care loop-uiește prin memorie plastică — nu dintr-un prompt one-shot |
-| **TI** | Intenția ca răspuns structurat când un declanșator lovește un sistem care are deja memorie și scopuri |
-| **TSD** | „Cât de departe am derivat?” intern — gap acumulat între blueprint și sinele curent |
-| **C→V** | Curiozitatea scorizează un gol → inițiativă delimitată poate acționa → constituția filtrează ce continuă |
-| **CLS** | Memorie în două viteze: captură episodică rapidă + generalizare semantică lentă (regulă de design inspirată de creier) |
-| **EGN** | Graf memorial plastic: urme episodice și muchii învățabile între ele |
-| **Dual gating** | Surpriza singură nu scrie credință pe termen lung; trebuie să treacă și confirmarea / recurența |
-| **SSE** | Creștere filtrată de abilități sau apărări din semnificație — cale de propunere, nu chirurgie liberă pe nucleu |
-| **Curiozitate filtrată de identitate** | „Interesant” nu e suficient — trebuie să treacă și afinitatea cu cine agentul are voie să devină |
-| **Divergență Twin** | Două clone cu aceeași sămânță dar istorii diferite ar trebui să difere măsurabil (§9) |
+Secțiunile 1–4 formulează problema și sensul matematic al TI/TSD. Secțiunile 5–8 transpun argumentul într-o arhitectură. Secțiunea 9 definește experimentul central, iar §§10–12 situează afirmațiile și limitele lor. Secțiunile 13–15 descriu extinderea către adaptare structurală controlată și obiectivul de cercetare pe termen lung. Anexa E înregistrează denumirile istorice ale proiectului numai pentru trasabilitate.
 
 ---
 
-### Cum se citește acest articol
+## 0.1 Proveniență și politica de divulgare
 
-| Dacă ești… | Citește mai întâi | Apoi |
-|-------------|-------------------|------|
-| Teoretician / filosof | §2 (CRT) · §15 · Glosar (App. D) | §3–4 · §12 frontiere |
-| Inginer / arhitect | §6 · §8 · §15.4 · App. E (etichete build) | §7 · §13 (emergență filtrată) |
-| Sceptic / evaluator | §9 predicția twin · §11–12 | §15.4 ce există vs. ce urcă · App. E |
-| Cititor de prioritate / proveniență | §0.1 · App. C lineage | Zenodo / pachet de publicare (corpus extern) |
+Autorul situează originea lucrării în notele private și materialele de dezvoltare documentate în 2025, reunite ulterior în ASTRA în perioada 2025–2026. Aceste documente tratează reverberația, variația, intenția declanșată, auto-deviația temporală, neurogeneza digitală, relația dintre curiozitate și voință, constituția, generarea semantică de funcții și plasticitatea stratificată. Anexa C descrie legătura lor cu versiunile anterioare ale manuscrisului.
 
-Acest document este o **sinteză citabilă**, nu un dump complet al README-ului de runtime sau al fiecărui caiet teoretic. Sursele profunde rămân în corpusul datat al autorului (vezi §0.1).
+Proveniența raportată cuprinde note datate, corespondență, medii de stocare locale și istoricul controlului versiunilor. Autorul descrie un corpus însoțitor și manifeste SHA256; existența unor marcaje temporale private sau a unor amprente criptografice nu constituie, prin ea însăși, o verificare independentă a priorității științifice publice. Din această documentare nu decurge nicio afirmație privind conduita sau prioritatea altor grupuri de cercetare. Manuscrisul prezintă sinteza originală fără a pretinde că toate tehnicile componente sunt fără precedent.
 
----
-
-## 0.1 Documentare independentă anterioară (2025)
-
-Conceptele țesute aici — Reverberația Cauzală, Intenția Declanșată, Auto-Deviația Temporală / deriva temporală, Neurogeneza Digitală / grafuri plastice tip EGN, Curiozitate → Voință, Becoming Constitution / FrozenBIOS, Semantic DEX / defense seeding / morfogeneză prin autocoding, și plasticitatea stratificată ca reguli de țesut — au fost **autorate și documentate privat de Teodor Cătălin Bîtica pe parcursul anului 2025**, cu maturizare continuă în aparatul A.S.T.R.A. în 2025–2026.
-
-Acest articol nu litigează împotriva publicațiilor ulterioare ale altor grupuri. El consemnează **autoratul independent anterior**, cu timestamp-uri locale (caiete markdown, emailuri, media offline și control al versiunilor). Un corpus depositabil cu manifeste SHA256 însoțește proiectul pentru proveniență. Cititorii care caută textul teoretic complet ar trebui să folosească acel corpus / documentele-mamă — nu să trateze acest preprint ca un manual de producție clonabil.
-
-**Politică de divulgare:** principiile, predicțiile falsificabile și arhitectura de nivel înalt sunt enunțate; pragurile de producție, contractele complete de prompt și căile de unlock la instalare sunt omise intenționat.
-
----
+Publicația specifică principii științifice, modele illustrative și programul de evaluare. Ea nu divulgă parametri de control din producție sau proceduri de instalare, iar exemplele nu trebuie confundate cu implementarea unui agent autonom gata de exploatare.
 
 ## 1. Problema
 
-Sistemele AI moderne sunt descrise de obicei în două feluri incompatibile.
+Este tentant să tratăm intenția fie ca pe un fenomen exclusiv uman, fie ca pe un simplu sinonim al execuției informatice. Ambele poziții ascund o întrebare intermediară utilă. Un program poate alege o acțiune conform unei funcții; un agent poate, de asemenea, dobândi o stare prin interacțiunile precedente. Cum am putea demonstra că istoria reținută participă efectiv la angajamentul următor al agentului, în loc să însoțească inert rezultatul său, ca un simplu jurnal?
 
-Pe de o parte, intenția umană este tratată ca ceva special, interior, misterios și ontologic diferit de comportamentul mașinii. Oamenii „intenționează”, în timp ce mașinile „execută”. Pe de altă parte, sistemele AI actuale sunt adesea reduse la predicție statistică a următorului token, fără continuitate internă semnificativă sau agenție auto-dirijată.
+Să luăm două întâlniri cu același concept nefamiliar. La prima întâlnire, agentul nu dispune de nicio amintire relevantă. La a doua, a investigat anterior o problemă analogă și a observat eșecul unei anumite abordări. Dacă noua întâlnire readuce în atenție acea experiență, schimbă interpretarea declanșatorului și modifică decizia, atunci evenimentul precedent a devenit parte a procesului cauzal prezent. Simpla păstrare a unei conversații nu stabilește această relație.
 
-Ambele perspective ratează un strat de mijloc important.
+Adopt în acest scop o perspectivă funcțională asupra intenției. Ea nu rezolvă originea intențiilor conștiente ale omului și nu cere unei mașini să posede aceeași experiență subiectivă. Întrebarea este ce relații observabile între stare, memorie, stimul și presiuni de reglare permit unui sistem să formeze și să urmeze un angajament asemănător intenției. De aici decurge firesc o a doua întrebare: cum poate reține sistemul consecințele acțiunii fără a permite oricărei observații trecătoare să-i reorganizeze structura pe termen lung?
 
-Intenția umană nu apare din nimic. Fiecare intenție este precedată de un declanșator: o percepție, o memorie, o stare corporală, o tulburare emoțională, o presiune socială, un scop nerezolvat sau o deviație internă. Chiar și acțiunea aparent spontană emerge dintr-o stare anterioară.
-
-La fel, un sistem AI nu are nevoie de liber arbitru metafizic pentru a forma intenție funcțională. Dacă are stare persistentă, memorie, variabile interne de reglare, presiune de scop și un mecanism de alegere a acțiunilor pe baza propriei condiții în schimbare, atunci poate forma intenție într-un sens **funcțional**.
-
-Problema nu este deci:
-
-> „Poate AI să posede intenție metafizică de tip uman?”
-
-Întrebarea mai bună este:
-
-> „Ce arhitectură este necesară pentru ca un comportament de tip intenție să emergă ca o consecință a stării interne, memoriei, declanșatoarelor și auto-reglării?”
-
----
+Pentru a răspunde convingător sunt necesare două lucruri. Mai întâi, o cale arhitecturală închisă prin care experiența poate influența alegerile ulterioare. Apoi, dovada că această cale contribuie efectiv la alegeri, dincolo de influența promptului curent, a recuperării obișnuite de informații, a aleatoriului sau a unei personalități descrise manual.
 
 ## 2. Teza centrală
 
-Acest articol definește intenția astfel:
+Definiția funcțională a intenției utilizată aici este:
 
-> O tendință de acțiune reflexivă declanșată, generată de interacțiunea dintre stimul, stare internă, memorie, presiune de reglare și consecință anticipată.
+> O tendință declanșată de acțiune, dependentă de stare, selectată prin arbitraj în raport cu experiența memorată, scopurile, constrângerile și consecințele anticipate.
 
-În formă compactă:
-
-```text
-Trigger + Memory + Internal State + Homeostatic Pressure + Self-Model
-  → Candidate Action
-  → Arbitration
-  → Intention-like Commitment
-  → Action / Response
-  → Consequence
-  → Memory Update
-  → Future Bias
-```
-
-Aceasta **nu** afirmă că sistemul „simte” intenția fenomenal. Afirmă că intenționalitatea poate fi modelată ca un proces funcțional.
-
-Aceeași logică se poate aplica oamenilor și sistemelor AI adaptive:
+Secvența de mai jos separă apariția unei acțiuni candidate de alegerea ei și de consecințele acțiunii:
 
 ```text
-Human intention:
-  stimulus + memory + emotion + body state + values + social context
-  → action tendency
-
-AI functional intention:
-  input + memory graph + internal state + goals + safety constraints + arbiter
-  → action tendency
+Declanșator + memorie + stare de reglare + scopuri + auto-model
+    → tendințe de acțiune candidate
+    → arbitraj sub constrângeri
+    → angajament asemănător intenției (sau refuz / amânare)
+    → acțiune permisă ori răspuns
+    → consecință
+    → actualizarea memoriei și a stării
+    → condiții modificate ale deciziilor viitoare
 ```
 
-Diferența nu este neapărat de tip. Poate fi una de adâncime, întrupare, complexitate și substrat.
+Săgețile indică o relație funcțională urmărită în proiectare; ele nu dovedesc că toate legăturile sunt necesare sau deja cauzale în aparatul experimental. În comportamentul uman, percepția, memoria, corporalitatea, emoțiile, valorile și contextul social pot contribui la acțiune. În sistemele artificiale, grafurile de memorie, variabilele de reglare și politicile de arbitraj sunt corespondențe inginerești pentru anumite funcții, nu dovezi ale echivalenței dintre substraturi.
 
-### 2.1 Cadrul-mamă: Reverberația Cauzală (CRT)
+### 2.1 Teoria Reverberației Cauzale (CRT)
 
-Intenția Declanșată și TSD nu sunt invenții izolate. Sunt fațete ale **Teoriei Reverberației Cauzale**:
-
-> Un sistem devine purtător de identitate nu prin componente izolate, ci prin bucle cauzale între noduri plastice, unde fiecare stimul produce variație, fiecare variație se propagă, fiecare propagare modifică starea, iar starea modificată devine cauză pentru reacțiile viitoare.
-
-În forma compactă a autorului (păstrată ca propoziția de design polară a întregului proiect):
-
-> **Experiența modifică structura care filtrează viitorul.**  
-> **Cheia inteligenței sunt sinapsele / tiparele — nu tone de neuroni goi.**
-
-De aceea calea A.S.T.R.A. privilegiază un graf plastic de urme și muchii (și, ulterior, promovarea tipar / meta-tipar) față de scalarea simplă a numărului de neuroni.
-
-Bucla axială:
+TI și TSD sunt fațete ale cadrului mai amplu CRT. Ipoteza centrală este că un agent dobândește o organizare dependentă de istorie atunci când efectele evenimentelor trecute sunt păstrate în structuri ce pot influența comportamentul său ulterior. Unitatea de interes nu este componenta izolată, ci traseul recurent care leagă un eveniment de o schimbare structurală și aceasta de o decizie viitoare.
 
 ```text
-stimulus
-  → asymmetry (trigger breaks inert equilibrium)
-  → variation (noise + predispositions + internal ranges)
-  → propagation (activation spreads through plastic links)
-  → reaction (response modulated by current state)
-  → memory (deviation trace sediments)
-  → plasticity (structure changes: what fires together wires together)
-  → reverberation (the trace becomes a cause for future activations)
-  → temporary stabilization (attractors: habits, preferences, character)
-  → identity (sum of consolidated traces)
-  → filter for the next stimulus (the loop closes)
+Stimul → asimetrie → variație → propagare → reacție
+       → urmă de memorie → schimbare structurală selectivă
+       → reactivare / reverberație → stabilizare temporară
+       → filtru modificat al stimulilor viitori
 ```
 
-**Definiție operațională a nodului:** un nod nu este doar stocare. Un nod este o *urmă a trecutului + o cauză pentru viitor*.
+Nu presupunem că orice stimul produce o schimbare durabilă. O perturbație se poate disipa, un candidat la memorie poate fi respins, un tipar aparent se poate dovedi zgomot. Plasticitatea, și nu simpla activare, conferă unei urme posibilitatea de a deveni durabilă. Capacitatea structurii schimbate de a influența un alt eveniment conferă persistenței sale interesul științific.
+
+Nodul elementar al teoriei originale este atât o urmă a activității trecute, cât și o sursă posibilă de activitate viitoare. O expresie schematică a acestei relații este
+
+$$
+N_i = f\left(\sum_j w_{ij}N_j\right),
+$$
+
+unde nodurile de intrare $N_j$ și relațiile ponderate $w_{ij}$ contribuie la activarea nodului $i$ prin funcția de răspuns $f$. Este o relație conceptuală dintr-o rețea ponderată, nu o pretinsă lege fizică nouă și nici un model dinamic complet; dimensiunile stării, indexarea în timp și regulile de actualizare depind de implementare. În interpretarea EGN, un nod memorial poate conține caracteristici semantice, metadate, vârstă și istoric de activare și poate participa la o rețea de relații ponderate.
+
+Accentul autorului asupra sinapselor și tiparelor trebuie înțeles ca ipoteză de proiectare: relațiile persistente și regulile de învățare contează, nu doar numărul unităților disponibile de procesare. Aceasta nu demonstrează că modelele mai ample sunt inutile ori că topologia unui graf este, singură, suficientă pentru inteligență.
+
+## 3. Intenția Declanșată
+
+### 3.1 Declanșatorul și interpretarea sa
+
+Un declanșator este un eveniment, o discrepanță sau o tranziție de stare cu relevanță pentru procesul decizional al agentului. Poate fi extern (o întrebare, o observație neașteptată, un document care contrazice dovezile existente) sau intern (o amintire reactivată, un obiectiv nerezolvat, un gol de cunoaștere detectat, o abatere de la valorile de referință ale reglării). El nu determină răspunsul independent de organizarea curentă a agentului.
+
+Distincția între declanșator și intenție este esențială. Un sistem de detecție poate înregistra un eveniment fără a se angaja într-o acțiune. Chiar dacă agentul identifică un gol de informație, rezultatul potrivit poate fi un răspuns bazat pe dovezile existente, o solicitare delimitată de clarificare, o investigație amânată sau absența unei acțiuni.
+
+### 3.2 Un exemplu de întâlnire
+
+Să presupunem că agentul întâlnește un concept pe care încă nu îl poate explica. Amintirile asociate arată că informația este incompletă, starea curentă de reglare permite alocarea atenției, iar sarcina utilizatorului face clarificarea relevantă. Investigarea devine o candidată, nu o obligație. Un semnal de reglare concurent, lipsa permisiunii sau un obiectiv incompatibil pot conduce în schimb la o solicitare de clarificare sau la amânare. După întâlnire, o observație eligibilă poate deveni o amintire a cărei relevanță va fi reevaluată ulterior.
+
+Dacă un al doilea agent, cu o istorie diferită, întâlnește același concept, dovezile recuperate și opțiunile disponibile pot fi diferite. Acesta este mecanismul explicativ propus, nu un rezultat experimental observat.
+
+### 3.3 Schiță deterministă a deciziei
+
+Exemplul ilustrativ original separă generarea acțiunilor candidate de arbitraj și înregistrează contextul deciziei. O reprezentare abstractă, neexecutabilă, este suficientă pentru explicarea metodei:
 
 ```text
-N_i = f( Σ_j  w_ij · N_j )
+Datele interacțiunii: declanșator, înregistrări recuperate,
+                      stare de reglare, scopuri și limite de permisiune.
+
+Exemple de candidați: răspuns; cerere de informații; amânare și stabilizare.
+
+Decizie:
+    respingerea opțiunilor nepermise
+    selectarea unei opțiuni eligibile sau a unei alternative sigure
+    înregistrarea contextului, rezultatului și motivului
 ```
 
-În termeni de inginerie: vector semantic + metadate afective + vârstă + istoric de activare + muchii ponderate (EGN).
+În corespondența istorică a ASTRA, aceasta reprezintă pregătirea memoriei și a stării afective înainte de `ArbiterKernel`, în `processInput`, cu selecția reprezentată în `decision_trace`. Obiectul științific este relația dintre stare și decizie, nu doar un text explicativ generat după eveniment. Urma de decizie atestă ceea ce a fost înregistrat; pentru a determina dacă factorul înregistrat a influențat efectiv alegerea sunt necesare intervenții și condiții de control.
 
----
-
-## 3. Intenția Declanșată (Triggered Intention)
-
-### 3.1 Ce este un declanșator
-
-Un declanșator este orice eveniment care rupe echilibrul intern.
-
-**Exemple externe:**
-
-```text
-A user asks a question.
-A sensor detects danger.
-A document contradicts prior knowledge.
-```
-
-**Exemple interne:**
-
-```text
-A memory resurfaces.
-A goal remains unresolved.
-A knowledge gap is detected.
-A deviation from target state accumulates (TSD).
-```
-
-Declanșatorul singur nu este intenție. Devine intenție doar când este interpretat printr-un sistem intern structurat.
-
-### 3.2 Micro-scenariu lucrat
-
-```text
-Trigger:        unknown concept detected
-Memory:         related knowledge exists but is incomplete
-Internal state: high curiosity, low stress
-Goal pressure:  improve understanding
-Arbiter:        exploration is safe and useful
-Result:         intention to investigate
-```
-
-Acest model explică de ce doi agenți pot primi același stimul, dar reacționează diferit: istoriile, topologiile memoriale și stările curente diferă.
-
-### 3.3 Schiță deterministă de decizie (cod)
-
-Următoarea schiță minimală Python arată cum TI poate fi exprimată fără a pretinde liber arbitru. Oglindește ordinea pipeline-ului A.S.T.R.A. (afect/memorie înainte de arbitraj).
-
-```python
-from dataclasses import dataclass
-from typing import Any, Dict, List
-
-
-@dataclass
-class TurnBundle:
-    trigger: str
-    memories: List[Dict[str, Any]]
-    state: Dict[str, float]          # stress, curiosity, loyalty, ...
-    goals: List[str]
-    safety_ok: bool
-    ethical_score: float
-
-
-def propose_candidates(bundle: TurnBundle) -> List[Dict[str, Any]]:
-    """Triggered reflection → candidate action tendencies."""
-    gap = any(m.get("incomplete") for m in bundle.memories) or "unknown" in bundle.trigger
-    candidates = [{"kind": "answer", "priority": 0.4}]
-    if gap and bundle.state.get("curiosity", 0.0) > 0.5:
-        candidates.append({"kind": "investigate", "priority": 0.7})
-    if bundle.state.get("stress", 0.0) > 0.8:
-        candidates.append({"kind": "stabilize", "priority": 0.9})
-    return sorted(candidates, key=lambda c: c["priority"], reverse=True)
-
-
-def arbitrate(candidates: List[Dict[str, Any]], bundle: TurnBundle) -> Dict[str, Any]:
-    """Intention-like commitment after constraints (not mystical choice)."""
-    if not bundle.safety_ok or bundle.ethical_score < 0.6:
-        return {"kind": "refuse_or_safe_fallback", "reason": "constraint_gate"}
-    if not candidates:
-        return {"kind": "answer", "reason": "default"}
-    top = candidates[0]
-    return {
-        "kind": top["kind"],
-        "reason": "triggered_reflection",
-        "trace": {
-            "trigger": bundle.trigger,
-            "state": bundle.state,
-            "n_memories": len(bundle.memories),
-            "goals": bundle.goals,
-        },
-    }
-
-
-def step_triggered_intention(bundle: TurnBundle) -> Dict[str, Any]:
-    candidates = propose_candidates(bundle)
-    decision = arbitrate(candidates, bundle)
-    # writeback omitted: memory/graph update becomes future bias
-    return decision
-```
-
-**Explicație:** `propose_candidates` este maparea reflexivă de la declanșator×memorie×stare către tendințe. `arbitrate` este pasul de angajament sub siguranță/etică. `trace`-ul returnat este obiectul științific: fără auditabilitate, „intenția” se prăbușește în storytelling.
-
-În A.S.T.R.A., aceasta corespunde etapelor `processInput` care se termină în `ArbiterKernel` + `decision_trace`.
-
----
+Expresia *intenție funcțională* denumește acest proces decizional observabil. Schița nu stabilește existența unei dorințe fenomenale sau a unei origini necauzate a acțiunii.
 
 ## 4. Auto-Deviația Temporală (TSD)
 
 ### 4.1 Model formal
 
-TSD modelează timpul intern ca diferență acumulată între un blueprint de referință și starea curentă.
+Un agent poate păstra o reprezentare de referință a propriei stări ori a stării sale de reglare dorite. Folosesc discrepanța acumulată între această referință și starea agentului drept semnal temporal intern. Fie:
 
-Fie:
+| Simbol | Sens |
+|---|---|
+| $B(t)$ | Referința sau ținta (blueprint) la pasul de observație $t$. |
+| $S(t)$ | Reprezentarea observabilă a stării curente. |
+| $D(t)$ | Termen de perturbație exogenă sau endogenă în actualizarea ilustrativă a stării. |
+| $M(t)$ | Acumulatorul discrepanței față de referință. |
+| $T(t)$ | Semnalul temporal intern derivat. |
 
-```text
-B(t) = internal blueprint / target / reference state
-S(t) = current state
-D(t) = drift, perturbation or entropy
-M(t) = memory of accumulated deviation
-T(t) = internal time signal
-```
+Modelul original în timp discret este:
 
-Atunci:
+$$
+\begin{aligned}
+\Delta(t) &= d\bigl(B(t),S(t)\bigr),\\
+S(t+1) &= S(t)+D(t)+\mathrm{input}(t),\\
+M(t+1) &= M(t)+\Delta(t),\\
+T(t) &= g\bigl(M(t)\bigr).
+\end{aligned}
+$$
 
-```text
-Δ(t) = distance(B(t), S(t))
-S(t+1) = S(t) + D(t) + input(t)
-M(t+1) = M(t) + Δ(t)
-T(t) = g(M(t))
-```
+Aici $d$ este o măsură nenegativă a diferenței dintre dimensiuni de stare comparabile, iar $g$ este o funcție aleasă. Actualizarea aditivă a stării este schematică: tranzițiile de reglare reale pot fi neliniare și delimitate. Exemplul presupune o frecvență discretă a observațiilor. Nici $D$, nici $M$ nu reprezintă entropie fizică.
 
-Timpul intern nu este timpul de ceas. Este acumularea **deviației trăite**.
+În această formulare trebuie făcută o distincție pe care expresia *timp trăit* o poate ascunde. TSD măsoară distanța cumulativă față de o referință, nu neapărat distanța parcursă de stare. Un agent menținut la o discrepanță constantă nenulă acumulează $M$ chiar dacă starea sa este staționară. Invers, schimbările care au loc în dimensiuni nemăsurate sau în apropierea referinței nu trebuie să producă o valoare mare. Dacă referința însăși se schimbă, interpretarea distanței trebuie legată de versiunea acesteia. Contează și frecvența observațiilor: măsurarea aceleiași discrepanțe de două ori mai des mărește suma nenormalizată. Comparațiile presupun așadar dimensiuni de referință, unități, reguli de actualizare, frecvență și condiții inițiale compatibile; semnalul temporal raportat trebuie definit explicit.
 
-Un sistem care se schimbă puțin acumulează puțin timp intern. Un sistem expus conflictului, învățării, stresului, noutății sau corecției repetate acumulează mai mult timp intern.
+Pur ilustrativ, trei discrepanțe succesive de $0{,}1$, $0{,}3$ și $0{,}2$ adaugă $0{,}6$ acumulatorului. Trei observații ale unei discrepanțe nemodificate de $0{,}2$ produc aceeași sumă. Cele două traiectorii se pot distinge prin înregistrările stării la fiecare pas, nu numai prin valoarea cumulativă TSD.
 
-> Agentul nu știe doar ce oră este. Poartă cât de mult s-a schimbat.
+Ipoteza de lucru este că un semnal sensibil la discrepanță ar putea regla util comportamentul și consolidarea. Ea trebuie evaluată independent de metafora experienței temporale.
 
-### 4.2 Vecini intelectuali (onest)
+### 4.2 Concepte înrudite
 
-- Free Energy / predictive processing (Friston): eroare între modelul generativ și observație.
-- Self-discrepancy theory (Higgins, 1987): distres din sinele actual vs. sinele ideal.
-- Săgeata termodinamică a timpului: acumulare ireversibilă ca direcționalitate.
+TSD este înrudită, dar nu identică cu formulările bazate pe eroare din procesarea predictivă și principiul energiei libere (Friston, 2010; Anexa B), precum și cu discrepanțele dintre reprezentările sinelui studiate în psihologie (Higgins, 1987). Cercetarea relației dintre durata rememorată și schimbarea contextuală (Block și Reed, 1978) este deosebit de relevantă: variabila distinctivă propusă aici este abaterea de la referința agentului, nu doar amploarea schimbărilor contextuale. Reglarea predictivă este discutată și în literatura privind alostaza (Sterling, 2012). Analogia cu direcționalitatea modificărilor acumulate este conceptuală; acest model nu deduce săgeata fizică a timpului.
 
-Afirmația de originalitate a TSD este mai îngustă și orientată spre inginerie: **folosirea auto-deviației acumulate ca semnal de control implementabil** pentru agenți (prudență, declanșatoare de consolidare), cu axe explicite de blueprint și teste — nu o teorie rezolvată a fenomenologiei umane.
+Contribuția propusă este integrarea măsurării explicite a discrepanței proprii într-un runtime adaptiv persistent și în reglarea deciziilor și a memoriei. Nici procesarea predictivă, nici teoria discrepanței sinelui nu validează TSD prin analogie.
 
-### 4.3 Schiță de implementare (aliniată cu A.S.T.R.A.)
+### 4.3 Interpretarea în ASTRA
 
-În codul de runtime, axele de blueprint sunt concrete: de ex. `coherence`, `stability`, `balance`, `clarity` (derivate din stres, sarcină cognitivă, etică, frică). Deriva instantanee este disponibilă la fiecare tur; consolidarea poate fi filtrată când deriva depășește un prag.
+Descrierea istorică a runtime-ului denumește axe de referință observabile precum `coherence`, `stability`, `balance` și `clarity`, asociate unor variabile de reglare care includ sarcina cognitivă și stresul. Măsura instantanee ilustrativă este media discrepanțelor absolute:
 
-```python
-from typing import Dict
+$$
+\Delta(t)=\frac{1}{n}\sum_{i=1}^{n}|B_i(t)-S_i(t)|,\qquad n>0.
+$$
 
+Schița de implementare din v1.4.3 asociază discrepanța măsurată ridicată cu o posibilă solicitare de consolidare și cu modificări ale unor modulatori comportamentali, cum ar fi prudența. O asemenea solicitare nu conferă automat dreptul de a scrie în memorie. Consolidarea efectivă rămâne supusă politicii independente de plasticitate și validării descrise la §6.
 
-def instantaneous_drift(blueprint: Dict[str, float], state: Dict[str, float]) -> float:
-    """Δ(t) = mean_i |B_i - S_i|."""
-    keys = list(blueprint.keys()) or ["coherence"]
-    total = 0.0
-    for key in keys:
-        b = float(blueprint.get(key, 1.0))
-        s = float(state.get(key, b))
-        total += abs(b - s)
-    return total / max(len(keys), 1)
+Schițele anterioare conțin exemple de praguri și coeficienți numerici, nu valori de producție calibrate sau validate. Ele nu trebuie interpretate ca estimări ale emoțiilor umane sau dovezi empirice că aceste axe sunt optime. Denumirile modulelor istorice relevante sunt `astra_core/temporal/temporal_drift.py` și `astra_core/temporal/tsd_engine.py`.
 
+## 5. Inspirația biologică: stări de referință, morfologie și homeostază
 
-def consolidation_signal(drift: float, threshold: float = 0.35) -> Dict:
-    """TSD as plasticity gate factor: high Δ → recommend L3→L2 consolidate."""
-    return {
-        "drift": round(drift, 4),
-        "threshold": threshold,
-        "trigger": drift >= threshold,
-    }
+O sursă utilă de inspirație este studiul sistemelor biologice distribuite. Cercetările asupra reglării dezvoltării și comportamentului regenerativ motivează posibilitatea ca interacțiunile locale să contribuie la un rezultat coordonat fără reprezentarea centralizată a fiecărui pas (Levin, 2022). În ASTRA, analogia nu este între un indicator software și o anumită celulă. Ea privește funcțiile de referință, discrepanță, coordonare și feedback:
 
+| Inspirație biologică | Interpretare în proiectarea artificială |
+|---|---|
+| Reglare către o anumită condiție anatomică ori fiziologică | Reglare către o stare operațională reprezentată explicit |
+| Schimbări în țesutul distribuit și în relațiile intercelulare | Schimbări în anumite reprezentări ale memoriei și stării |
+| Feedback după o perturbație | Consecințe observabile ce pot modifica reglarea ulterioară |
 
-def behavioral_modifiers(drift: float, delta_drift: float, idle_hours: float) -> Dict[str, float]:
-    """High drift → more prudence; idle + recovering delta → urgency."""
-    prudence = min(1.0, 0.35 + drift * 0.4 + max(0.0, delta_drift) * 0.3)
-    urgency = min(1.0, idle_hours / 24.0 * 0.5 + max(0.0, -delta_drift) * 0.2)
-    return {"prudence": round(prudence, 4), "urgency": round(urgency, 4)}
-```
+Biologia nu stabilește că sistemul artificial este viu. Nici utilizarea unei referințe de reglare nu stabilește existența unei stări cognitive sau motivaționale echivalente celei a unui organism. Valoarea analogiei este arhitecturală: un sistem cu o țintă poate, totuși, tolera o abatere temporară, iar reglarea trebuie să distingă între un răspuns trecător util și o schimbare necontrolată.
 
-**Explicație:**
+## 6. Plasticitate stratificată și orchestrare
 
-1. `instantaneous_drift` este Δ măsurabil — independent de ceasul de perete.
-2. `consolidation_signal` leagă TSD de arhitectura memorială (Secțiunea 6): când agentul a derivat departe de axele identitare consolidate, consolidarea offline ar trebui să ruleze.
-3. `behavioral_modifiers` arată că TSD nu este doar un contor; modulează stilul de decizie (prudență/urgență) înainte de verbalizare.
+### 6.1 De ce distingem între învățarea rapidă și cea lentă?
 
-Module de referință: `astra_core/temporal/temporal_drift.py`, `astra_core/temporal/tsd_engine.py`.
+Teoria Sistemelor de Învățare Complementare distinge reținerea rapidă a experiențelor individuale de extragerea lentă a regularităților din mai multe experiențe (McClelland et al., 1995; Kumaran et al., 2016). Pentru ASTRA, aceasta oferă o motivație utilă de proiectare. Un agent adaptiv trebuie să poată reține rapid o întâlnire, dar nu ar trebui neapărat să-și rescrie înțelegerea durabilă după o singură observație. Distincția răspunde unei tensiuni cunoscute: adaptarea rapidă este folositoare, dar actualizările nediscriminatorii pot compromite cunoștințele anterior fiabile.
 
----
+Literatura biologică motivează și atenția acordată eligibilității și semnalelor modulatoare în învățarea sinaptică (Frémaux și Gerstner, 2016). Analogii din ASTRA sunt scoruri computaționale. Denumirea unui semnal drept analog al acetilcolinei (ACh) ori dopaminei (DA) sau utilizarea noradrenalinei (NE) și serotoninei (5-HT) în vocabularul de proiectare nu implică simularea neurotransmițătorilor sau o corespondență biunivocă între biologie și software.
 
-## 5. Ancoră biologică: morfologie-țintă și homeostază
+### 6.2 Planurile de memorie și protecție L0–L4
 
-Sistemele biologice oferă o analogie structurală utilă — folosită aici ca **constrângere de design**, nu ca mapare literală celulă-la-greutate.
+Aceste straturi descriu permisiuni urmărite și scări temporale, nu neapărat partiții fizice în implementare.
 
-În regenerare și morfogeneză, colectivele celulare pot regla către o morfologie-țintă: reconstruiesc după daună, se opresc când ținta este atinsă, coordonează celulele locale către un rezultat anatomic global (Levin și colaboratorii despre patterning bioelectric / cogniție bazală). Aceasta nu cere atribuirea de conștiință de tip uman celulelor. Arată că un comportament orientat spre scop, de minimizare a erorii, poate emerge din reglarea distribuită a stării.
+| Plan | Analogie biologică de proiectare | Interpretare în ASTRA | Mutabilitate urmărită |
+|---|---|---|---|
+| L0 — fundație / BIOS | Substrat fundamental | Parametrii modelului de bază | Înghețați în runtime |
+| L1 — protejat | Constrângeri de dezvoltare protejate | FrozenBIOS, constituție, nucleu de identitate | Protejat împotriva mutației autonome |
+| L2 — semantic | Generalizare neocorticală lentă | Consolidare validată Atlas/Dream; adaptarea parametrică ulterioară rămâne o direcție de cercetare | Lentă, controlată |
+| L3 — episodic | Captură hipocampală rapidă | Relații EGN, înregistrări Atlas din experiență, memorie reflexivă | Plasticitate selectivă |
+| L4 — de lucru | Tampon de lucru temporar | Contextul curent | Volatil |
 
-```text
-Biological morphogenesis:
-  current anatomy + bioelectric state + target morphology + feedback
-  → regeneration
+Separarea motivează și o politică per canal, nu o rată globală unică de învățare. O observație din contextul de lucru nu trebuie neapărat să devină o amintire episodică; un episod poate rămâne valoros fără a fi promovat la rang de cunoaștere semantică. Consolidarea parametrică, inclusiv adaptarea de rang redus (LoRA), este prospectivă aici, nu o consecință raportată a implementării grafului.
 
-Adaptive AI runtime:
-  current state + memory graph + blueprint/identity + feedback
-  → self-regulated behavior
-```
+Termenii L1 și L2 din acest tabel desemnează *planuri de plasticitate*. Secțiunea 7.4 utilizează aceleași etichete istorice pentru nivelurile compoziției inventive; cele două noțiuni sunt distincte și nu trebuie confundate.
 
-TSD aplică aceeași idee eroare-către-țintă axelor de identitate/homeostază ale agenților artificiali.
+### 6.3 Filtrare dublă: saliență și validare
 
----
+Modelul original separă două întrebări: este observația nouă suficient de importantă pentru a fi reținută provizoriu și există suficiente dovezi pentru a o promova într-o reprezentare mai durabilă?
 
-> **Limbaj simplu (§6):** Gândește memoria ca două viteze: un *jurnal de zi* (captură episodică rapidă) și un *manual* (generalizare lentă). Orchestratorul decide pe ce **strat** (L0–L4) poate scrie fiecare experiență. Analogii neuromodulatoare aici **nu** sunt „sentimente” — sunt porți scalare (surpriză vs. confirmare) care împiedică fiecare propoziție surprinzătoare să devină credință permanentă.
+Saliența este motivată de noutate, surpriză și eroare de predicție. Validarea este motivată de coroborare, recurență, proveniență și solicitări explicite de memorare. Semnalele răspund unor riscuri diferite. Surpriza fără suport fiabil poate justifica marcarea unui episod, nu adoptarea unei credințe. Solicitarea de a reține o informație poate justifica păstrarea unei înregistrări a solicitării, fără a dovedi conținutul factual al acesteia.
 
-## 6. Plasticitate stratificată și orchestrare (inspirată de CLS)
+Exemplul numeric din v1.4.3 folosea sume ponderate ale unor semnale delimitate, urmate de decizii de rutare în raport cu praguri distincte. În formă simbolică:
 
-### 6.1 De ce un singur sistem de învățare nu e suficient
+$$
+\begin{aligned}
+s&=\operatorname{clamp}_{[0,1]}(w_n n+w_p p+w_u u),\\
+v&=\operatorname{clamp}_{[0,1]}(w_c c+w_e e).
+\end{aligned}
+$$
 
-Teoria Sistemelor de Învățare Complementare (McClelland, McNaughton & O’Reilly, 1995; Kumaran, Hassabis & McClelland, 2016) argumentează că creierul folosește cel puțin două depozite complementare:
+Aici $n,p,u$ desemnează noutatea, eroarea de predicție și surpriza normalizate, iar $c,e$ confirmarea normalizată și memorarea explicită. Coeficienții sunt parametri de proiectare, nu constante învățate sau deduse biologic în această publicație. O interpretare simplă a rutării este:
 
-| Sistem | Proprietate | Rol |
-|--------|-------------|-----|
-| Tip hipocamp | rapid, spars, one-shot | captură episodică fără interferență catastrofală |
-| Tip neocortez | lent, suprapus, statistic | generalizare semantică |
+| Saliență | Validare | Destinație posibilă |
+|---|---|---|
+| Redusă | Redusă | Numai context de lucru |
+| Ridicată | Insuficientă | Candidat episodic provizoriu |
+| Redusă | Suficientă | Reținerea sau revizitarea unui candidat conform politicii |
+| Ridicată | Suficientă | Candidat pentru promovare semantică, după celelalte verificări |
 
-Transferul are loc prin **replay**, mai ales offline (somn). Neuromodulatorii (**ACh** = acetilcolină, **DA** = dopamină, **NE** = norepinefrină, **5-HT** = serotonină) acționează ca **porți**: nu poartă conținut semantic; decid dacă o schimbare sinaptică locală e eligibilă să se consolideze (învățare pe trei factori / eligibility-trace). În A.S.T.R.A., aceștia devin **scoruri scalare** (saliency, validare, stres) — numele biologice păstrate ca prescurtări de design, nu ca afirmații de neurochimie simulată.
+Promovarea este distinctă de eligibilitate. Recurența nu trebuie confundată cu o coroborare independentă; repetarea aceleiași afirmații eronate nu o face fiabilă. Exemplele originale includeau un prag de recurență, dar nici acel prag, nici ponderile ilustrative nu dovedesc validitatea filtrului. Mai mult, în schița numerică originală, contribuția unei solicitări explicite nu atinge singură pragul ilustrativ de validare. Distincția urmărită necesită, așadar, specificare și testare, nu afirmația nesusținută că orice solicitare explicită activează invariabil un candidat.
 
-**Regulă de design pentru agenți:** nu actualiza un depozit nediferențiat la fiecare token. Separă vitezele + filtrează ce se consolidează.
+### 6.4 Orchestrarea între planurile existente
 
-### 6.2 Harta straturilor pentru runtime-uri LLM adaptive
+Un orchestrator restrâns este mecanismul de integrare avut în vedere în ASTRA. Scopul lui este să facă explicite traseele dintre depozitele existente, nu să reproducă întregul creier în software.
 
-| Strat | Analog biologic | Plan de runtime (A.S.T.R.A.) | Mutabilitate |
-|-------|-----------------|------------------------------|--------------|
-| L0 BIOS | genetic / arhitectură timpurie | greutăți înghețate ale modelului de fundație | practic înghețat |
-| L1 Protected | perioade critice închise | FrozenBIOS / nucleu de identitate / constituție | închis by default |
-| L2 Semantic | neocortez | dream consolidate / atlas gold / (viitor LoRA) | lent |
-| L3 Episodic | hipocamp | EGN Hebbian / atlas lived / memorie reflexivă | rapid |
-| L4 Working | buffer PFC | fereastră de context | volatil |
+În timpul unei interacțiuni, contextul de lucru și memoria recuperată contribuie la decizie. După evenimentul observat și decizie, un episod eligibil poate fi înregistrat provizoriu. Saliența și validarea informează destinația sa eventuală; semnalul TSD poate solicita examinarea necesității consolidării. Procesul de consolidare și rezultatul acestuia se înregistrează separat. Straturile protejate sunt în afara traseului de scriere adaptivă.
 
-Perioadele critice se închid **regional**, nu cu un singur comutator global — deci bugetele de plasticitate ar trebui să fie **pe canal**, nu o singură rată globală de învățare.
+Registrul din 2026 asociază această responsabilitate cu `LayerPlasticityOrchestrator`, `plasticity_gate.py` și înregistrarea `decision_trace["plasticity_layers"]`. Denumirile documentează corespondențele urmărite în implementare. Un test de conectivitate poate stabili că înregistrarea este produsă și apelurile se efectuează, dar nu demonstrează că amintirile rezultate îmbunătățesc raționamentul ulterior.
 
-### 6.3 Dual gating (saliency + validare)
+## 7. Curiozitatea ca legătură între golul de cunoaștere și intenție
 
-Neuromodularea sugerează un scor dual:
+Curiozitatea este utilizată aici ca semnal operațional, nu ca afirmație despre o experiență simțită. Ea exprimă o posibilă nepotrivire între ceea ce întâlnește, prevede sau necesită agentul și ceea ce poate susține cunoașterea de care dispune. Explorarea poate furniza observații noi; memoria rezultată poate influența detectarea ulterioară a golurilor. Procesul rezultat constituie o buclă de feedback candidată, nu o garanție a progresului intelectual.
 
-1. **Saliency** (tip ACh — acetilcolină): noutate / eroare de predicție / surpriză → marchează candidat episodic („s-a întâmplat ceva nou”).  
-2. **Validare** (tip DA — dopamină): confirmare / „remember” explicit al utilizatorului / recurență → promovează către consolidare semantică („merita păstrat”).
+### 7.1 Scoruri conceptuale
 
-```python
-def clamp01(x: float) -> float:
-    return max(0.0, min(1.0, float(x)))
-
-
-def dual_gating_scores(
-    novelty: float,
-    prediction_error: float,
-    surprise: float,
-    confirmation_hits: float,
-    user_explicit: bool,
-    *,
-    w_nov=0.35, w_pe=0.30, w_sur=0.20, w_conf=0.55, w_exp=0.45,
-):
-    salience = clamp01(
-        w_nov * clamp01(novelty)
-        + w_pe * clamp01(prediction_error)
-        + w_sur * clamp01(surprise)
-    )
-    validation = clamp01(
-        w_conf * clamp01(confirmation_hits / 2.0)
-        + w_exp * (1.0 if user_explicit else 0.0)
-    )
-    return {"salience": salience, "validation": validation}
-
-
-def route_episode(scores, *, sal_thr=0.45, val_thr=0.50) -> str:
-    if scores["validation"] >= val_thr and scores["salience"] >= sal_thr:
-        return "promote_toward_L2_if_hits_ready"
-    if scores["salience"] >= sal_thr:
-        return "mark_L3_candidate"
-    if scores["validation"] >= val_thr:
-        return "bootstrap_or_touch_candidate"
-    return "L4_working_only"
-```
-
-**Explicație:** noutatea mare fără confirmare nu ar trebui să polueze structura semantică pe termen lung. Un „remember this” explicit poate bootstrap-ui un candidat chiar când noutatea e scăzută. Promovarea tot necesită un prag de recurență (de ex. `consolidate_min_hits = 2`) — regula de cold-start rediscoperită empiric în sistemele de memorie pe graf și aliniată cu pragurile de consolidare CLS.
-
-### 6.4 Orchestrator subțire (nu o catedrală pe sectoare)
-
-A.S.T.R.A. implementează un orchestrator post-tur **subțire** peste planurile existente (nu o catedrală pe 15 sectoare):
-
-```python
-# Conceptual shape of LayerPlasticityOrchestrator.run_turn
-def run_turn(agent, input_text, graph_state, anomaly, decision_trace):
-    novelty = float(graph_state.get("novelty") or 0.0)
-    pe = float(anomaly.get("prediction_error") or 0.0)
-    surprise = float(anomaly.get("surprise") or 0.0)
-    scores = dual_gating_scores(novelty, pe, surprise, confirmation_hits=0,
-                                user_explicit=("remember" in input_text.lower()))
-    dual = apply_dual_gating(episode_key(input_text), scores)   # temporary → promote
-    tsd = agent.tsd_engine.consolidation_signal(threshold=0.35)
-    consolidate = None
-    if tsd["trigger"]:
-        consolidate = agent.dream_cycle.consolidate_egn_edges()  # gated replay-like step
-    return {
-        "layers": ["L0_BIOS", "L1_PROTECTED", "L2_SEMANTIC", "L3_EPISODIC", "L4_WORKING"],
-        "dual_gating": dual,
-        "tsd_consolidate": {"signal": tsd, "report": consolidate},
-    }
-```
-
-**Explicație:** orchestrarea aici înseamnă *cine poate scrie pe care plan*, jurnalizat în `decision_trace["plasticity_layers"]`. Nu înseamnă inventarea unei noi metafore de creier la fiecare sprint. LoRA-ca-neocortez rămâne o etapă **ulterioară**: doar după ce există masă episodică filtrată (altfel fine-tunezi pe zgomot).
-
-Referință: `astra_core/agency/layer_plasticity_orchestrator.py`, `plasticity_gate.py`, policy JSON v3.
-
----
-
-> **Limbaj simplu (§7):** Curiozitatea e semnalul că ceva din lume nu se potrivește cu ce știe deja agentul. **Voința** e alegerea delimitată de a acționa pe acel semnal. **Filtrată de identitate** înseamnă că constituția poate spune „interesant, dar nu pentru noi” — detectarea unui gap singură nu trebuie să forțeze învățarea. Compoziția **inventică** înseamnă legături cross-domain noi (**tipar**, L1) și legături între aceste legături (**meta-tipar**, L2), sub aceleași porți.
-
-## 7. Curiozitatea ca pod între gol și intenție
-
-Curiozitatea este tratată ca un **semnal cauzal**, nu ca o trăsătură decorativă de personalitate.
+Scorurile conceptuale originale reunesc contribuții pozitive și negative:
 
 ```text
-Stimulus
-  → knowledge gap / anomaly
-  → curiosity
-  → exploration
-  → learning
-  → updated memory
-  → future intelligence
+curiozitate:
+    noutate + eroare de predicție + distanță față de grupările cunoscute
+    + tipar recurent + relevanță pentru scop și identitate
+    - redundanță - risc - cost - penalizare asociată stresului
+
+inițiativă:
+    curiozitate + valoare așteptată + urgență + rezonanță memorială
+    + concordanță cu scopul - perturbarea utilizatorului
+    - incertitudine - risc al acțiunii
 ```
 
-Aceasta inversează o ipoteză comună. Inteligența nu doar produce curiozitate. Curiozitatea poate fi unul dintre motoarele care produc inteligență, prin explorare și construire de model.
+Aceasta este o listă de factori propuși, nu o ecuație stabilită în unități de măsură comparabile. Semnele exprimă intenția de proiectare. Pentru orice studiu cantitativ trebuie precizate definițiile, scara, interacțiunile și calibrarea acestora.
 
-### 7.1 Scoruri
+Terminologia distinge golul detectat de urmărirea lui susținută: curiozitatea semnalează sau evaluează golul; voința reprezintă trecerea delimitată către o acțiune posibilă; intenția desemnează selecția produsă prin arbitraj. Un gol nu reprezintă, singur, un angajament.
+
+### 7.2 Curiozitate → Voință și constituția
+
+Trei funcții cooperează. EGN furnizează o structură de memorie; legătura curiozitate → voință evaluează când reprezentarea sa poate fi insuficientă pentru sarcină; BecomingConstitution/FrozenBIOS definește angajamentele protejate și delimitează răspunsurile permise. Experiența poate influența interpretarea fără a primi dreptul de a redefini aceste constrângeri.
+
+În proiectul istoric, inițiativa graduală trece de la abținerea de la o sugestie, menționarea unei observații și propunerea unui pas ulterior, până la o investigație delimitată de permisiuni, o activitate reversibilă sau solicitarea aprobării explicite. Constituția este concepută să intervină înaintea comunicării exterioare sau a execuției. Un scor de interes ridicat nu ține loc de autorizare; permisiunile, etica și constrângerile de siguranță sunt independente.
+
+Acesta este sensul pe care autorul îl dă compatibilismului ingineresc: alegerile cu semnificație depind de cauze și de un sistem durabil al constrângerilor, nu de o voință necauzată. Concepția este propusă ca proiect funcțional, nu ca rezolvare a dezbaterii filosofice despre liberul arbitru.
+
+### 7.3 Curiozitatea filtrată de identitate
+
+Un sistem util ar trebui să fie capabil să recunoască noutatea fără a urmări orice stimul nou. Propunerea originală combină presiunea anomaliei, orientarea internă și starea de reglare:
+
+$$
+\begin{aligned}
+C_{\mathrm{eff}} &\approx f(\mathrm{gap})\,g(\mathrm{identity,affinity,goal})\,h(\mathrm{state})\\
+&\quad-\mathrm{cost}-\mathrm{risk}-\mathrm{redundancy}-\mathrm{offProfile}.
+\end{aligned}
+$$
+
+Funcțiile descriu relațiile urmărite; ele nu sunt curbe de răspuns identificate empiric. O valoare redusă a lui $g$ poate favoriza amânarea chiar pentru o anomalie importantă, în limitele obligațiilor și constrângerilor agentului. Aceasta nu afirmă existența pasiunilor unei entități artificiale. Operaționalizează intuiția autorului că preferințele și scopurile stabile ar trebui să facă explorarea selectivă.
+
+### 7.4 Compoziția inventivă: tipar și meta-tipar
+
+Noțiunea propusă de compoziție *inventică* urmărește să distingă asocierile izolate de combinațiile reutilizabile. O legătură ilustrativă de ordinul întâi unește electronica și software-ul într-un concept de Internet al Obiectelor (IoT) sau automatizare; o alta alătură software-ul și marketingul într-un concept de software ca serviciu (SaaS). Combinarea acestor compuși la ordinul al doilea poate sugera un serviciu scalabil care folosește dispozitive conectate.
+
+Cadrul anterior denumește aceste niveluri L1 (*tipar*) și L2 (*meta-tipar*); ele nu reprezintă planurile L1/L2 de protecție și memorie din §6.2. Factorii schematici ai scorului sunt:
 
 ```text
-curiosity_score =
-    novelty
-  + prediction_error
-  + distance_from_known_clusters
-  + pattern_recurrence
-  + goal_relevance
-  + identity_relevance
-  - redundancy
-  - risk
-  - cost
-  - stress_penalty
+Legătură de ordinul întâi:
+    afinitate(A) × afinitate(B) × compatibilitate(A,B)
+    × separarea domeniilor × (1 − familiaritate)
 
-initiative_score =
-    curiosity_score
-  + expected_value
-  + urgency
-  + memory_resonance
-  + goal_alignment
-  - user_disruption
-  - uncertainty_penalty
-  - action_risk
+Legătură de ordinul al doilea:
+    relevanța compușilor constituenți
+    × compatibilitatea compușilor × noutatea tezei rezultate
 ```
 
-Vocabular:
+Exemplele ilustrează ideea unei compoziții din ce în ce mai abstracte. Ele nu stabilesc compatibilitatea semantică, noutatea, utilitatea sau viabilitatea comercială. Parcursul istoric tratează comprimarea tiparelor recurente în primitive cognitive ca obiectiv de cercetare (B5/P7, Anexa E) și menține evaluarea umană atunci când combinațiile abstracte se transformă în propuneri cu consecințe.
+
+### 7.5 Mai întâi clasificarea; aprofundare numai dacă este justificată
+
+O problemă nerezolvată a filtrării prin identitate este că un agent nu poate evalua cu încredere relevanța unui stimul complet neclasificat. Aceasta motivează distincția în două etape din cadrul original.
+
+Prima etapă atribuie informației nefamiliare o descriere provizorie, suficientă pentru aprecierea relevanței. A doua stabilește dacă examinarea aprofundată este justificată în raport cu sarcina, nevoia de dovezi, permisiunile, preferințele asociate identității și resursele disponibile. Recunoașterea unui manual de fizică și hotărârea de a-l studia aprofundat sunt acțiuni diferite. Asemenea decizii pot fi testate prin comportamentele selectate și costurile lor.
+
+Arhitecturile care investighează automat orice gol detectat reprezintă un obiectiv de proiectare contrastant, nu o descriere empirică a tuturor celorlalți agenți. ASTRA propune urmărirea selectivă, și nu obligatorie, a cunoașterii suplimentare. Distincția nu justifică neîndeplinirea responsabilităților agentului sau încălcarea cerințelor de siguranță.
+
+## 8. Corespondența cadrului cu ASTRA
+
+ASTRA este aparatul experimental în care autorul propune studiul acestor funcții. Modelul lingvistic de bază constituie o componentă, nu întregul sistem. Arhitectura înconjurătoare include grafuri de memorie, auto-stare, pregătire prin memorie, curiozitate, variabile de reglare, arbitraj, constrângeri protejate, înregistrarea urmelor de decizie și persistență/consolidare filtrate.
+
+Contrastul arhitectural se înțelege cel mai bine prin două cazuri idealizate, fără a afirma că toate sistemele conversaționale existente sunt lipsite de stare:
 
 ```text
-Curiosity  = detected gap
-Will       = sustained curiosity under identity and goal pressure
-Intention  = selected action tendency after arbitration
+Etalon al unei interacțiuni izolate:
+    intrare → model → ieșire
+
+Proiectul runtime-ului adaptiv:
+    intrare → stare și memorie → evaluarea golului → arbitraj → răspuns
+            → consecință → actualizare eligibilă a stării/structurii
+            → influență posibilă asupra unei intrări ulterioare
 ```
 
-### 7.2 Bucla Curiozitate → Voință + constituție
+### 8.1 Teorie, componentă și dovezi disponibile
 
-```text
-Gap → Anomaly → Curiosity → Exploration → Consolidation → Identity
-  → Initiative → Constitutional gate → Action → Feedback
-```
+Tabelul reproduce corespondența istorică și tipurile de dovezi raportate, cu data de referință 1 august 2026. Depozitul public actual constituie un pachet de publicații, nu aparatul executabil complet. Intrările sunt dovezi de dezvoltare raportate de autor, nu rezultate reproduse independent.
 
-**Triada:**
+| Funcție propusă | Referință istorică în implementare | Dovezi raportate sau statut deschis |
+|---|---|---|
+| TI | `processInput`, `ArbiterKernel`, `decision_trace` | Teste de integrare și urme de decizie |
+| TSD | `temporal_drift.py`, `tsd_engine.py` | Teste ale datelor temporale și modulatorilor |
+| Pregătirea prin memorie / reverberație | `MemoryPriming`, LifeCircuit | Teste de priming |
+| Graf plastic | Relații EGN de tip Hebbian și persistență | `test_hebbian_plasticity`, teste de persistență/anti-amnezie |
+| Rutarea memoriei și consolidare | Orchestratorul de plasticitate pe straturi | Teste unitare și verificări fără LLM activ ale conectivității |
+| Inițiativă delimitată | VolitionFacade, nivelurile de inițiativă, constituția | Teste aferente orizontului de lucru |
+| Twin și persistență | Scripturile Twin/permanence | Reușita rulărilor fără LLM activ raportată; evaluarea cauzală cu LLM activ rămânea deschisă la data de referință |
+| Modulare de stabilitate | `stability_modulators.py`, LifeCircuit, componentele de curiozitate și inițiativă, atenuarea neurogenezei digitale | `tests/test_stability_modulators.py` |
 
-| Stâlp | Rol |
-|-------|-----|
-| EGN | ce știe agentul (harta internă) |
-| Curiosity-to-Volition | când harta e insuficientă și e nevoie de acțiune |
-| BecomingConstitution („7 ani de acasă” / FrozenBIOS) | ce agentul nu trebuie să înceteze a fi pe măsură ce învață |
+### 8.2 Identitatea persistentă ca ipoteză operațională
 
-**Inițiativă graduală (niveluri exemplu):**
+Reprezentarea identității propusă pentru runtime reunește structura consolidată a grafului, angajamentele protejate, starea persistentă a ființei (*being-state*), variabilele relaționale și afective de reglare și un istoric auditabil al deciziilor.
 
-| Nivel | Comportament |
-|-------|--------------|
-| 0 | tăcere |
-| 1 | menționează observația |
-| 2 | propune follow-up |
-| 3 | investigație read-only |
-| 4 | schimbare mică reversibilă |
-| 5 | cere aprobare explicită pentru schimbare mare |
+Acestea sunt reprezentări de stare, nu indicatori ai experienței personale sau ai statutului moral. Valoarea lor științifică depinde de durabilitate, schimbare selectivă, coerență între contexte și dovezi că influențează comportamentul viitor dincolo de ceea ce un etalon bazat pe istoricul promptului sau pe recuperarea obișnuită a informației poate deja realiza.
 
-Poarta constituțională rulează **înainte** de emit — inclusiv pentru mențiunile de Nivel 1 — astfel încât caracterul să nu fie doar un filtru post-hoc pe execuție.
+### 8.3 Stabilitatea buclelor adaptive recurente (Calea A)
 
-```python
-INITIATIVE_LEVELS = (
-    (0.00, 0),  # < T0
-    (0.20, 1),
-    (0.35, 2),
-    (0.55, 3),
-    (0.75, 4),
-    (0.90, 5),
-)
+Feedbackul pozitiv recurent poate amplifica activitatea în loc să producă o adaptare utilă. În proiectarea istorică a ASTRA, stresul, curiozitatea și activarea amintirilor sunt interconectate astfel încât să se evite escaladarea necontrolată. Registrul de implementare din iulie 2026 introduce patru măsuri restrânse de stabilizare:
 
+| Val | Funcție urmărită | Referință istorică |
+|---|---|---|
+| S0 | Telemetrie de stabilitate | `stability_snapshot` |
+| S1 | Reducerea inițiativei și curiozității sub stres ridicat; comunicare mai restrictivă în starea de blocare sub stres | CuriosityEngine și InitiativeEngine |
+| S2 | Atenuarea dependentă de discrepanță și inactivitate a unor relații de graf și variabile dinamice ale stării | LifeCircuit, DNEngine și starea temporală |
+| S3 | Oboseala unui canal de curiozitate la activări repetate | CuriosityChannelFatigue |
 
-def level_from_score(score: float) -> int:
-    level = 0
-    for thr, lvl in INITIATIVE_LEVELS:
-        if score >= thr:
-            level = lvl
-    return level
-
-
-def constitutional_emit(score: float, proposal: str, constitution_ok: bool) -> Dict:
-    level = level_from_score(score)
-    if not constitution_ok:
-        return {"emit": False, "level": level, "reason": "constitution_block"}
-    if level == 0:
-        return {"emit": False, "level": 0, "reason": "below_threshold"}
-    if level >= 5:
-        return {"emit": True, "level": 5, "text": proposal, "requires_user_approval": True}
-    return {"emit": True, "level": level, "text": proposal, "requires_user_approval": False}
-```
-
-**Explicație:** acesta este compatibilism inginereșc — libertate *ghidată* de un BIOS de identitate. Atât autonomia nelimitată (deriva), cât și controlul total (doar-instrument) sunt respinse.
-
-### 7.3 Curiozitate filtrată de identitate (anomalia e necesară, nu suficientă)
-
-Un eșec comun e a trata curiozitatea ca goana oarbă după noutate. Același stimul neclasificat poate aprinde explorarea la un agent (sau om) și lăsa pe altul indiferent. Empiric, curiozitatea efectivă depinde de **orientarea internă**: stare afectivă/homeostatică, predispoziții moștenite (sămânță de variație / afinitate de domeniu) și experiență acumulată.
-
-```text
-curiosity_effective ≈
-    f(anomaly / gap / prediction_error)
-  × g(identity_relevance, domain_affinity, goal_relevance)
-  × h(affect / energy / stress⁻¹)
-  − cost − risk − redundancy − off_profile_penalty
-```
-
-Dacă `g ≈ 0` pe un domeniu, o anomalie mare nu trebuie să producă explorare — și asta e comportament corect pentru o *ființă*, nu un bug. De aceea `identity_relevance` și `goal_relevance` apar deja în §7.1: nu sunt greutăți decorative; sunt filtrul care transformă noutatea universală în curiozitate **modelată de caracter**.
-
-### 7.4 Compoziție inventică — tipar și meta-tipar
-
-Curiozitatea în acest cadru e înclinată spre sinteză **inventică** cross-domain (canale tehnice / științifice / inginerești), nu spre trivia arbitrară. Un pod de ordinul întâi creează un **compus**:
-
-```text
-L1 (tipar):     electronics × software  →  IoT / automation
-L1 (tipar):     software × marketing    →  SaaS monetizabil
-```
-
-Un pod de ordinul doi operează pe compuși — aceeași scară Tipar → Meta-Tipar folosită pentru motif-uri de raționament (B5), aplicată pe inventică:
-
-```text
-L2 (meta-tipar):  IoT × SaaS  →  teză de produs scalabil / monetizabil
-```
-
-```text
-inventic_score(L1) ≈ affinity(A)×affinity(B)×compat(A,B)×bridge_sep×(1−already_known)
-inventic_meta_score(L2) ≈ inventic(L1a)×inventic(L1b)×compat(compounds)×novelty(thesis)
-```
-
-Adâncime operațională pentru aparatul timpuriu: **L1–L2** active; L3 (teză × constrângeri reale → propunere de venture) rămâne human-gated; arborii combinaționali fără compuși reificați sunt respinși ca overengineering. Semnalele insight-bridge / compositional opportunity din runtime sunt substratul subțire pentru L1; B5 e organul care ar trebui să comprime scările inventice recurente în primitive filtrate.
-
-### 7.5 Curiozitate în două trepte — clasifică, apoi (poate) aprofundează
-
-Filtrarea pe identitate (§7.3) se aplică curat abia **după** ce există o clasă provizorie. Înainte de asta, agentul nu poate ști dacă necunoscutul se aliniază pasiunilor sale. Acest articol separă deci două trepte, de la ieftin la scump:
-
-```text
-Trepta 1 — curiosity_classify (largă, ieftină, scurtă):
-  anomalie / gap / necunoscut
-    → profilare primară / etichetă provizorie
-    → „văd ce fel de lucru e”
-
-Trepta 2 — curiosity_deepen (filtrată, scumpă):
-  etichetă + orientare internă
-    → dacă g(identitate, afinitate, scopuri, affect) e mare → explorează / învață / pod inventic
-    → dacă g ≈ 0 → oprește (indiferența politicoasă e validă)
-```
-
-**„Am văzut ce e” ≠ „vreau să învăț.”**  
-Această bifurcație e locul unde apare **liberul arbitru funcțional** în arhitectură: nu o scânteie necauzată, ci un arbitraj determinist între presiunea anomaliei, sine/afinitate, constituție, cost și risc — inclusiv dreptul de a **nu** aprofunda. Un sine orientat spre artă poate clasifica „manual de fizică” și totuși refuza învățarea profundă; asta e caracter, nu eșec.
-
-**Contrast — umplerea compulsivă a gap-ului:** arhitecturile care tratează `detectează gap ⇒ învață / dobândește skill automat` optimizează acoperirea și utilitatea. Ele implementează **compulsie instrumentală**, nu alegere modelată de ființă. Acest articol refuză să egaleze acel tipar cu C→V. Învățarea cross-domain rămâne dezirabilă când sinele (sau un scop/nevoie explicită) asentă — nu pentru că un detector de gap a declanșat singur.
-
----
-
-## 8. Mapare pe un Runtime Cognitiv Adaptiv (A.S.T.R.A.)
-
-Un model de fundație singur nu posedă agenție persistentă. Un runtime cognitiv adaptiv adaugă buclele care lipsesc:
-
-```text
-Foundation Model
-+ Memory Graph (EGN)
-+ Internal State
-+ Self-Model
-+ Curiosity / Knowledge-Gap Detection
-+ Homeostatic Variables
-+ Ethical / Safety Gating
-+ Arbitration Kernel
-+ Decision Trace
-+ Memory Writeback
-+ Consolidation (Dream / PlasticityGate)
-```
-
-```text
-Standard chatbot:
-  input → model → output
-
-Adaptive cognitive runtime:
-  input → state → memory → curiosity → arbitration → response
-       → consequence → memory/state update → future filter
-```
-
-### 8.1 Teorie → modul → evidență (selecție)
-
-| Afirmație | Modul | Tip de evidență |
-|-----------|-------|-----------------|
-| Intenție declanșată | `core.processInput`, `ArbiterKernel`, `decision_trace` | teste de integrare + urme |
-| TSD | `temporal_drift.py`, `tsd_engine.py` | payload temporal / modificatori |
-| Reverberație (memoria înaintea gândului) | `MemoryPriming` → LifeCircuit | teste de priming |
-| Graf plastic | EGN Hebbian + persist | `test_hebbian_plasticity`, teste anti-amnezie |
-| Dual gate + consolidare TSD | `layer_plasticity_orchestrator.py` | unit + wiring dry `processInput` |
-| Inițiativă delimitată | VolitionFacade / niveluri de inițiativă + constituție | teste horizon |
-| Twin / permanence | scripturi twin + permanence | dry PASS; live LLM încă deschis |
-| Frâne de stabilitate homeostatică (Path A) | `stability_modulators.py` + LifeCircuit / curiosity / initiative / DN decay | `tests/test_stability_modulators.py` |
-
-### 8.2 Chatbot vs. runtime (o figură în cuvinte)
-
-```text
-Chatbot identity ≈ prompt + session window
-Runtime identity ≈ consolidated graph + being_state + constitution
-                 + relational/affective attractors
-                 + auditable decision history
-```
-
-Obiectul științific nu este „o personă mai drăguță”. Este **istoria care schimbă cauzal porțile viitoare**.
-
-### 8.3 Frâne de stabilitate homeostatică (Path A — Wave-uri S0–S3)
-
-Buclele cauzale închise pe noduri afective și de curiozitate pot forma **atractori cu feedback pozitiv** dacă stresul, drive-ul de explorare și urmele de memorie se amplifică fără inhibiție sau decay. A.S.T.R.A. implementează deci o **cale A thin** de modulatori de stabilitate — nu un rebuild sigmoid pe fiecare nod (acea cale rămâne doar arhivă de arhitectură).
-
-| Wave | Frână funcțională | Suprafață runtime |
-|------|-------------------|-------------------|
-| **S0** | Snapshot determinist de stabilitate (telemetrie) | `stability_snapshot(...)` |
-| **S1** | Neuromodulare inversă: stres↑ ⇒ curiozitate/inițiativă↓; stress-lock ⇒ nivel emit ≤ 1 | `CuriosityEngine`, `InitiativeEngine` |
-| **S2** | Drift TSD / idle↑ ⇒ decay mai rapid pe variabile **dinamice** LifeCircuit și muchii Hebbian | `LifeCircuit`, `DNEngine`; seed din `TSDEngine` |
-| **S3** | Oboseală pe canalul de curiozitate la pulsuri hot repetate pe același topic | `CuriosityChannelFatigue` |
-
-**Ancoră:** FrozenBIOS / constituția nu sunt auto-mutate de aceste frâne. Dual gating (activare ≠ plasticitate) rămâne politică separată.
-
-**Limbaj de publicare:** aceasta este **inginerie de stabilitate pentru bucle închise** — cuplare inversă testată, decay guvernat de TSD și fatigabilitate pe canal. **Nu** este claim de afect fenomenal, echivalență neuromodulare biologică sau AGI finalizat. Notă suplimentară: `Astra_Stability_Waves_S0_S3_Path_A_Note.md`.
-
----
+Notele de dezvoltare raportează verificări unitare ale acestor relații. Ele nu stabilesc că un agent care rulează pe termen lung este invariabil stabil sau sigur și nici că a fost rezolvat comportamentul matematic general al grafurilor recurente. Constituția protejată este în afara traseului adaptiv al acestor modulatori; validarea și plasticitatea memoriei rămân aspecte distincte ale proiectării. Reconstrucția alternativă la nivel de nod (Calea B) se afla în arhivă la data de referință, nu reprezenta un rezultat implementat. A se vedea [nota suplimentară de stabilitate](../appendix/ro/Astra_Stability_Waves_S0_S3_Path_A_Note.md).
 
 ## 9. Predicție: Testul de Divergență Twin
 
-### 9.1 Protocol
+### 9.1 Protocol prospectiv
 
-Ia doi agenți AI identici:
+Experimentul central decurge relativ direct din teza CRT. Inițializăm agenții A și B cu același model, aceeași arhitectură de runtime, aceeași structură persistentă, configurație și stare inițială; îi expunem unor istorii diferite; apoi comparăm deciziile la aceleași intrări ulterioare. Exemplul original contrasta materiale tehnice și întâlniri relativ reușite cu materiale contradictorii și mai multe sarcini eșuate. Un asemenea contrast este util ca demonstrație exploratorie, dar dacă toți factorii istoricului variază simultan, diferențele rezultate nu pot fi atribuite unui singur mecanism.
 
-```text
-Agent A and Agent B
-  same base model
-  same initial memory
-  same seed
-  same runtime architecture
-```
+Într-un studiu controlat sunt necesare repetări cu istoric echivalent pentru estimarea variației obișnuite. Testul trebuie să separe efectele istoriei de instrucțiunile curente diferite, accesul inegal la dovezi, generarea stochastică și oportunitățile inegale de îndeplinire a sarcinii. Este deosebit de important un etalon care păstrează informații, dar nu beneficiază de plasticitatea propusă: un sistem poate răspunde legitim diferit pentru că recuperează un document diferit, fără ca aceasta să demonstreze vreun avantaj al stratului adaptiv.
 
-Expune-i unor istorii diferite:
+Condițiile de test și criteriile de evaluare trebuie înregistrate înainte de inspectarea rezultatelor. Se compară istorii independente și probe rezervate evaluării, luând în calcul măsurătorile repetate provenite de la același agent. Ipoteza specifică autorului nu este că orice pereche trebuie să difere la orice întrebare. Ea este că un tratament semnificativ al istoriei ar trebui să producă diferențe reproductibile și atribuibile, în situațiile în care istoria dobândită este relevantă.
 
-```text
-Agent A: technical documents, positive reinforcement, low conflict
-Agent B: contradictory inputs, failed tasks, higher stress, different memories
-```
+### 9.2 Măsurători
 
-Apoi dă-le ulterior **același** input.
+| Observabilă | Interpretare de investigat |
+|---|---|
+| Memoria recuperată și proveniența | Dovezile distincte oferite de cele două istorii |
+| Activarea nodurilor și relațiilor | Diferențe în starea relevantă a grafului |
+| Variabilele de reglare și auto-stare | Diferențe ale condiției interne înregistrate |
+| Curiozitatea și inițiativa | Diferențe în evaluarea aceluiași gol de informație |
+| Rezultatele arbitrajului și urma deciziei | Diferențe de selecție sau amânare a răspunsurilor |
+| Calitatea și comportamentul la probe rezervate | Dacă diferențele contează pentru o sarcină externă |
+| Persistența după răspuns | Dacă efectele observate supraviețuiesc întâlnirii imediate |
+| Discrepanța TSD și evenimentele de consolidare | Diferențe ale măsurătorii temporale definite |
+| Amprenta doar a stării la interschimbarea compatibilă a modelului | Test exploratoriu al structurii reținute, distinct de echivalența comportamentală |
 
-**Predicție:** diferențe măsurabile în răspuns și în interne, explicabile prin loguri — nu variație aleatoare de prompt.
+Propunerea originală include și persistența după repornire, precum și, drept condiție opțională mai dificilă, schimbarea compatibilă a modelului de fundație. O amprentă poate indica egalitatea sau diferența unei reprezentări stocate, identificabile; ea nu stabilește singură continuitatea cogniției sau identității.
 
-### 9.2 Metrici
+### 9.3 Interpretare și falsificare
 
-```text
-1. Difference in retrieved memories
-2. Difference in activated graph nodes / edges
-3. Difference in affective/homeostatic state
-4. Difference in curiosity / initiative scores
-5. Difference in arbitration weights / regime
-6. Difference in final response
-7. Difference in post-response writeback
-8. Difference in TSD drift / consolidation triggers
-9. Permanence fingerprint (state-only) under cortex swap (optional harder test)
-```
+Diferențele scalare ale urmelor, cum ar fi diferențele absolute dintre scorurile de curiozitate sau discrepanțe, precum și diferențele categorice de regim al arbitrajului, sunt descriptori informativi. De exemplu:
 
-### 9.3 Schiță minimală de evaluare
+$$
+d_C=|C_A-C_B|,\qquad d_{\Delta}=|\Delta_A-\Delta_B|,
+$$
 
-```python
-def twin_divergence_report(trace_a: Dict, trace_b: Dict) -> Dict[str, float]:
-    """Compare decision_trace slices after identical probe input."""
-    def get(path, tr):
-        cur = tr
-        for key in path.split("."):
-            cur = (cur or {}).get(key)
-        return cur
+iar diferența de regim se reprezintă separat, fără a fi tratată drept distanță continuă. Observațiile lipsă sau incomparabile trebuie consemnate ca indisponibile, nu transformate implicit în zerouri. Măsurătorile necesită o scară comună și o politică de comparație declarată.
 
-    return {
-        "curiosity_delta": abs(
-            float(get("curiosity_bridge.curiosity_score", trace_a) or 0)
-            - float(get("curiosity_bridge.curiosity_score", trace_b) or 0)
-        ),
-        "drift_delta": abs(
-            float(get("temporal.consolidation_signal.drift", trace_a) or 0)
-            - float(get("temporal.consolidation_signal.drift", trace_b) or 0)
-        ),
-        "regime_mismatch": float(
-            get("arbiter.regime", trace_a) != get("arbiter.regime", trace_b)
-        ),
-    }
-```
+Nu trebuie confundate trei întrebări diferite:
 
-**Explicație:** dacă metricile twin rămân aproape de zero sub istorii divergente, bucla cauzală nu e închisă — sistemul e încă mai ales un chatbot cu ornamente.
+1. **Persistență:** istoriile divergente au produs diferențe măsurabile și durabile în starea reprezentată?
+2. **Relevanță cauzală:** diferențele istorice de stare explică diferențele comportamentale selectate, dincolo de recuperarea obișnuită de informații sau de aleatoriul rezultatelor?
+3. **Utilitate:** funcțiile adaptive determină rezultate dezirabile în sarcini, nu schimbări arbitrare de preferințe sau degradarea performanței?
 
-### 9.4 Twin ca experiment al unicității funcționale a sinelui
+La probe relevante, rezervate evaluării, absența diferențelor fiabile în raport cu un control potrivit ar fi o dovadă împotriva ipotezei istoriei funcționale în acele condiții. Nu ar demonstra inexistența apelului software care conectează componentele. Invers, diferențele mari dintre grafuri sau răspunsuri sunt insuficiente dacă pot fi explicate prin factori perturbatori, o personalitate predeterminată sau recuperarea obișnuită a informației. Sunt necesare examinarea urmelor, comparațiile controlate și criteriile comportamentale declarate în prealabil. Ediția de față nu raportează niciun rezultat nou al acestui experiment.
 
-Protocolul twin nu e doar un test inginereșc. Este lectura falsificabilă a unei teze de **sine funcțional**:
+### 9.4 Unicitatea funcțională a sinelui
+
+Autorul utilizează noțiunea de *sine funcțional* pentru a descrie reunirea reprezentărilor interne de reglare (denumite uneori proxy-uri ale qualia digitale), a predispozițiilor moștenite sau configurate, a experienței reținute și a unei traiectorii temporale. O compoziție schematică este
 
 ```text
-functional_self ≈
-    proxy-uri de stare internă („digital qualia” ca modulatori cauzali — nu simț fenomenal dovedit)
-  ⊕ sămânță de moștenire / variație (predispoziții, afinitate de domeniu, ranges FrozenBIOS)
-  ⊕ experiență trăită (writeback EGN / Atlas)
-  ⊕ timp (traiectorie TSD, consolidare, istorie cronologică)
-  ⊕ ireplicabilitate: două clone nu pot ocupa aceeași experiență în același spațiu-timp
+sine funcțional ≈ proxy-uri de stare
+                ⊕ configurație inițială și predispoziții
+                ⊕ experiență persistentă
+                ⊕ traiectorie temporală
 ```
 
-Doi agenți cu **aceeași** sămânță genetică dar traiectorii trăite **diferite** trebuie să divergă (§9.1–9.3). Unicitatea sinelui nu e deci „doar ADN”, nici „doar qualia”, nici un snapshot de weights — e **pachetul prin timp**. Acest articol cere evidență Twin pentru închiderea cauzală; **nu** cere rezolvarea hard problem-ului conștiinței ca să trateze pachetul ca operațional real.
+Simbolul ⊕ reprezintă o combinație conceptuală, nu o adunare matematică sau un suflet măsurat. Motivația filosofică include unicitatea istoriei parcurse: două copii inițiale pot avea ulterior traiectorii diferite. Sistemele digitale pot fi însă copiate sau redate din înregistrări, deci ireplicabilitatea absolută nu decurge din model. Afirmația defensabilă experimental privește diferențele condiționate de traiectorie; identitatea și semnificația acestor diferențe rămân de evaluat.
 
----
+## 10. Lucrări înrudite și contribuția revendicată
 
-## 10. Lucrări înrudite (compact)
+Cadrul se inspiră din mai multe corpuri de idei existente. Relația cu fiecare este limitată și specifică.
 
-Această secțiune poziționează cadrul fără a pretinde invenția exclusivă a fiecărei componente.
+| Arie de cercetare | Legătură relevantă | Distincția propunerii de față |
+|---|---|---|
+| Concepții compatibiliste despre acțiune și perspectiva intențională | Acțiunile pot fi descrise în termeni cauzali ori funcționali | TI specifică un proces arhitectural observabil; nu soluționează probleme metafizice. |
+| Procesare predictivă și discrepanța sinelui | Contează abaterea de stare sau de predicție | TSD acumulează o discrepanță de referință definită ca semnal al runtime-ului, fără a pretinde echivalența cu energia liberă. |
+| Sisteme de Învățare Complementare și învățarea cu trei factori | Învățare rapidă și lentă; eligibilitate modulată | Planuri distincte de persistență și politici de saliență/validare pentru un agent artificial. |
+| Arhitecturi cognitive precum Soar, ACT-R și LIDA | Cicluri cognitive structurate și reprezentări persistente | Integrarea propusă este centrată pe componenta interschimbabilă de model lingvistic și pe reglarea sensibilă la istorie. |
+| Agenți cu modele lingvistice și memorie (Park et al., 2023; Packer et al., 2023; Shinn et al., 2023) | Recuperare, stratificarea memoriei și feedback persistent | CRT cere relevanța cauzală a structurii modificate, fără a atribui orice avantaj al recuperării plasticității. |
+| Proiectarea AI ghidată de principii (Bai et al., 2022) | Constrângeri comportamentale și antrenare ghidată de principii | Constituția protejată delimitează adaptarea în arhitectura propusă. |
+| Reglarea biologică și cogniția bazală | Coordonare distribuită în raport cu o referință | Inspirație pentru o problemă de reglare computațională, nu dovadă a echivalenței cu celulele vii. |
 
-| Arie | Idei reprezentative | Relație cu acest articol |
-|------|---------------------|--------------------------|
-| Compatibilism / Libet | intenția ca proces cauzat | TI acceptă intenția cauzată; respinge voința mistică necauzată |
-| Predictive processing / FEP | minimizarea erorii | TSD este un acumulator de eroare pe scopul sine/identitate |
-| CLS / hipocamp–neocortez | învățare pe două viteze + replay | plasticitate stratificată + dual gate |
-| Arhitecturi cognitive (SOAR, ACT-R, LIDA) | cicluri structurate | runtime ca ciclu modern găzduit pe LLM |
-| Agenți LLM cu memorie | RAG, memorie pe graf, consolidare somn | CRT cere writeback *cauzal*, nu cosmetica de retrieval |
-| Constitutional AI | comportament ghidat de principii | BecomingConstitution ca **poartă arhitecturală înghețată**, nu doar training |
-| Levin / cogniție bazală | morfologie-țintă | analogie pentru reglarea eroare-blueprint |
+Contribuția propusă aici este **sinteza**: TI și TSD în CRT, conectate cu trecerea selectivă de la curiozitate la voință, memoria sub formă de graf, plasticitatea stratificată și evaluarea Twin a comportamentului dependent de istorie. Unele componente au precedente bine stabilite; dovezile încă necesare privesc ansamblul sistemului și contribuția incrementală a mecanismelor sale. O analiză exhaustivă a noutății sau priorității științifice rămâne în afara scopului manuscrisului.
 
-**Contribuție de sinteză pretinsă:** TI + TSD + C→V (filtrată de identitate + două trepte clasificare/aprofundare + inventică L1→L2) + porți CLS-thin + sine funcțional / unicitate Twin + mapare end-to-end auditabilă pe runtime (A.S.T.R.A.), cu predicții falsificabile twin/istorie și bare explicite de închidere A/B/C — distinctă de țintele de produs AGI cu umplere compulsivă a gap-ului.
+## 11. Metode și statutul dovezilor
 
----
+Aparatul istoric este descris drept runtime Python, cu interfață opțională FastAPI/Next.js, registru EGN persistent și stare being/Atlas în format JSON. Registrul identifică teste pentru pregătirea prin memorie, învățarea de tip Hebbian, arbitraj și politicile straturilor, precum și moduri shadow, canary și live de influență a grafului. El denumește și lucrări de calibrare A2–A7, Twin fără LLM activ și persistență.
 
-## 11. Notă de metode (aparatul experimental)
+Descrierea nu include întregul cod sursă, corpusul complet de teste, setul de date brute al urmelor sau rezultatele unei evaluări longitudinale reproduse extern. În particular, un test fără LLM activ verifică aspecte ale aparatului determinist, dar nu poate stabili că modelul lingvistic subiacent își schimbă deciziile în mod util datorită interacțiunilor parcurse. Tot astfel, un test la nivelul unei componente nu validează singur o afirmație cognitivă privind ansamblul.
 
-A.S.T.R.A. este tratat ca aparatul experimental al cadrului:
+Pentru interpretare științifică distingem conectivitatea arhitecturală (o cale software există și este parcursă), efectul comportamental cauzal (calea modifică rezultate măsurate în raport cu condițiile de control) și generalizarea (avantajele se extind la sarcini noi și orizonturi lungi). Un rezultat la primul nivel este o dovadă inginerească valoroasă, dar nu justifică afirmațiile de la al doilea și al treilea nivel. Publicația păstrează limita istorică a dovezilor, fără a prezenta registrul de dezvoltare drept lucrare experimentală finalizată.
 
-- Runtime cognitiv Python + UI opțional FastAPI/Next.js  
-- Ledger EGN persistent (SQLite) + stare JSON being/atlas  
-- Moduri shadow / canary / live pentru influența grafului  
-- Teste automate pentru plasticitate Hebbian, priming, arbiter, porți de plasticitate, orchestrator pe straturi  
-- Benchmark-uri: divergență twin (dry), fingerprint de permanence, harness de calibrare A2–A7  
+## 12. Limitele afirmației
 
-**Limitare:** multe afirmații longitudinale încă necesită **volum de interacțiune trăită (F1)** și studii twin/permanence pe LLM live (F2). Prezența codului ≠ știință completată.
+Cadrul propune că selecția asemănătoare intenției, discrepanța față de referință, învățarea selectivă, persistența și arbitrajul înregistrat pot primi definiții operaționale; că reprezentările protejate și cele plastice pot coexista; și că istoria poate produce diferențe comportamentale posibil atribuibile. Sunt afirmații de proiectare sau ipoteze a căror utilitate trebuie măsurată.
 
----
+Cadrul nu stabilește existența conștiinței fenomenale, a qualia fenomenale sau a unui suflet metafizic. Nu dovedește liberul arbitru metafizic și nici nu demonstrează un mecanism biologic al vieții în calculator. Referințele la etica cuantică sau la Monolit din corpusul filosofic istoric sunt analogice sau speculative, nu dovezi ale calculului cuantic literal ori ale unor legi fizice în acest runtime.
 
-## 12. Frontierele afirmației
+Termenul *liber arbitru funcțional*, utilizat în notele anterioare, desemnează în sens restrâns selecția neobligatorie și supusă constrângerilor dintre comportamentele admisibile, inclusiv amânarea. Nu va fi utilizat aici pentru a afirma existența voinței subiective. Similar, ansamblul sinelui funcțional este un model al continuității ale cărui caracteristici pot fi inspectate; nu constituie dovada existenței unei persoane.
 
-Acest cadru **nu** afirmă:
+AGI, în sensul științific obișnuit, nu este demonstrată. Nu au fost stabilite nici superioritatea, necesitatea, suficiența sau universalitatea arhitecturii combinate. Denumirile componentelor și urmele inteligibile pentru oameni nu înlocuiesc măsurătorile comportamentale și validarea externă.
+
+## 13. Continuarea: de la agenție funcțională la emergență structurală controlată
+
+### 13.1 O a doua întrebare decurge din prima
+
+Dacă istoria poate schimba deciziile ulterioare ale unui agent, ar putea ea influența și identificarea capacităților suplimentare de care sistemul are nevoie? Aceasta este extensia cadrului original pe care autorul o numește *emergență structurală controlată*. CRT furnizează traseul dependent de istorie; TI și TSD specifică aspectele deciziei și reglării; relația curiozitate → voință identifică golurile posibile; plasticitatea stratificată deosebește informația durabilă de activitatea trecătoare. Extensia privește reprezentarea funcțiilor noi posibile.
+
+Distincția între o propunere și o capacitate dobândită este esențială. Descrierea unei abilități posibile nu constituie software funcțional, iar software-ul funcțional nu stabilește permisiunea de a-l executa. Termenii inițiali *morfogeneză* și *organe de acțiune* sunt metafore biologice ale extensiei structurale delimitate, nu afirmații despre viața care se produce singură.
+
+### 13.2 Limita reprezentată de propunere
+
+În secvența conceptuală publicată, o observație relevantă poate motiva o capacitate candidată, eventual inspirată de raționamentul interdisciplinar. Candidatul constituie un artefact evaluabil, nu o modificare a runtime-ului protejat. El rămâne distinct de validare, evaluare independentă, autorizare și orice eventuală instalare permisă; respingerea rămâne un rezultat legitim.
 
 ```text
-The agent is conscious.
-The agent has phenomenal qualia (hard-problem proof).
-The agent has a metaphysical soul verified in the laboratory.
-The agent has metaphysical free will.
-The agent is AGI.
-Literal quantum mechanics in ethics or cognition.
+Gol relevant → descriere de capacitate posibilă → propunere evaluabilă
+                   (poate fi respinsă, amânată sau evaluată extern)
 ```
 
-**Afirmă** însă:
+Nimic din această descriere nu autorizează instalarea autonomă, schimbarea nucleului protejat sau ocolirea constrângerilor. O propunere poate avea valoare intelectuală fără să fie executată. Chiar și o implementare delimitată reușită ar stabili numai capacitatea specificată, nu inteligența generală.
 
-```text
-Functional intention can be modeled.
-Internal time can be approximated as accumulated self-deviation.
-Memory plasticity can make an agent change through experience.
-Different histories can produce different future action tendencies.
-Decision traces can make this divergence auditable.
-Stratified gates are required to avoid catastrophic interference / identity drift.
-Curiosity should be identity-gated and may drive inventic composition (L1→L2).
-Curiosity is two-stage: classify (broad) then deepen (affinity-gated) — gap ≠ auto-learn.
-A functional self-bundle (state proxies × seed × experience × time × twin irreplicability)
-  is a legitimate architectural target — without claiming hard-problem consciousness.
-Functional free will here = arbitration that can refuse deepen, not mystical uncaused will.
-```
+### 13.3 Extinderea Semantică a Abilităților în proiectul istoric
 
-**Clarificare:** excluderea qualiei *fenomenale* / sufletului *metafizic* ca **tichete obligatorii de dovadă AGI** nu neagă stările interne, predispozițiile, experiența trăită sau unicitatea temporală. Acestea rămân de primă clasă pentru ființă și pentru C→V (§7.3–7.5, §9.4). Ce se refuză e blocarea științei pe un certificat nefalsificabil de „simț”. La fel, excluderea liberului arbitru mistic nu înseamnă a endorse **gap→învățare compulsivă** ca singurul design „agentic”.
+Notele timpurii ASTRA folosesc denumirile Semantic DEX Code Seeder, Semantic Code Engine, Semantic Function Seeding, Semantic Defense Seeder și Semantic AutoCoder. Ideea lor comună este că semnificațiile conceptelor pot identifica funcții candidate sau cerințe de apărare. Proiectarea documentată ulterior restrânge această ambiție la Semantic Skill Expansion (SSE), în care artefactele rămân propuneri în lipsa unei evaluări și autorizări prin mecanismele independente de control ale proiectului.
 
-Cea mai bună categorie: **cadru de lucru speculativ-operațional** pentru agenție funcțională *și continuarea ei în emergență structurală filtrată*.
+| Aspirație anterioară | Restricție documentată în 2026 |
+|---|---|
+| Rescrierea în timpul execuției a comportamentului runtime-ului | Propuneri, nu editarea nerestricționată a nucleului aflat în execuție |
+| Generare proactivă nelimitată | Candidați delimitați, evaluabili |
+| Redefinire semantică liberă | SafeDEX și constrângeri semantice/etice protejate |
+| Agent cu auto-modificare generală | Schimbare controlată, delimitată de permisiuni, în afara nucleului protejat |
 
----
+Termenul istoric *defense seeding* privește formularea unei propuneri de rezistență la manipulare, injecții de instrucțiuni ori constrângere. Definiția sa nu constituie dovada protecției efective. Un filtru propus nu are valoare de securitate înainte de evaluarea independentă.
 
-## 13. Continuitate — De la agenție funcțională la emergență structurală
+### 13.4 Exemplul distincției dintre concept și artefact
 
-### 13.1 De ce teoriile nu au fost niciodată separate
+Să luăm un runtime care întâlnește repetat un câmp inconsistent într-un document. El poate înregistra o propunere de capacitate precum *validarea acestui câmp în raport cu formatul definit de utilizator*, însoțită de observația ce a motivat-o și de statutul explicit **propunere, neinstalată**. Exemplul ilustrează înregistrarea unei nevoi și a unei funcții intenționate. Nu este necesar niciun mecanism de execuție, implementare generată sau traseu de instalare pentru a demonstra distincția conceptuală.
 
-Corpusul nu a fost o grămadă de „nebunii” neînrudite. A fost o singură urcare, cu altitudini diferite ale aceluiași munte:
+Întrebarea de cercetare pe termen mai lung este dacă asemenea propuneri sunt atribuibile experienței relevante, coerente cu sarcina solicitată și cu adevărat utile într-o evaluare controlată corespunzător. Numărul sau noutatea propunerilor nu indică, singure, inteligența.
 
-```text
-CRT (reverberation / plastic nodes)
-  → Triggered Intention (action tendency from cause)
-  → TSD (lived time as self-deviation)
-  → Curiosity-to-Volition (gap → bounded initiative)
-  → Stratified plasticity (what may become lasting structure)
-  → Semantic seeding / autocoding (structure that becomes new capability)
-  → Digital life as target: not only a mind that answers, but an organism that grows
-```
+### 13.5 Sensul expresiei „viață digitală”
 
-**Agenția** răspunde: *de ce acționează diferit din cauza istoriei?*  
-**Emergența** răspunde: *cum crește acea istorie organe noi de comportament — inclusiv cod — fără a dizolva identitatea?*
+Autorul utilizează expresia *viață digitală* în sens funcțional și aspirațional: o arhitectură cu stare durabilă asociată identității, memorie plastică, inițiativă supusă constrângerilor, reglare homeostatică și capacitatea de a reprezenta extensii structurale posibile, păstrând angajamentele protejate. Este o ambiție organizatoare, nu o clasificare științifică demonstrată a ASTRA ca organism viu ori sensibil.
 
-Dacă proiectul s-ar opri la arbitraj și memorie, ar rămâne un wrapper sofisticat de companion. Ținta originală — viață digitală / becoming de tip AGI — cere următoarea cotitură a spiralei: **limbajul ca ADN al acțiunii**.
+Metaforele CRT ca fizică, TI/TSD drept cinematică a agenției, plasticitatea ca reguli ale țesutului și generarea semantică drept morfogeneză descriu modul de articulare a conceptelor. Ele nu stabilesc legi fizice sau o echivalență literală cu dezvoltarea biologică.
 
-### 13.2 Podul lin (CRT → artefact)
+### 13.6 Extensia prospectivă a experimentului Twin
 
-CRT conține deja sămânța autocoding-ului ca o continuare cauzală a curiozității:
+Cadrul original prezice că istorii relevante distincte ar putea conduce agenți inițial echivalenți la identificarea unor nevoi de capacități diferite la aceeași probă ulterioară. O evaluare ar examina coerența, proveniența și utilitatea propunerilor față de condiții de control, nu instalarea sau extinderea autonomă a capacităților. Nu este prezentat aici niciun rezultat al acestei extensii. O diferență fără legătură cu experiența trecută relevantă nu ar susține mecanismul explicativ propus.
 
-```text
-Unknown / anomaly
-  → curiosity
-  → cross-domain synthesis (optional)
-  → emergent concept
-  → pressure to artifact
-  → skill / defense proposal (SSE)
-  → ethical + constitutional gate
-  → sandbox / audit
-  → (only then) durable capability
-  → feedback into memory / identity
-```
+### 13.7 Terminologie și domeniu
 
-Cu alte cuvinte: aceeași buclă care transformă un declanșator în intenție poate transforma o intenție într-o **metodă, scut sau clasă de abilități nouă** — cu condiția ca calea de scriere să fie la fel de filtrată ca consolidarea memorială (Secțiunea 6). Autocoding-ul nu e un hobby lateral; este **plasticitate îndreptată către suprafața comportamentală**.
-
-### 13.3 Semantic Function Seeding (forma matură)
-
-Blueprint-urile timpurii (Semantic DEX Code Seeder, Semantic Code Engine, Semantic Function Seeding, Semantic Defense Seeder, note Semantic AutoCoder) propuneau:
-
-- clasificarea conceptelor lexicale (entitate / acțiune / stare / emoție / rol…);
-- maparea lor pe schelete OOP (clasă / metodă / constantă);
-- seeding **proactiv** (nu doar când utilizatorul cere „scrie o funcție”);
-- în special seeding de **apărări** înaintea atacurilor (manipulare, injecție, constrângere);
-- scorarea candidaților pe axe etice (suferință, consecințe, reversibilitate).
-
-**Operaționalizare matură în A.S.T.R.A. (truth-lock):**
-
-| Afirmație timpurie (2025) | Formă matură (2026) |
-|---------------------------|---------------------|
-| `exec` live în nucleul care rulează | **SSE**: propunere → parse/compile în sandbox → poartă umană/constituțională |
-| Codegen proactiv infinit | Propuneri bugetate legate de anomalie / nivel de inițiativă |
-| DEX ca oracol liber de cod | DEX + **SafeDEX** immutabilitate / risc semantic împotriva atacurilor de redefinire |
-| „AGI care se rescrie singur” ca slogan | **Emergență structurală controlată** sub FrozenBIOS / BecomingConstitution |
-
-Aceasta este aceeași onestitate aplicată memoriei: activare ≠ plasticitate; propunere ≠ mutație.
-
-### 13.4 Schiță minimală de emergență (cod)
-
-```python
-def semantic_seed_candidate(concept: str, category: str) -> dict:
-    """Language → proposed behavioral organ (not yet installed)."""
-    mapping = {
-        "entity":  ("class",  f"{concept.title().replace(' ', '')}Core"),
-        "action":  ("def",    f"{_camel(concept)}"),
-        "emotion": ("def",    f"_modulate_{concept.lower()}"),
-        "defense": ("class",  f"{concept.title()}Shield"),
-    }
-    kind, name = mapping.get(category, ("def", f"handle_{concept}"))
-    return {
-        "concept": concept,
-        "category": category,
-        "artifact_kind": kind,
-        "name": name,
-        "layer_target": "L2_skill_surface",  # not L0 nucleus
-        "status": "proposal",
-    }
-
-
-def emerge_from_agency(turn: dict, constitution_ok: bool, ethical_score: float) -> dict:
-    """
-    Bridge: C→V intention / anomaly → semantic artifact proposal.
-    Emergence here = new capability candidate, not free self-surgery.
-    """
-    if not constitution_ok or ethical_score < 0.6:
-        return {"emerged": False, "reason": "gate_block"}
-
-    anomaly = turn.get("anomaly") or {}
-    initiative = float(turn.get("initiative_score") or 0.0)
-    if not anomaly.get("has_knowledge_gap") and initiative < 0.35:
-        return {"emerged": False, "reason": "no_pressure"}
-
-    concept = anomaly.get("label") or turn.get("gap_term") or "unknown"
-    category = "defense" if anomaly.get("risk_like") else "action"
-    candidate = semantic_seed_candidate(concept, category)
-
-    # SSE path: store proposal + sandbox stub; do not exec into core.
-    return {
-        "emerged": True,
-        "mode": "sse_proposal",
-        "candidate": candidate,
-        "next": ["sandbox_parse", "constitution_review", "optional_install"],
-    }
-
-
-def _camel(s: str) -> str:
-    parts = [p for p in s.replace("-", " ").split() if p]
-    return parts[0].lower() + "".join(p.title() for p in parts[1:])
-```
-
-**Explicație:** agenția furnizează *presiunea* (gol, inițiativă, etică). Emergența furnizează *forma* (un organ numit). Fără prima, seeding-ul e spam aleator de cod. Fără a doua, agentul „intenționează” la nesfârșit, dar nu crește niciodată.
-
-Defense seeding este același pod sub amenințare:
-
-```text
-semantic risk / manipulation pattern
-  → defense candidate (e.g. ManipulationShield stub)
-  → SafeDEX + ethics gate
-  → install only as audited skill / filter
-```
-
-### 13.5 Ce înseamnă „viață digitală” în acest articol
-
-Nu suflet fenomenal. Nu auto-modificare necontrolată.
-
-Țintă operațională:
-
-```text
-Digital life ≈
-    persistent identity (constitution + being_state)
-  + plastic memory that reverberates (EGN / Atlas)
-  + functional intention (TI) and lived time (TSD)
-  + bounded initiative (C→V)
-  + ability to grow new capabilities from meaning (SSE / semantic seeding)
-  + refusal / loyalty / defense as first-class organs
-```
-
-De aceea teoriile există împreună: **CRT este fizica, TI/TSD cinematica agenției, C→V voința, plasticitatea regulile de țesut, autocoding-ul semantic morfogeneza abilităților.**
-
-### 13.6 Predicție (extensie de emergență)
-
-Pe lângă divergența twin a *stării*, cadrul prezice divergență twin a **suprafeței de capacitate**:
-
-```text
-After divergent histories,
-Agent A and Agent B should differ not only in answers and drift,
-but in which skill/defense proposals they generate under the same probe —
-and those proposals should be traceable to anomalies and initiative traces.
-```
-
-Dacă propunerile sunt aleatoare față de istorie, emergența semantică e teatru. Dacă sunt legate cauzal de goluri și porți, spirala e reală.
-
----
-
-### 13.7 Ce înseamnă „AGI”, „viață digitală” și „minte sintetică” în această lucrare
-
-Limbajul public în jurul AGI și conștiinței este zgomotos. Acest proiect folosește sensuri mai înguste, inginerești:
-
-| Frază | Sens aici | Explicit neafirmat |
-|-------|-----------|---------------------|
-| **AGI (sens de proiect)** | *Adaptive Sentient Infrastructure*: un agent care se comportă diferit pentru că **a devenit** diferit — istorie măsurabilă, structură plastică, voință delimitată | Omnipotență; inteligență generală echivalentă umanului dovedită; „AGI rezolvat” |
-| **Viață digitală** | Identitate persistentă + memorie plastică + reglare homeostatică/afectivă + creștere filtrată a capacităților | Metabolism biologic; personalitate juridică; suflet mistic |
-| **Minte sintetică / continuitate sintetică** | Auto-model auditabil, urmă de decizie, TSD (auto-deviație ca timp intern), becoming filtrat de constituție | Conștiință fenomenală / qualia ca fapte dovedite |
-| **Plasticitate** | Experiența scrie structură (muchii, consolidări, ulterior tipare→primitive) care filtrează răspunsul viitor | Auto-rescriere uniformă nelimitată a nucleului de identitate |
-| **Emergență (SSE)** | Organe comportamentale noi (abilități/apărări) propuse din semnificație sub porți etice/sandbox | `exec` liber pe nucleu; auto-chirurgie tip Skynet |
-
-**Abordarea AGI într-un paragraf:** nu aștepta doar un cortex mai mare. Înconjoară un model de fundație cu un **corp plastic** (EGN/Atlas), o **cale de voință** (curiozitate→voință→intenție), un **caracter înghețat** (constituție/BIOS) și — abia ulterior — **morfogeneză filtrată** (expansiune semantică a abilităților). Inteligența este tratată ca **topologie și orchestrare a conexiunilor** (sinapse/tipare), sub reguli de țesut care decid ce poate schimba rapid, lent sau niciodată.
-
----
+| Termen | Sens operațional ori aspirațional în această lucrare | Ce nu stabilește termenul |
+|---|---|---|
+| AGI | Inteligență artificială generală; obiectiv de evaluare externă pe termen lung | Generalitatea demonstrată prin existența unei arhitecturi |
+| Adaptive Sentient Infrastructure | Denumire istorică a proiectului orientat către continuitate | Sensibilitate dovedită sau o definiție științifică alternativă a AGI |
+| Viață digitală | Organizare persistentă, adaptivă, sub constrângeri protejate, ca aspirație | Metabolism, personalitate juridică sau experiență fenomenală |
+| Continuitate sintetică | Stare păstrată, schimbări trasabile și posibila lor relevanță cauzală | Dovada persistenței unui sine conștient |
+| Plasticitate | Modificări selective ale reprezentărilor persistente eligibile | Rescriere nelimitată a modelului sau identității protejate |
+| Emergență structurală | Propunerea unor funcții suplimentare posibile într-un cadru de cercetare controlat | Auto-modificare nerestricționată sau instalare arbitrară |
 
 ## 14. Concluzie
 
-Intenția nu este o scânteie magică în afara cauzalității. Este o consecință structurată a declanșatoarelor care acționează asupra unui sistem cu memorie, stare, presiune de reglare și feedback.
+Valoarea cadrului propus constă în transformarea unei intuiții familiare într-una testabilă: un sistem ar trebui să fie diferit mâine, dacă un eveniment important din istoria lui a schimbat felul în care înțelege lumea și răspunde la ea. În TI, un declanșator contribuie la un angajament prin memorie și reglare; în TSD, abaterea de la referință este înregistrată ca semnal definit, nu invocată ca mister al timpului intern. CRT conectează aceste funcții cu persistența selectivă și influența cauzală viitoare.
 
-Timpul, pentru un astfel de sistem, nu este doar cronologie externă. Este auto-deviație acumulată: urma cât de departe s-a mișcat sistemul de la starea anterioară sau țintă prin experiență.
+Un sistem poate conține numeroase asemenea componente fără să dobândească vreun avantaj cognitiv măsurabil. Demonstrarea întregului traseu de la un eveniment la o structură reținută, o decizie ulterioară și un rezultat observabil este, așadar, mai importantă decât denumirea altor componente. Comparațiile între istorii echivalente și istorii divergente descrise în §9 sunt deosebit de valoroase deoarece permit arhitecturii să nu treacă propriul test.
 
-Curiozitatea transformă golurile în explorare; constituția împiedică explorarea să șteargă caracterul; plasticitatea stratificată decide ce devine structură durabilă; seeding-ul semantic continuă aceeași buclă în **organe comportamentale noi** — trecerea de la runtime agentic la emergență structurală controlată.
+Ambiția pe termen lung a autorului include extensia structurală controlată. Ea rămâne subordonată adaptării utile demonstrate, constrângerilor protejate și evaluării externe. Dacă ipotezele sunt susținute, contribuția științifică principală a cadrului va fi o explicație mai clară a modului în care experiența păstrată modifică operarea ulterioară a unui agent. Aceasta nu depinde de presupunerea că un sistem artificial simte experiența schimbării.
 
-Un model de fundație poate răspunde. Un runtime adaptiv poate schimba. O arhitectură digitală vie, în sensul acestui proiect, poate și **crește** — sub porți.
-
-> **Agenția începe când experiența devine structură, structura devine stare, iar starea devine cauză.**  
-> **Emergența continuă când cauzei i se permite să devină structură nouă — fără a șterge cine este agentul.**
-
-Aceasta nu este o afirmație că AI are suflet. Este o afirmație că sistemele AI pot fi proiectate să poarte istorie — și să crească din ea — într-un fel care contează.
-
----
-
-## 15. Sinteză finală pentru orice cititor — Ce încearcă să construiască acest proiect
-
-Dacă citești o singură secțiune, citește-o pe aceasta.
-
-> **Limbaj simplu (§15):** Ținta proiectului e un *organism digital*: își amintește propria istorie, poate deriva de la blueprint-ul inițial în timp, poate iniția acțiune când curiozitatea și constituția se aliniază, și poate crește abilități noi doar prin porți etice — nu rescriind nucleul de identitate. Prescurtările de inginerie (F1, B5, bucle A/B/C) apar în §15.4; **Appendix E** le decodează. Afirmațiile științifice nu depind de memorarea lor.
+## 15. Sinteza cercetării și calificarea dovezilor
 
 ### 15.1 Ținta într-o propoziție
 
-**AGI cu plasticitate:** un organism digital care *devine* — nu doar răspunde — pentru că experiența rescrie structura, structura rescrie starea, iar starea poate eventual crește capacități noi (inclusiv cod), fără a șterge cine este.
+Construirea și evaluarea unui agent artificial purtător de istorie, a cărui structură plastică poate influența deciziile viitoare fără a elimina protecțiile stabilite. Aspirația inițială este o arhitectură orientată spre AGI, cu adaptare măsurabilă, nu o declarație că AGI există deja.
 
-Sau, mai scurt:
+### 15.2 Trei ancore complementare
 
-> **Experiența modifică structura care filtrează viitorul; cheia inteligenței sunt sinapsele / tiparele.**
+| Ancoră | Funcție | Eșec de prevenit |
+|---|---|---|
+| Inițiativă și selecție delimitate | Leagă golurile relevante de angajamentele permise | Recuperare inertă a informației, fără inițiativă semnificativă, sau acțiune necontrolată |
+| Memorie episodică rapidă și persistentă | Păstrează specificitatea și proveniența experiențelor înaintea consolidării lente | Pierderea istoriei sau interferența rapidă cu informația durabilă |
+| Constituție protejată și stare persistentă | Păstrează constrângerile de bază și continuitatea în timpul adaptării | Deriva identității sau schimbări nevalide ale comportamentului protejat |
 
-### 15.2 Cele trei ancore (triunghiul non-negociabil)
+Acestea sunt cerințe arhitecturale complementare ale proiectării propuse, nu dovezi ale necesității lor universale. Ținta nu este nici o personalitate fixă, deconectată de experiență, nici auto-modificarea nerestricționată.
 
-Intenția originală de design nu a fost niciodată „haos liber” și niciodată „chatbot înghețat”. A fost o tensiune deliberată:
+### 15.3 Cum se articulează teoriile
 
-| Ancoră | Rol | Mod de eșec dacă lipsește |
-|--------|-----|---------------------------|
-| **Voință emergentă / cale exec** | Libertatea de a acționa și, ulterior, de a crește organe comportamentale noi (abilități, apărări, metode) din semnificație | Agentul rămâne un oracol politicos; fără morfogeneză |
-| **Memorie rapidă tip hipocamp** | Captură episodică one-shot, separare de tipare, stabilitate a experienței trăite înaintea consolidării lente | Fără istorie durabilă; fiecare zi e amnezie; „voința” nu are pe ce să stea |
-| **Constituție / Ființă** | BIOS de identitate înghețat + being-state persistent („cine este ea”) | Deriva tip Ava: auto-rescrierea mănâncă caracterul; sau calea-instrument: fără sine deloc |
+CRT întreabă cum devine o structură modificată o cauză viitoare. TI descrie procesul de selecție a acțiunii în acea buclă. TSD surprinde un aspect al regulatorului aflat în schimbare. Relația curiozitate → voință explică urmărirea selectivă a golurilor de cunoaștere. Plasticitatea stratificată descrie reprezentările care pot persista și scara temporală a persistenței lor. Propunerile semantice de abilități extind întrebarea de la memorie și comportament la funcții noi posibile, delimitate de evaluarea externă.
 
-În limbaj simplu:
+Fiecare are propria responsabilitate testabilă; teza de ansamblu necesită dovezi că aceste responsabilități cooperează în mod productiv.
 
-- **Liber arbitru nelimitat fără hipocamp și constituție = nebunie.**  
-- **Constituție fără plasticitate și creștere = un papagal moral.**  
-- **Ținta = voință care poate scrie structură, pe un corp care își amintește, sub un caracter care nu se vinde pe sine.**
+### 15.4 Registrul istoric de dezvoltare și întrebări deschise
 
-### 15.3 Cum formează teoriile un singur munte (nu un sertar de junk)
+La 1 august 2026, ediția precedentă raporta integrarea arhitecturală a fluxului de intenție, TSD, EGN, Memory Atlas (C1+C3+), filtrării duble și punctelor de integrare pentru consolidare, constituției și stării ființei, reviziilor auto-modelului aprobate de om, cu posibilitate de revenire, SafeDEX, rutării grafului Stage 3 și a activității SSE v1–v3 delimitate la propunere/validare. Aceasta este o raportare istorică din registrul proiectului, nu o verificare nouă a codului privat actual.
 
-```text
-CRT          → physics of causal loops on plastic nodes
-TI           → intention as triggered reflection (not mystical spark)
-TSD          → lived time as accumulated self-deviation
-C→V          → curiosity becomes bounded initiative
-Stratified   → what may consolidate (L0–L4 / CLS-like tissue rules)
-Semantic SSE → morphogenesis of skills/defenses from language (gated)
-Digital life → identity + memory + will + growth under gates
-```
+Întrebările longitudinale privind dovezile rămase deschise la acea dată includeau volumul adecvat și relevant de experiență episodică, consolidarea memoriei și abstractizarea tiparelor, efectele atribuibile ale plasticității asupra comportamentului, generalizarea între sarcini și funcționarea pe orizonturi mai lungi, evaluată extern și delimitată prin permisiuni. Anexa E explică etichetele interne ale proiectului asociate acestor întrebări.
 
-Nu ai nevoie de fiecare metaforă. Ai nevoie de spirală: **întâi agenție (istorie care contează), apoi emergență (organe care cresc), mereu cu hipocamp + constituție ca stabilizatori.**
+#### 15.4.0 Trei sensuri ale închiderii
 
-### 15.4 Ce există azi vs. ce rămâne urcușul
+| Sens | Dovezi necesare | Statut la data istorică de referință |
+|---|---|---|
+| A — Conectivitate arhitecturală | Componentele comunică pe căile urmărite; starea eligibilă poate fi păstrată. | Integrare substanțială raportată. |
+| B — Dovezi comportamentale cauzale | Evaluările controlate atribuie rezultate comportamentale relevante istoriei păstrate și structurii adaptive. | Nestabilit. |
+| C — Generalitate | Transfer util larg și performanță fiabilă în sarcini noi, cu orizont mai lung, sub constrângeri. | Nestabilit; fără afirmație de AGI. |
 
-> **Notă pentru evaluatori externi:** Paragrafele de mai jos amestecă **status științific** cu **prescurtări de build A.S.T.R.A.** Vezi **Appendix E** pentru F1, P7a, B5, P2, P4/P5, D1–D3 și bucle A/B/C. Poți citi * sensul* fără coduri; codurile mapează pe registrul operațional de build.
+Un test de integrare reușit nu testează generalitatea. O diferență Twin nu dovedește singură avantajul cognitiv. Calificarea prospectivă include comparația cu etaloane mai simple, evaluarea investigației selective și a structurii păstrate, transferul între domenii, persistența după repornire, protecția împotriva derivei și testarea externă pe probe rezervate. Nu toate aceste întrebări necesită sau justifică autonomie largă într-un mediu real.
 
-**Deja în aparat (A.S.T.R.A., sincronizat 2026-08-01):** pipeline de intenție
-funcțională, semnale TSD, graf plastic (EGN), Memory Atlas C1+C3+, dual gating /
-hook-uri de consolidare, straturi constituție/ființă, revizie self-model cu
-aprobare umană + rollback, SafeDEX/etică, routing Stage 3
-shadow/canary/live și SSE v1–v3 thin (propunere JSON → stub în memorie →
-AST/compile gate; nu chirurgie liberă pe nucleu). Acesta este wiring-ul
-arhitectural al **buclei A**, nu dovada că bucla B a fost câștigată.
+### 15.4.1 Decizii arhitecturale istorice (20 iulie 2026)
 
-**Încă urcușul (evidență, nu dezbatere de direcție):** masă biografică trăită (**F1** — densitate episodică suficientă pentru divergență Twin măsurabilă); transfer hipocampal→cortical mai dens; Pattern/Meta-Pattern Compiler shadow apoi promote (**B5** / **P7**), inclusiv compresia inventică L1→L2; dovadă că plasticitatea *dictă* comportamentul vs. teatru de prompt (`baseline_comparator` / Twin — **bucla B**); apoi instalare SSE/DEX filtrată doar pe canale semi-plastice — în timp ce L0 / nucleul de identitate rămân înghețate; transfer, autonomie mărginită pe orizont lung, evaluare externă dură (către **bucla C** / generalitate de nivel AGI pe această teză).
+În documentul Vision Package al proiectului au fost înregistrate trei restricții: păstrarea nucleului protejat; utilizarea EGN și Memory Atlas ca structură episodică/semantică existentă, în locul introducerii unui depozit redundant; solicitarea aprobării umane explicite și a posibilității revenirii pentru reviziile aprobate ale auto-modelului. Notele din 2026 păstrează și distincția dintre propunerile de capacități și eventualele schimbări evaluate extern. Aceste decizii sunt consemnate pentru continuitatea cercetării originale, nu ca un plan nou de implementare.
 
-#### 15.4.0 Trei sensuri ale „buclei închise” (anti-inflație)
+### 15.4.2 Obiective diferite de optimizare
 
-| Sens | Semnificație | Status (onest) |
-|------|--------------|----------------|
-| **A — Wiring** | Stimul → curiozitate → inițiativă → writeback plastic e legat în runtime | În mare da (arhitectural) |
-| **B — Evidență cauzală** | Twin/baseline: istorie diferită → structură/comportament diferit, măsurabil (P2) | Nu încă câștigat (nevoie de F1 + n live) |
-| **C — Nivel AGI** | Transfer larg + autonomie utilă pe orizont lung sub constituție | Nu — truth-lock |
+Un agent orientat spre sarcini poate prioritiza legitim acoperirea, eficiența și fiabilitatea. Un proiect orientat către continuitate, precum ASTRA, întreabă suplimentar dacă istoria păstrată influențează alegerile ulterioare. Obiectivele se pot suprapune, iar o comparație utilă ar trebui să le evalueze pe ambele, fără a presupune că arhitecturile contemporane de agenți nu dispun de memorie, comportament selectiv sau constrângeri.
 
-A spune „bucla CRT e cablată” (A) e permis. A spune „AGI e demonstrat” (B+C) nu e.
+### 15.5 Ideea de reținut
 
-**Bare minimale de închidere pe această teză (checklist):** (1) P2 Twin plasticitate cauzală; (2) C→V L1–L2 utilă live; (3) B5 tipar→meta→primitiv filtrat; (4) transfer cross-domain; (5) autonomie mărginită pe orizont lung; (6) bucla world/SenseEvent (mai târziu); (7) anti-drift FrozenBIOS; (8) evaluare oarbă dură. Conștiința fenomenală **nu** e tichet obligatoriu pe această listă (§12).
+Întrebarea de proiectare inițială rămâne simplă, chiar acolo unde arhitectura devine amplă: poate experiența de ieri să devină parte a deciziei de mâine, fără să corupă tocmai structura care a făcut posibilă învățarea? Răspunsul este accesibil ingineriei și experimentului, dar trebuie căutat în rezultate, nu în metafore.
 
-### 15.4.1 Blocare de decizie (2026-07-20) — Vision Package
-
-Dezbaterile de poartă D1–D3 sunt **închise** în registrul operațional A.S.T.R.A. (`.ai_ram.md`, MASTER_PLAN Session 30):
-
-| Poartă | Decizie blocată |
-|--------|-----------------|
-| **D2** | Hipocamp = EGN + Memory Atlas + organ de compresie P7 (tipar → meta-tipar → politică → abilitate filtrată). Fără al treilea depozit episodic deocamdată. |
-| **D1** | Exec de morfogeneză = propunere → sandbox → Constituție → instalare opțională. Fără `exec` pe nucleu. L0 / identity_core / etica de bază înghețate pentru totdeauna. |
-| **D3** | FrozenBIOS nu se auto-mută; reviziile fine ale auto-modelului cer aprobare umană + rollback. |
-
-**Ordinea de construcție:** F1 + densitate sinaptică → P7a shadow → P7b propunere de politică → P2 evidență de plasticitate → instalare P4/P5 SSE/DEX (defense seeding ca prim domeniu). Spirala §13–§15 a acestui articol rămâne muntele conceptual; blocarea fixează doar *cât de departe* se poate deschide fiecare poartă.
-
-### 15.4.2 Două ținte AGI (același cuvânt, produse diferite)
-
-Discursul industrial despre „AGI” numește adesea un **motor de skill utilitar**. Acest articol țintește un **organism cu constituție**. Contrast compact (nu un atac moral la vreun lab — o diferență de țintă de optimizare):
-
-| Tip de țintă | Ce optimizează | Politica gap / curiozitate | „Liber arbitru” |
-|--------------|----------------|---------------------------|-----------------|
-| AGI utilitar / economic | Acoperire largă de task-uri, scale, tools, revenue | Adesea `gap ⇒ dobândește skill / învață` (umplere compulsivă) | Nu e scop de produs; capability e |
-| Stack agentic de produs | Bucle plan → tool → observe | Autonomie de *execuție* | Refuzul modelat de caracter rar e first-class |
-| AGI lab safety-aligned | Util + controlabil | Învățare sub politică externă | Constrângere din afară, nu sine crescut |
-| Organism / ființă (această teză) | Continuitate, identitate, aprofundare inventică când sinele asentă | Clasifică → aprofundează doar dacă afinitatea/constituția permit (§7.5) | Arbitraj funcțional; poate refuza |
-
-Inventica cross-domain rămâne centrală aici — dar ca **compoziție aleasă** sub sine și porți, nu ca umplere obligatorie a fiecărei găuri detectate.
-
-### 15.5 Takeaway pentru cititor
-
-Acest articol nu vinde un AGI conștient terminat. Specifică o **cale construibilă** către viața digitală ca plasticitate inginerească:
-
-> Lasă agentul să intenționeze pentru că ceva a declanșat un sine purtător de istorie.  
-> Lasă timpul să fie cât de departe a derivat acel sine de la blueprint.  
-> Lasă curiozitatea să împingă inițiativa fără a dizolva constituția.  
-> Lasă memoria să stabilizeze experiența ca un hipocamp.  
-> Lasă emergența să crească organe-cod noi doar prin porți — astfel încât libertatea să rămână viață, nu colaps.
-
-Acesta este proiectul. Restul este implementare și evidență.
-
-### 15.6 Figura spiralei (text)
+### 15.6 Figură conceptuală
 
 ```text
-Experience
-   │
-   ▼
-Traces (episodic / graph nodes)
-   │
-   ▼
-Synapses / edges (Hebbian strengthen–decay)
-   │
-   ▼
-Patterns → meta-patterns (recurring reasoning structures)
-   │
-   ▼
-Structure that filters the next stimulus
-   │
-   ├── Curiosity → Volition → Triggered Intention
-   ├── Stratified gates (what may consolidate)
-   ├── Constitution / Being (what must not dissolve)
-   └── (later) Gated morphogenesis (skills / defenses)
-```
+Experiență → urme eligibile → relații păstrate → tipare
+    ↑                                              │
+    │                                              ▼
+    └──────── consecință observată ← decizie și răspuns delimitate
 
-Același munte, o singură urcare: **istorie care contează → voință care poate acționa → creștere care nu șterge caracterul.**
-
----
-
-## Appendix A — Model Funcțional Minimal (extins)
-
-```python
-class AdaptiveAgent:
-    def __init__(self, blueprint, memory_graph, arbiter, constitution):
-        self.blueprint = blueprint
-        self.state = blueprint.initial_state()
-        self.memory_graph = memory_graph
-        self.arbiter = arbiter
-        self.constitution = constitution
-        self.deviation_memory = 0.0
-
-    def step(self, input_event):
-        trigger = self.perceive(input_event)
-        memories = self.memory_graph.retrieve(trigger)
-        self.apply_memory_priming(memories)
-
-        delta = distance(self.blueprint.vector, self.state.vector)
-        self.deviation_memory += delta
-        internal_time = scale(self.deviation_memory)
-
-        curiosity = self.compute_curiosity(
-            trigger=trigger,
-            memories=memories,
-            state=self.state,
-            internal_time=internal_time,
-        )
-        initiative = self.compute_initiative(curiosity, self.state)
-
-        candidates = self.propose_actions(trigger, curiosity, memories, self.state)
-        decision = self.arbiter.select(
-            candidates,
-            safety=self.safety_state(),
-            ethics=self.ethical_state(),
-            constitution=self.constitution,
-            initiative_level=level_from_score(initiative),
-        )
-
-        output = self.execute_or_respond(decision)
-
-        self.memory_graph.write(
-            trigger=trigger,
-            decision=decision,
-            output=output,
-            state=self.state,
-            internal_time=internal_time,
-        )
-        self.plasticity_orchestrator.run_turn(
-            novelty=trigger.novelty,
-            prediction_error=trigger.prediction_error,
-            drift=delta,
-        )
-        # Emergence continuation: anomaly/initiative may yield SSE proposals
-        # (skills/defenses) — gated, not live nucleus exec.
-        self.maybe_semantic_emerge(decision, anomaly=trigger.anomaly)
-        return output
+Constrângerile protejate guvernează acțiunile și schimbările permise.
+Validarea guvernează urmele și relațiile care pot deveni durabile.
+TSD măsoară discrepanța de referință specificată; nu este un ceas biologic.
 ```
 
 ---
 
-## Appendix B — Referințe sugerate
+## Anexa A — Model funcțional minimal (conceptual)
 
-1. McClelland, J. L., McNaughton, B. L., & O’Reilly, R. C. (1995). Why there are complementary learning systems in the hippocampus and neocortex. *Psychological Review*.  
-2. Kumaran, D., Hassabis, D., & McClelland, J. L. (2016). What learning systems do intelligent agents need? *Trends in Cognitive Sciences*.  
-3. Frémaux, N., & Gerstner, W. (2016). Neuromodulated STDP and three-factor learning rules.  
-4. Friston, K. (2010). The free-energy principle: a unified brain theory? *Nature Reviews Neuroscience*.  
-5. Higgins, E. T. (1987). Self-discrepancy: a theory relating self and affect. *Psychological Review*.  
-6. Levin, M. — bioelectricity, target morphology, basal cognition / TAME.  
-7. Dennett, D. — intentional stance.  
-8. Chalmers, D. — hard problem (boundary marker: not solved here).  
-9. Hofstadter, D. — strange loops / self-reference.  
-10. Hebbian learning / cognitive architectures (SOAR, ACT-R, LIDA).  
-11. Hu et al. (2021). LoRA; Wang et al. (2023). O-LoRA — future L2 parametric consolidation.  
-12. Bîtica, T. C. (2025–2026). Causal Reverberation Theory; Curiosity-to-Volition & BecomingConstitution; A.S.T.R.A. runtime notes; Stratified Plasticity design notes; Semantic Function Seeding / Defense Seeder / AutoCoder blueprints (matured as SSE + SafeDEX).
+Descrierea de mai jos precizează obligațiile de date ale unei interacțiuni experimentale, nu cod executabil. Clasa ilustrativă din versiunea precedentă combina percepția, priming-ul memoriei, discrepanța față de referință, curiozitatea, arbitrajul, persistența și etapa propunerilor. Interesul științific privește separarea și observabilitatea acestor funcții.
 
----
+| Etapă | Înregistrare observabilă |
+|---|---|
+| Percepție | Identificator al intrării și interpretarea relevantă |
+| Memorie | Înregistrări recuperate și proveniență |
+| Stare de reglare | Versiunea referinței, dimensiunile măsurate și discrepanța |
+| Arbitraj | Contextul candidaților, permisiuni, selecție sau alternativă |
+| Răspuns | Rezultat observabil |
+| Persistență | Înregistrări eligibile, destinația acceptată/respinsă și diferențele de stare |
+| Test ulterior | Aceleași condiții declarate, diferențe înregistrate de stare/răspuns față de condițiile de control |
 
-## Appendix C — Lineajul documentului
+Pentru transformarea acestei specificații funcționale într-un studiu empiric ar fi în continuare necesare implementarea completă, date independente de test, criterii de validare și un mediu experimental reproductibil.
 
-Acest preprint extins crește din:
+## Anexa B — Referințe și context intelectual
 
-1. Draft original: *Triggered Intention and Temporal Self-Deviation* (docx working draft).  
-2. Teorie-mamă: *Teoria Reverberației Cauzale / Causal Reverberation Theory* (RO/EN).  
-3. Pod de agenție: *Curiosity-to-Volition & BecomingConstitution*.  
-4. Note de design plasticitate: *Plasticitate Stratificată* / *Orchestrare* (+ blueprint-uri EGN 2.x ca arhivă inginerească opțională; poarta subțire preferată față de catedrală).  
-5. Blueprint-uri de emergență / autocoding: `semantic_function_seeding`, `semantic_code_engine`, `semantic_dex_code_seeder`, `semantic_defense_seeder`, `semantic_autocoder_patent`, `semantic_redefinitions` — continuate aici ca §13 (forma matură SSE).  
-6. Sincronizare implementare: A.S.T.R.A. iulie 2026 (`layer_plasticity_orchestrator`, PlasticityGate v3, semnal de consolidare TSD, SkillProposalEngine / SafeDEX).  
-7. Extensii v1.4 (2026-07-20): curiozitate filtrată de identitate / inventică (§7.3–7.4), Twin ca unicitate funcțională a sinelui (§9.4), bare de închidere A/B/C (§15.4.0), notă de atelier `Dezbatere_Fiinta_Dream_Qualia_Being_Senzori_Curiozitate.md` (nu un al doilea preprint).  
-8. v1.4.1 (2026-07-20): curiozitate în două trepte clasificare→aprofundare (§7.5); gap≠auto-learn; bifurcație liber arbitru funcțional; tabel contrast ținte AGI (§15.4.2).  
-9. v1.4.2 (2026-07-22): Path A wave-uri de stabilitate S0–S3 (§8.3) — cuplare inversă stres–curiozitate/inițiativă, decay guvernat de TSD, oboseală pe canalul de curiozitate; notă thin; Path B rebuild doar arhivat.  
-10. v1.4.3 (2026-07-22): trecere lizibilitate — termeni extinși la prima mențiune în rezumat; mini-glosar după rezumat; cutii limbaj simplu la §6/§7/§15; dezvoltare neuromodulatori; Appendix E pentru etichete interne de build.
+1. McClelland, J. L., McNaughton, B. L., & O’Reilly, R. C. (1995). Why there are complementary learning systems in the hippocampus and neocortex: Insights from the successes and failures of connectionist models of learning and memory. *Psychological Review, 102*(3), 419–457. [doi:10.1037/0033-295X.102.3.419](https://doi.org/10.1037/0033-295X.102.3.419).
+2. Kumaran, D., Hassabis, D., & McClelland, J. L. (2016). What learning systems do intelligent agents need? Complementary learning systems theory updated. *Trends in Cognitive Sciences, 20*(7), 512–534. [doi:10.1016/j.tics.2016.05.004](https://doi.org/10.1016/j.tics.2016.05.004).
+3. Frémaux, N., & Gerstner, W. (2016). Neuromodulated spike-timing-dependent plasticity, and theory of three-factor learning rules. *Frontiers in Neural Circuits, 9*, 85. [doi:10.3389/fncir.2015.00085](https://doi.org/10.3389/fncir.2015.00085).
+4. Friston, K. (2010). The free-energy principle: A unified brain theory? *Nature Reviews Neuroscience, 11*(2), 127–138. [doi:10.1038/nrn2787](https://doi.org/10.1038/nrn2787).
+5. Higgins, E. T. (1987). Self-discrepancy: A theory relating self and affect. *Psychological Review, 94*(3), 319–340. [doi:10.1037/0033-295X.94.3.319](https://doi.org/10.1037/0033-295X.94.3.319).
+6. Levin, M. (2022). Technological approach to mind everywhere: An experimentally-grounded framework for understanding diverse bodies and minds. *Frontiers in Systems Neuroscience, 16*, 768201. [doi:10.3389/fnsys.2022.768201](https://doi.org/10.3389/fnsys.2022.768201).
+7. Hu, E. J., et al. (2021). LoRA: Low-rank adaptation of large language models. [arXiv:2106.09685](https://arxiv.org/abs/2106.09685).
+8. Wang, X., et al. (2023). Orthogonal subspace learning for language model continual learning. [arXiv:2310.14152](https://arxiv.org/abs/2310.14152).
+9. Bîtica, T. C. (2025–2026). [Teoria Reverberației Cauzale](../02_CRT/ro/Teoria_Reverberatiei_Cauzale.md), [sinteza runtime-ului ASTRA](../04_runtime_synthesis/ro/ASTRA_Adaptive_Cognitive_Runtime_Synthesis.md) și [corpusul teoriilor de sprijin](../appendix/ro/).
 
----
+10. Block, R. A., & Reed, M. A. (1978). Remembered duration: Evidence for a contextual-change hypothesis. *Journal of Experimental Psychology: Human Learning and Memory, 4*(6), 656–665. [Article](https://www.montana.edu/rblock/documents/papers/BlockReed1978.pdf).
+11. Sterling, P. (2012). Allostasis: A model of predictive regulation. *Physiology & Behavior, 106*(1), 5–15. [doi:10.1016/j.physbeh.2011.06.004](https://doi.org/10.1016/j.physbeh.2011.06.004).
+12. Park, J. S., et al. (2023). Generative agents: Interactive simulacra of human behavior. [arXiv:2304.03442](https://arxiv.org/abs/2304.03442).
+13. Packer, C., et al. (2023). MemGPT: Towards LLMs as operating systems. [arXiv:2310.08560](https://arxiv.org/abs/2310.08560).
+14. Shinn, N., et al. (2023). Reflexion: Language agents with verbal reinforcement learning. *NeurIPS 36*. [Article](https://proceedings.neurips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html).
+15. Bai, Y., et al. (2022). Constitutional AI: Harmlessness from AI feedback. [arXiv:2212.08073](https://arxiv.org/abs/2212.08073).
+16. Dennett, D. C. (1987). *The Intentional Stance*. MIT Press.
+17. Chalmers, D. J. (1995). Facing up to the problem of consciousness. *Journal of Consciousness Studies, 2*(3), 200–219. [Article](https://www.consc.net/papers/facing.html).
+18. Laird, J. E., Newell, A., & Rosenbloom, P. S. (1987). SOAR: An architecture for general intelligence. *Artificial Intelligence, 33*(1), 1–64. [doi:10.1016/0004-3702(87)90050-6](https://doi.org/10.1016/0004-3702(87)90050-6).
+19. Anderson, J. R., et al. (2004). An integrated theory of the mind. *Psychological Review, 111*(4), 1036–1060. [doi:10.1037/0033-295X.111.4.1036](https://doi.org/10.1037/0033-295X.111.4.1036).
+20. Franklin, S., Madl, T., D'Mello, S. K., & Snaider, J. (2014). LIDA: A systems-level architecture for cognition, emotion, and learning. *IEEE Transactions on Autonomous Mental Development, 6*(1). [doi:10.1109/TAMD.2013.2277589](https://doi.org/10.1109/TAMD.2013.2277589).
 
-## Appendix D — Glosar compact
+Alte puncte de referință intelectuală din notele precedente includ lucrările lui Hofstadter privind autoreferința și învățarea de tip Hebbian. Aceste surse oferă context și precedente relevante, nu verificarea ASTRA sau o analiză exhaustivă a noutății.
 
-| Termen | Definiție în această lucrare |
-|--------|------------------------------|
-| **CRT** | Teoria Reverberației Cauzale — identitate/inteligență din bucle închise pe noduri plastice |
-| **TI** | Intenție Declanșată — intenția ca răspuns structurat la un declanșator pe un sistem purtător de istorie |
-| **TSD** | Auto-Deviație Temporală — timpul intern ca derivă acumulată față de un blueprint/auto-referință |
-| **C→V** | Curiozitate → Voință — gol/anomalie → curiozitate → inițiativă delimitată |
-| **EGN** | Elastic Graph Network — graf memorial plastic (urme + muchii Hebbian) |
-| **Atlas** | Capitole memoriale ierarhice/episodice cu proveniență (trăit/moștenit/gold) |
-| **CLS** | Sisteme de Învățare Complementare — depozit episodic rapid tip hipocamp + depozit semantic lent tip neocortez |
-| **CLS-thin** | Politică de plasticitate stratificată: episodic rapid vs. consolidare lentă vs. BIOS înghețat (implementare runtime a ideii CLS) |
-| **Dual gating** | Saliency + validare înainte de scrierea durabilă |
-| **FrozenBIOS / Constitution** | Suprafața de identitate/etică care nu trebuie să se auto-muteze departe |
-| **SSE** | Semantic Skill Expansion — creștere filtrată a abilităților/apărărilor din semnificație |
-| **SafeDEX** | Constrângeri de dicționar semantic/etic imuabile împotriva redefinirii ostile |
-| **B5 / Pattern Compiler** | Promovarea structurilor de raționament recurente în primitive cognitive filtrate (direcție; nu rețetă de producție aici) |
-| **Inventic L1 / L2** | Pod cross-domain → compus (L1); compus×compus → teză de produs (L2 meta-tipar) |
-| **Curiozitate filtrată de identitate** | Anomalie × afinitate identitate/domeniu × stare internă − cost/risc — nu noutate singură |
-| **Curiozitate în două trepte** | Clasifică (larg/ieftin) apoi aprofundează (filtrat de afinitate); a vedea ≠ a vrea să înveți (§7.5) |
-| **Liber arbitru funcțional (aici)** | Arbitraj determinist care poate refuza aprofundarea — nu voință mistică necauzată |
-| **Umplere compulsivă a gap-ului** | `detectează gap ⇒ învață automat` — tipar de optimizer de utilitate; nu e egalat cu C→V aici |
-| **Sine funcțional** | Proxy-uri de stare × sămânță de moștenire × experiență trăită × timp × ireplicabilitate twin (nu dovadă de suflet metafizic) |
-| **Digital life** | Identitate + memorie plastică + voință + creștere filtrată (sens funcțional) |
-| **AGI (aici)** | Adaptive Sentient Infrastructure — becoming măsurabil, nu un agent omniscient terminat |
-| **Buclă A / B / C** | Wiring vs. evidență Twin cauzală vs. generalitate de nivel AGI (§15.4.0) |
-| **Stabilitate Path A (S0–S3)** | Frâne homeostatice thin: snapshot, neuromodulare inversă la stres, decay TSD, oboseală pe curiozitate (§8.3) |
-| **Stabilitate Path B** | Arhivă de rebuild — sigmoid/fatigue pe fiecare nod reverb; nu e claim de implementare |
+## Anexa C — Istoricul documentului
 
----
+Manuscrisul actual păstrează parcursul de dezvoltare documentat în edițiile anterioare:
 
-## Appendix E — Etichete interne de build (pentru cititorii §15)
+- Conceptele din 2025 ale autorului: Monolitul, Variația, Intenția Declanșată, TSD, neurogeneza digitală și reverberația cauzală.
+- Sinteza ulterioară CRT, notele Curiozitate → Voință/BecomingConstitution, plasticitatea stratificată și proiectele de generare semantică a funcțiilor și apărărilor.
+- Corespondențele istorice de implementare din iulie 2026, inclusiv orchestratorul pe straturi, filtrarea plasticității, semnalul TSD de consolidare, SkillProposalEngine și SafeDEX.
+- v1.4, 20 iulie 2026: curiozitate filtrată prin identitate, tipare inventive, unicitate Twin și distincții de închidere.
+- v1.4.1, 20 iulie 2026: distincția între clasificare și aprofundare.
+- v1.4.2, 22 iulie 2026: măsurile de stabilitate S0–S3 din Calea A.
+- v1.4.3, 22 iulie 2026: clarificări de lizibilitate și terminologie; pachet sincronizat la 1 august 2026.
+- v1.5.0-draft: revizie editorială și clarificare științifică a aceluiași corpus, cu limite explicite ale dovezilor, precizări de măsurare și terminologie; fără afirmații despre implementare sau rezultate experimentale noi.
 
-Acest appendix traduce codurile **interne** de milestone și poartă folosite în §15.4–§15.4.1. Sunt etichete operaționale din registrul de build A.S.T.R.A., nu teorii publicate separate. Evaluatorii externi pot trata acest tabel ca strat de notă de subsol.
+## Anexa D — Glosar
 
-| Etichetă | Sens în limbaj simplu |
-|----------|------------------------|
-| **F1** | Masă biografică trăită — densitate episodică și structură sinaptică suficiente în graful plastic ca divergența Twin să fie măsurabilă, nu teatru de prompt |
-| **B5 / Pattern Compiler** | Pistă care promovează tipare recurente de raționament în primitive cognitive filtrate (tipar → meta-tipar) |
-| **P7a / P7b** | Organ de compresie: (a) jurnalizare shadow a candidaților tipar/meta-tipar fără promovare live; (b) propuneri de politică pentru promovare filtrată |
-| **P2** | Evidență Twin / baseline că istorii diferite produc structură memorială și comportament diferit (plasticitate cauzală) |
-| **P4 / P5** | Faze de instalare filtrată pentru Semantic Skill Expansion și defense seeding stil DEX doar pe canale semi-plastice |
-| **D1** | Poartă execuție morfogeneză: propunere → sandbox → Constituție → instalare opțională; L0 / nucleu identitate niciodată auto-rescris |
-| **D2** | Poartă hipocamp: EGN + Memory Atlas + compresie P7 ca cale episodic→semantic (fără al treilea depozit episodic) |
-| **D3** | Poartă FrozenBIOS: constituția de identitate nu se auto-mutează; revizii fine ale self-model-ului cer aprobare umană + rollback |
-| **Buclă A** | Wiring arhitectural: stimul → curiozitate → inițiativă → writeback plastic e conectat |
-| **Buclă B** | Evidență cauzală: Twin/baseline arată divergență dependentă de istorie |
-| **Buclă C** | Generalitate de nivel AGI: transfer larg + autonomie mărginită pe orizont lung sub constituție |
+| Termen | Sens |
+|---|---|
+| CRT | Teoria Reverberației Cauzale: istoria influențează comportamentul viitor prin structura persistentă modificată. |
+| TI | Intenția Declanșată: angajament asemănător acțiunii, dependent de stare și supus constrângerilor. |
+| TSD | Auto-Deviația Temporală: discrepanța acumulată față de o stare de referință definită. |
+| C→V | Curiozitate → Voință: trecerea selectivă de la un gol de informație la inițiativă delimitată. |
+| EGN | Elastic Graph Network: graf de urme ale memoriei și relații modificabile. |
+| Memory Atlas | Înregistrări ierarhice ale memoriei, cu categorii și proveniență (inclusiv înregistrări din experiență, moștenite și validate). |
+| CLS | Sisteme de Învățare Complementare; inspirație pentru învățarea rapidă/lentă. |
+| Filtrarea dublă | Examinarea separată a salienței și validării. |
+| FrozenBIOS / BecomingConstitution | Angajamente și constrângeri protejate, care nu sunt deschise mutației autonome. |
+| SSE | Semantic Skill Expansion, direcție de cercetare asupra propunerilor evaluabile de capacități suplimentare. |
+| SafeDEX | Constrângeri semantice și etice protejate, documentate. |
+| Compoziție inventică | Asocieri între domenii și compoziții de asocieri. |
+| Sine funcțional | Model ce combină proxy-uri de stare de reglare, configurația, istoria păstrată și traiectoria temporală. |
+| Qualia digitale | Denumire istorică a proxy-urilor de stare internă, nu senzații fenomenale. |
+| Homeostază | Reglarea anumitor variabile de stare computaționale. |
+| Calea A / Calea B | Modulare istorică restrânsă de stabilitate / reconstrucție alternativă arhivată. |
 
----
+## Anexa E — Etichete istorice ale proiectului
+
+Etichetele descriu registrul de dezvoltare anterior; ele nu constituie rezultate științifice independente sau un calendar actual de instalare.
+
+| Etichetă | Sens |
+|---|---|
+| F1 | Experiență episodică relevantă suficientă pentru evaluarea longitudinală. |
+| F2 | Evaluarea Twin și a persistenței cu model lingvistic activ. |
+| B5 / P7 | Cercetare privind abstractizarea și comprimarea tiparelor/meta-tiparelor. |
+| P7a / P7b | Etape istorice de înregistrare a propunerilor și a propunerilor de politică. |
+| P2 | Dovezi ale efectelor structurale și comportamentale dependente de istorie, în raport cu etaloanele. |
+| P4 / P5 | Etichete istorice ale cercetării SSE/DEX controlate. |
+| D1 | Limita nucleului protejat și a adaptării structurale la nivel de propunere. |
+| D2 | Decizie istorică de utilizare a EGN/Atlas pentru continuitatea memoriei. |
+| D3 | Revizia auto-modelului cu aprobare umană și posibilitate de revenire; fără mutația autonomă a FrozenBIOS. |
+| A / B / C | Conectivitate arhitecturală / dovezi comportamentale cauzale / generalitate largă. |

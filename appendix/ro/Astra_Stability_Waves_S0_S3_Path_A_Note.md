@@ -1,92 +1,40 @@
-# A.S.T.R.A. Stability Waves S0–S3 (Path A) — Implementation Note
+# Valurile de stabilizare A.S.T.R.A. S0–S3 (Path A): notă istorică de implementare
 
-**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**
-**License:** [CC BY-NC-ND 4.0](LICENSE)
+**Autor:** Teodor Cătălin Bîtica  
+**Perioada documentului original:** 2026-07-22  
+**Statutul documentului:** Notă metodologică suplimentară; dovezi raportate în iulie 2026, nereproduse independent aici  
+**Ediție editorială:** 1.5.0-draft  
+**Licență:** [CC BY-NC-ND 4.0](../../LICENSE) — © 2025–2026 Teodor Cătălin Bîtica
 
+## 1. Motivație
 
-**Type:** short methods / runtime evidence note (supplementary to the TI/TSD preprint)  
-**Date:** 2026-07-22  
-**Status:** implemented thin (Path A) · tested  
-**Preprint link:** TI/TSD **v1.4.3** §8.3 *(Path A introduced in v1.4.2)*  
-**Runtime module:** `astra_core/affective/stability_modulators.py`  
-**Tests:** `tests/test_stability_modulators.py`
+Un runtime adaptiv care cuplează starea afectivă, curiozitatea și inițiativa poate fi expus unei reacții pozitive: creșterea unei variabile de stare poate amplifica repetat alta, fără amortizarea necesară revenirii către o regiune stabilă de funcționare. Proiectarea din iulie 2026 distingea o intervenție punctuală pe trasee selectate (*Path A*) de o rețea mai amplă, propusă, de neuromodulare (*Path B*).
 
----
+Conform notei de implementare din 22 iulie 2026, Path A introducea modularea inversă prin stres, degradarea urmelor reglată de TSD și oboseala canalului de curiozitate într-un număr restrâns de module. Acestea sunt mecanisme computaționale de stabilitate, nu afirmații că runtime-ul ar trăi panică, oboseală ori alte stări fenomenale.
 
-## 1. What this note claims (and does not)
+## 2. Patru valuri incrementale
 
-**Claims (functional / engineering):**
+| Val | Rol funcțional | Suprafața istorică de implementare |
+|---|---|---|
+| S0 | Telemetrie deterministă de stabilitate | funcția de instantaneu al stabilității din `astra_core/affective/stability_modulators.py` |
+| S1 | Creșterea stresului reduce curiozitatea și inițiativa; blocajul prin stres limitează nivelul inițiativei emise | `CuriosityEngine`, `InitiativeEngine` |
+| S2 | Creșterea derivei TSD sau inactivitatea accelerează degradarea urmelor afective și sinaptice dinamice | `LifeCircuit`, `DNEngine.decay_all`, `decay_edges`; intrare TSD |
+| S3 | Activitatea repetată, intensă, a curiozității pe un subiect produce o oboseală temporară a canalului | `CuriosityChannelFatigue` |
 
-1. Closed affective–curiosity–initiative loops without brakes can form **positive-feedback attractors** (stress/explore amplification).
-2. A.S.T.R.A. Path A adds **measurable inverse neuromodulation**, **TSD-governed decay**, and **channel fatigue** on a small surface — without rewriting the whole reverb mesh.
-3. Unit tests show: high stress reduces curiosity/initiative; stress-lock clamps emit level; higher TSD drift accelerates homeostatic/synaptic decay; repeated hot curiosity pulses accumulate fatigue.
+Limita strictă raportată în cazul blocajului prin stres era un nivel emis al inițiativei de cel mult 1. Suprafețele FrozenBIOS și ale constituției sunt excluse explicit din domeniul modificărilor automate ale acestor modulatori. Degradarea și activarea nu conferă, prin ele însele, permisiunea unei scrieri persistente.
 
-**Does not claim:**
+## 3. Dovezile și limitele lor
 
-- Phenomenal consciousness, qualia, or “digital panic” as lived experience.
-- AGI completion or biological neuromodulation equivalence.
-- That Path B (sigmoid + fatigue on every reverb node) is implemented.
-
-Path B remains an **architecture archive only** (`Astra_Stabilizare_Monolit_Neuromodulare_Arhiva.md`, Romanian design note).
-
----
-
-## 2. Path A waves (thin)
-
-| Wave | Mechanism | Wiring (selected) |
-|------|-----------|-------------------|
-| **S0** | Deterministic `stability_snapshot` telemetry | helper in `stability_modulators.py` |
-| **S1** | Stress↑ ⇒ curiosity/initiative↓; lock ⇒ `max_emit_level ≤ 1` | `CuriosityEngine`, `InitiativeEngine` |
-| **S2** | TSD drift / idle↑ ⇒ faster decay on dynamic planes | `LifeCircuit`, `DNEngine.decay_all` / `decay_edges`; seeded from `TSDEngine` in `core.processInput` |
-| **S3** | Repeated hot curiosity pulses on a topic ⇒ temporary fatigue | `CuriosityChannelFatigue` in `CuriosityEngine` |
-
-**Anchor (permanent):** FrozenBIOS / constitution surfaces are **not** auto-mutated by these modulators. Dual gating (activation ≠ plasticity) remains upstream policy.
-
----
-
-## 3. Publication phrasing (recommended)
-
-Use language of this form in abstracts, deposits, or talks:
-
-> “We implement thin homeostatic brakes on an adaptive cognitive runtime: inverse stress–curiosity/initiative coupling, TSD-modulated decay of dynamic affective/synaptic state, and curiosity-channel fatigue. Evidence is unit-tested. This is stability engineering for closed causal loops, not a claim of phenomenal affect or AGI.”
-
-Avoid:
-
-- “Astra feels panic / recovers emotionally” (phenomenal inflation)
-- “Full biological neuromodulation mesh” (Path B not built)
-- Equating stress-lock silence with wisdom or moral agency
-
----
-
-## 4. Relation to CRT / C→V / TSD
-
-| Theory surface | Stability role |
-|----------------|----------------|
-| CRT closed loops | Brakes prevent destructive attractors on plastic nodes |
-| C→V | Curiosity/initiative remain identity- and constitution-gated; stress can down-modulate explore drive |
-| TSD | Drift/idle accelerate forgetting of unconsolidated dynamic traces (not L0 identity) |
-| CLS-thin dual gate | Decay ≠ write permission; FrozenBIOS stays frozen |
-
----
-
-## 5. Evidence command
+Nota inițială raportează teste unitare pentru sensul cuplajului stres–curiozitate/inițiativă, limitarea nivelului în cazul blocajului prin stres, degradarea modulată de derivă și acumularea oboselii. Referința istorică de testare este:
 
 ```bash
 python -m pytest tests/test_stability_modulators.py -q
 ```
 
-Expected: all tests PASS (S0–S3 suite).
+Rezultatul așteptat consemnat în iulie era trecerea suitei S0–S3. Codul sursă și testele sunt menținute într-un depozit separat al implementării și nu sunt incluse în nota publică. Ediția de față nu repetă independent aceste teste și nu afirmă stabilitatea sistemului pe termen lung pe baza lor. Proiectarea mai amplă cu sigmoidă și oboseală, numită Path B, rămânea o arhivă de arhitectură, nu un rezultat implementat în instantaneul citat.
 
----
+## 4. Legătura cu cadrul teoretic
 
-## 6. Deposit suggestion
+Mecanismele de stabilizare sunt relevante pentru [CRT](../../02_CRT/ro/Teoria_Reverberatiei_Cauzale.md), deoarece reacția cauzală poate atât amplifica, cât și atenua perturbațiile; pentru [Curiozitate–Voință](Curiosity_to_Volition_Loop.md), deoarece explorarea și inițiativa depind de starea internă; și pentru [TSD](TSD_Framework_Time_as_Self_Deviation.md), deoarece deriva poate modula retenția urmelor dinamice. Aceste mecanisme păstrează separarea dintre starea adaptivă și constrângerile fundamentale.
 
-For Zenodo / archive packages:
-
-1. Primary: TI/TSD preprint (EN canonical).  
-2. Supplementary: this note + (optional) Romanian design archive.  
-3. Code evidence: git commit containing `stability_modulators.py` and the test file.
-
----
-
-**© 2025–2026 Teodor Cătălin Bîtica — [CC BY-NC-ND 4.0](LICENSE)**
+Publicația primară este [preprintul TI/TSD](../../01_preprint/Triggered_Intention_and_Temporal_Self_Deviation_Preprint_RO.md), §8.3 în ediția originală v1.4.3. Path A a fost introdusă în preprint în versiunea 1.4.2. Pentru o depunere cu dovezi de implementare reproductibile ar trebui anexate revizia sursei și testele corespunzătoare.
